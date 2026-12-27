@@ -238,6 +238,19 @@ test('an earlier summary keeps the health details it was made with', async ({ pa
   expect(await summary(1)).toContain('Age: 72');
 });
 
+test('on a wide screen the chat scrolls from the side margins too', async ({ page, browserName, isMobile }) => {
+  test.skip(browserName === 'webkit' && isMobile, 'mobile WebKit has no mouse wheel');
+  await page.setViewportSize({ width: 1200, height: 500 });
+  await open(page);
+  await type(page, 'sore throat');
+  const stream = page.locator('#stream');
+  await expect.poll(() => stream.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await page.waitForTimeout(600);
+  await page.mouse.move(40, 250);
+  await page.mouse.wheel(0, -2000);
+  await expect.poll(() => stream.evaluate((el) => el.scrollTop)).toBe(0);
+});
+
 test('the 911 buttons keep an edge in high contrast mode', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'Safari has no forced colors mode');
   await page.emulateMedia({ forcedColors: 'active' });
