@@ -484,6 +484,7 @@ test('every category button starts its own questions', async ({ page }) => {
   await expect(option(page, 'Mental health')).toBeVisible();
   await type(page, 'something odd');
   await expect(option(page, 'Just feel unwell')).toBeVisible();
+  await expect(page.locator('.msg.bot').last()).toContainText('If it could be an emergency, call 911 now.');
   expect(await tapAll()).toEqual({ ...start, ...more });
 });
 
