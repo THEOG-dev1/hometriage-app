@@ -844,6 +844,7 @@ test('the keyboard and screen reader keep their place after an answer', async ({
 test('an answer that starts with yes counts, and its details reach the summary', async ({ page }) => {
   await open(page);
   await type(page, 'cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, 'Yes')).toBeVisible();
   await type(page, 'Yes, since Monday');
   await expect(page.locator('.msg.bot').last()).toContainText('short of breath');
