@@ -798,6 +798,7 @@ test('a message taller than the screen is shown from its top', async ({ page }) 
 test('the keyboard and screen reader keep their place after an answer', async ({ page }) => {
   await open(page);
   await type(page, 'cough');
+  await answer(page, /^Adult$/);
   await answer(page, 'No');
   const answers = page.getByRole('group').last();
   await expect(answers).toContainText('Change last answer');
