@@ -68,8 +68,8 @@ const RULES = [
   {
     id: 'self-harm',
     phrases: {
-      en: ['suicidal', 'suicide', 'kill myself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'want to die', 'wanna die'],
-      es: ['suicid', 'matarme', 'quitarme la vida', 'acabar con mi vida', 'hacerme dano', 'quiero morir', 'me quiero morir'],
+      en: ['suicidal', 'suicide', 'kill myself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die'],
+      es: ['suicid', 'matarme', 'quitarme la vida', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir'],
     },
     message: {
       en: 'You deserve immediate support. In the US call or text 988.',
