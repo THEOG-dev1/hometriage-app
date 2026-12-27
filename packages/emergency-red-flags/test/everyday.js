@@ -799,4 +799,23 @@ J'ai avalé de travers et j'ai toussé
 Mon fils s'est coupé les ongles trop court
 J'ai coincé mon doigt dans la porte
 Ce formulaire n'a aucun sens et j'ai la grippe
+Me desperté en la noche para ir al baño
+Me aprieta el cinturón
+Se me durmió el pie por estar sentado
+Quise hablar con el doctor pero no contestaron
+Tengo la nariz tapada
+Me corté el dedo con papel
+He pensado en cambiar mi dieta
+No le veo caso a tomar vitaminas
+Tengo las pastillas de la presión
+Perdí el sentido del olfato con el resfriado
+Amanecí con dolor de garganta
+Me acaba de dar hambre
+Tosí toda la noche
+Tomé café por la mañana
+Me arden los ojos por la cebolla
+Se me cerró el ojo por una lagaña
+No es un dolor de cabeza de nada
+Dolor de cabeza y no me sirve de nada el tylenol
+Me sangran las encías y no para el dolor de muela
 `.trim().split(/\n+/);
