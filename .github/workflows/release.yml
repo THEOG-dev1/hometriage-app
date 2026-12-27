@@ -25,6 +25,13 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm install --global npm@12.2.3
       - run: node --test
-      - run: npm stage publish --provenance --access public
+      - run: npm pack --dry-run
+      - name: Send to npm's staging area
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::notice::NPM_TOKEN is not set yet, so nothing was sent to npm."
+          else
+            npm stage publish --provenance --access public
+          fi

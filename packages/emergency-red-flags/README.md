@@ -28,8 +28,7 @@ checkEmergency('No puedo respirar', { lang: 'es' }).matches[0].message;
 
 All three languages are always checked. `lang` (`'en'`, `'es'` or `'fr'`) only sets the language of the messages.
 
-If you are reading this on npm, install it with `npm install emergency-red-flags`. If you are
-reading it on GitHub, you can also copy `index.js` into your project.
+Install it with `npm install emergency-red-flags`, or copy `index.js` into your project.
 
 [Try it in your browser](https://theog-dev1.github.io/hometriage-app/packages/emergency-red-flags/demo.html).
 
@@ -67,12 +66,13 @@ some common misspellings.
 
 Chest pain, breathing trouble, stroke signs, sudden severe headache, severe bleeding,
 self-harm, loss of consciousness or seizure, severe allergic reaction, coughing or vomiting
-blood, stiff neck, and poisoning or overdose.
+blood, stiff neck, poisoning or overdose, and major injuries such as gunshot wounds, electric
+shock, near drowning or being hit by a car.
 
 The categories were compared with MedlinePlus's
 [Recognizing medical emergencies](https://medlineplus.gov/ency/article/001927.htm). That list
-is longer: this package does not cover, for example, severe abdominal pain, head injuries,
-burns, confusion or sudden vision changes.
+is longer: this package does not cover, for example, severe abdominal pain, most burns,
+confusion or sudden vision changes, and it catches only some descriptions of head injuries.
 
 ## Limits
 
