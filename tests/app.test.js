@@ -89,3 +89,10 @@ test('no medicine is suggested for children or in pregnancy', () => {
     }
   }
 });
+
+test('Spanish keeps the emergency room and urgent care apart', () => {
+  // "Urgencias" can mean either one, so the app never uses it alone.
+  for (const text of [...Object.values(STR.es), ...Object.values(ES)]) {
+    assert.doesNotMatch(text, /\burgencias\b/i, text);
+  }
+});
