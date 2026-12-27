@@ -1,0 +1,170 @@
+/**
+ * Rule-based screen for emergency warning signs in free text.
+ *
+ * It reports which warning signs a text mentions. It does not diagnose, and
+ * finding nothing does not mean that a person is safe.
+ */
+
+// Phrases are written without accents, apostrophes or capitals, because
+// normalize() removes them from the text before matching.
+// The build script copies everything between the two markers into the app.
+// <emergency-red-flags>
+const RULES = [
+  {
+    id: 'chest-pain',
+    phrases: {
+      en: ['chest pain', 'chest pains', 'chest pressure', 'pressure in my chest', 'pressure on my chest', 'chest tightness', 'tightness in my chest', 'tight chest', 'chest is tight', 'chest feels tight', 'pain in my chest', 'chest hurts', 'chest is hurting', 'crushing', 'heart attack'],
+      es: ['dolor de pecho', 'dolor en el pecho', 'dolor en mi pecho', 'duele el pecho', 'duele mucho el pecho', 'presion en el pecho', 'opresion en el pecho', 'pecho apretado', 'ataque al corazon', 'infarto'],
+    },
+    message: {
+      en: 'Chest pain or pressure can signal a heart attack.',
+      es: 'El dolor o la presión en el pecho puede ser señal de un ataque al corazón.',
+    },
+  },
+  {
+    id: 'breathing',
+    phrases: {
+      en: ['cant breathe', 'cannot breathe', 'can not breathe', 'unable to breathe', 'cant catch my breath', 'trouble breathing', 'difficulty breathing', 'hard to breathe', 'hard time breathing', 'short of breath', 'shortness of breath', 'gasping', 'struggling to breathe', 'stopped breathing', 'not breathing', 'choking'],
+      es: ['no puedo respirar', 'no puede respirar', 'no respira', 'dificultad para respirar', 'dificultad al respirar', 'cuesta respirar', 'cuesta mucho respirar', 'falta de aire', 'falta el aire', 'me ahogo', 'me estoy ahogando', 'se esta ahogando'],
+    },
+    message: {
+      en: 'Severe breathing difficulty needs immediate care.',
+      es: 'La dificultad grave para respirar necesita atención inmediata.',
+    },
+  },
+  {
+    id: 'stroke',
+    phrases: {
+      en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'arm weakness', 'having a stroke'],
+      es: ['cara caida', 'cara torcida', 'no puedo hablar', 'no puede hablar', 'arrastro las palabras', 'arrastra las palabras', 'debilidad en un lado', 'debil de un lado', 'entumecido un lado', 'dormido un lado', 'debilidad en un brazo', 'debilidad en el brazo', 'derrame cerebral'],
+    },
+    message: {
+      en: 'These are stroke warning signs (FAST).',
+      es: 'Estas son señales de alerta de un derrame cerebral.',
+    },
+  },
+  {
+    id: 'severe-headache',
+    phrases: {
+      en: ['worst headache', 'worst head pain', 'thunderclap', 'sudden severe headache'],
+      es: ['peor dolor de cabeza', 'dolor de cabeza repentino', 'dolor de cabeza subito'],
+    },
+    message: {
+      en: 'A sudden, worst-ever headache can signal a brain bleed.',
+      es: 'Un dolor de cabeza repentino, el peor de su vida, puede ser señal de una hemorragia cerebral.',
+    },
+  },
+  {
+    id: 'severe-bleeding',
+    phrases: {
+      en: ['uncontrolled bleeding', 'wont stop bleeding', 'bleeding wont stop', 'cant stop the bleeding', 'heavy bleeding', 'bleeding heavily', 'bleeding a lot'],
+      es: ['no para de sangrar', 'no deja de sangrar', 'sangrado abundante', 'sangra mucho', 'mucha sangre', 'hemorragia'],
+    },
+    message: {
+      en: 'Uncontrolled bleeding is an emergency.',
+      es: 'Un sangrado que no se controla es una emergencia.',
+    },
+  },
+  {
+    id: 'self-harm',
+    phrases: {
+      en: ['suicidal', 'suicide', 'kill myself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'want to die', 'wanna die'],
+      es: ['suicid', 'matarme', 'quitarme la vida', 'acabar con mi vida', 'hacerme dano', 'quiero morir', 'me quiero morir'],
+    },
+    message: {
+      en: 'You deserve immediate support. In the US call or text 988.',
+      es: 'Usted merece apoyo inmediato. En EE. UU., llame o envíe un mensaje de texto al 988.',
+    },
+  },
+  {
+    id: 'loss-of-consciousness',
+    phrases: {
+      en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion'],
+      es: ['inconsciente', 'se desmayo', 'me desmaye', 'perdi el conocimiento', 'perdio el conocimiento', 'no responde', 'no se despierta', 'convulsion'],
+    },
+    message: {
+      en: 'Loss of consciousness or a seizure needs emergency care.',
+      es: 'La pérdida del conocimiento o una convulsión necesita atención de emergencia.',
+    },
+  },
+  {
+    id: 'anaphylaxis',
+    phrases: {
+      en: ['anaphyla', 'throat closing', 'throat is closing', 'throat feels like its closing', 'throat swelling', 'throat is swelling', 'throat is swollen shut', 'lips swelling', 'lips are swelling', 'lips are swollen', 'swollen lips', 'tongue swelling', 'tongue is swelling', 'tongue is swollen', 'swollen tongue', 'severe allergic'],
+      es: ['anafila', 'se me cierra la garganta', 'garganta cerrada', 'labios hinchados', 'lengua hinchada', 'hincha la lengua', 'hinchan los labios', 'hincha la garganta', 'alergica grave'],
+    },
+    message: {
+      en: 'This can be a life-threatening allergic reaction.',
+      es: 'Esto puede ser una reacción alérgica que pone en peligro la vida.',
+    },
+  },
+  {
+    id: 'blood-cough-vomit',
+    phrases: {
+      en: ['coughing blood', 'coughing up blood', 'coughed up blood', 'vomiting blood', 'vomited blood', 'throwing up blood', 'threw up blood', 'blood in vomit', 'blood in my vomit'],
+      es: ['tosiendo sangre', 'toso sangre', 'tos con sangre', 'vomitando sangre', 'vomito sangre', 'vomito con sangre', 'vomite sangre'],
+    },
+    message: {
+      en: 'Coughing or vomiting blood needs urgent evaluation.',
+      es: 'Toser o vomitar sangre necesita evaluación urgente.',
+    },
+  },
+  {
+    id: 'stiff-neck',
+    phrases: {
+      en: ['stiff neck', 'neck stiffness', 'neck is stiff'],
+      es: ['cuello rigido', 'rigidez en el cuello', 'rigidez de cuello', 'cuello tieso'],
+    },
+    message: {
+      en: 'Fever with a stiff neck can signal meningitis.',
+      es: 'La fiebre con rigidez en el cuello puede ser señal de meningitis.',
+    },
+  },
+  {
+    id: 'poisoning-overdose',
+    phrases: {
+      en: ['overdos', 'too many pills', 'poisoned', 'swallowed poison', 'drank bleach', 'swallowed bleach'],
+      es: ['sobredosis', 'demasiadas pastillas', 'envenen', 'tomo cloro', 'trago cloro'],
+    },
+    message: {
+      en: 'A possible poisoning or overdose needs emergency care right away.',
+      es: 'Una posible intoxicación o sobredosis necesita atención de emergencia de inmediato.',
+    },
+  },
+];
+
+function normalize(text) {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // accents
+    .toLowerCase()
+    .replace(/['\u2018\u2019\u02bc\u00b4`]/g, '') // iPhones type a curly apostrophe
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+const COMPILED = RULES.map((rule) => ({
+  rule,
+  phrases: [...rule.phrases.en, ...rule.phrases.es].map(normalize),
+}));
+
+/**
+ * Screens a text in English and Spanish at once.
+ * `lang` sets only the language of the messages.
+ */
+function checkEmergency(text, { lang = 'en' } = {}) {
+  const input = normalize(text);
+  const matches = [];
+  for (const { rule, phrases } of COMPILED) {
+    const phrase = phrases.find((p) => input.includes(p));
+    if (phrase) {
+      matches.push({ id: rule.id, phrase, message: rule.message[lang] ?? rule.message.en });
+    }
+  }
+  return { emergency: matches.length > 0, matches };
+}
+// </emergency-red-flags>
+
+const RULE_IDS = RULES.map((rule) => rule.id);
+
+export { checkEmergency, RULE_IDS };

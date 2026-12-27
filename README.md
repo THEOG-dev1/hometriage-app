@@ -37,12 +37,26 @@ safer and more useful problem.
 ## What's in here
 
 - `index.html` — the whole app, one file.
+- `packages/emergency-red-flags/` — the emergency check as a small package other developers can use.
+- `scripts/sync-app.mjs` — copies that check into `index.html`, so the app stays one file.
 - `LICENSE` — the MIT license this project is shared under.
 
 ## Status
 
 Working prototype. Covers 14 symptom categories. Roadmap: real image analysis for
 photos, a vetted medical knowledge base, and session logging to measure accuracy.
+
+## Working on the code
+
+The emergency check lives in `packages/emergency-red-flags/index.js`. After changing it, run:
+
+```sh
+node --test packages/emergency-red-flags/test/*.test.js
+node scripts/sync-app.mjs
+```
+
+Missed phrases are the most useful thing to report. Open an issue with the exact words
+that should have triggered the emergency screen, without anyone's personal details.
 
 ## Disclaimer
 

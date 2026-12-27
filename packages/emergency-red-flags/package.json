@@ -1,0 +1,28 @@
+{
+  "name": "emergency-red-flags",
+  "version": "0.1.0",
+  "description": "Rule-based screen for emergency warning signs in English and Spanish text. Not a diagnosis.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts"],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["triage", "symptoms", "emergency", "red-flags", "health", "safety", "chatbot", "spanish"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/THEOG-dev1/hometriage-app.git",
+    "directory": "packages/emergency-red-flags"
+  }
+}
