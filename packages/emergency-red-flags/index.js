@@ -304,16 +304,34 @@ const PAIRS = {
   ],
 };
 const PAIRS_FR = {
+  'self-harm': [
+    ['voudrait|voudrais|aimerait|aimerais', 'etre mort|etre morte', 0],
+    ['manquera|manquerai', 'personne', 1],
+    ['se coupe|se taillade|me coupe', 'bras|veines|poignets', 1],
+  ],
+  'stiff-neck': [
+    ['peut pas|narrive pas|arrive pas', 'menton', 2],
+    ['crie|pleure|hurle', 'plie cou|bouge cou|tourne cou|plie nuque|bouge nuque', 4],
+  ],
   'chest-pain': [
+    ['pale', 'tient poitrine', 3],
+    ['frotte poitrine|tient poitrine|frotte thorax', 'transpire|sueur|sueurs|pale', 5],
     ['lance|elance|mal|douleur*|pression', 'poitrine|thorax', 2],
     ['douleur*|pression|serr*|brulure*|oppress*|tient|ecras*', 'poitrine', 3],
     ['poitrine', 'serr*|mal|brule|douloureuse', 2],
   ],
   breathing: [
+    ['respire', 'cotes', 4],
+    ['cotes', 'creusent|creuse', 1],
+    ['halete|haletant|haletante', 'levres|air|souffle', 4],
     ['mal|difficulte*|peine', 'respir*|souffle', 2],
     ['respir*', 'mal|difficile|difficilement|bruyamment', 2],
   ],
   stroke: [
+    ['narrive pas|narrive plus|arrive pas|peut pas|peut plus', 'sourire', 1],
+    ['parle|paroles', 'na aucun sens|na pas de sens|nont aucun sens', 3],
+    ['tenir verre|tenir fourchette|tenir cuillere|tenir stylo|tenir tasse', 'tout coup|tout dun coup|soudain|soudainement', 2],
+    ['trouve plus|trouve pas', 'mots', 0],
     ['mots', 'pas de sens|aucun sens', 3],
     ['visage|bouche', 'tombe*|travers|tordu*|paralys*', 2],
     ['bras|jambe|corps', 'paralys*|mou|molle', 1],
@@ -325,24 +343,33 @@ const PAIRS_FR = {
     ['tete', 'dun coup|soudain*|brutal*', 5],
   ],
   'severe-bleeding': [
+    ['coupure|plaie|sang', 'traverse tous pansements|traverse pansement|traverse serviette|traverse bandage', 3],
     ['sang', 'partout', 1],
     ['saign*', 'beaucoup|enormement|partout|abondamment', 1],
   ],
   'loss-of-consciousness': [
+    ['narrive pas|narrive plus|narrivons pas|arrive pas|arrive plus', 'reveiller mere|reveiller pere|reveiller mari|reveiller femme|reveiller fils|reveiller fille|reveiller maman|reveiller papa|reveiller mamie|reveiller papi|reveiller bebe|reveiller frere|reveiller soeur|reveiller ami|reveiller amie', 1],
+    ['ecroule|ecroulee|effondre|effondree', 'cuisine|sol|chaise|rue|salon|douche|escalier|par terre', 2],
+    ['trembler|tremble|secousses', 'mou|molle|repond plus|repond pas', 6],
+    ['yeux', 'revulses|retournes|revulsent', 2],
+    ['mamie|papi|maman|papa|il|elle|mari|femme|fils|fille|pere|mere', 'reagit peine|reagit plus|reagit pas', 1],
     ['perdu|perd', 'conscience|connaissance', 0],
     ['reveille', 'plus|pas', 0],
   ],
   anaphylaxis: [
+    ['cacahuete*|arachide*|noix|noisettes|crevettes|guepe|abeille|piqure', 'visage gonfle|visage enfle|visage est gonfle|visage est enfle|visage qui gonfle', 4],
     ['pique|piquee|piqure', 'je gonfle|visage gonfle|gonfle de partout', 5],
     ['gorge', 'se serre|se ferme', 1],
     ['levres|langue', 'gonfl*', 4],
     ['gorge', 'gonfler', 4],
   ],
   'blood-cough-vomit': [
+    ['vomi|vomit|vomis', 'sang', 4],
     ['crach*|touss*|vomi*', 'sang', 3],
     ['sang', 'tousse*|vomi*', 2],
   ],
   'poisoning-overdose': [
+    ['pris|avale', 'toute boite|tout flacon|tout tube|toute plaquette', 1],
     ['pris', '# dolipranes|# doliprane|# cachets|# comprimes|# pilules|# medicaments', 1],
     ['mange|avale', 'des pilules|des cachets|des medicaments|des comprimes', 0],
     ['tous|toutes', 'cachets dun coup|medicaments dun coup|comprimes dun coup|pilules dun coup', 1],

@@ -776,6 +776,46 @@ Se le atoró un hueso en la garganta y no puede respirar
 Mi papá se puso pálido y se agarra el pecho
 No logro despertar a mi mamá
 Mi hijo quiere hacerse daño
+Mon père dit qu'il a un poids sur la poitrine
+Ma femme a la poitrine serrée et ça descend dans la mâchoire
+Il se frotte la poitrine et il transpire beaucoup
+Papa halète et ses lèvres sont grises
+Mon fils respire très vite et ses côtes se creusent
+Ma fille ne peut dire qu'un mot à la fois tellement elle est essoufflée
+Maman s'est réveillée avec un côté du visage qui tombe
+Papi ne trouve plus ses mots tout d'un coup
+Mon mari n'arrive plus à tenir son verre tout à coup
+Elle parle mais ça n'a aucun sens
+Ma mère n'arrive pas à sourire droit
+Il dit que c'est le pire mal de tête qu'il ait jamais eu
+La coupure à la jambe traverse tous les pansements
+Ma sœur m'a dit qu'elle a un plan pour mettre fin à ses jours
+Mon ado se coupe les bras
+Mon ami m'a dit adieu et dit qu'il ne manquera à personne
+Mon fils dit qu'il voudrait être mort
+J'ai trouvé mon colocataire évanoui et je n'arrive pas à le réveiller
+Mamie réagit à peine
+Elle s'est effondrée sur sa chaise et ne répond plus
+Ma fille fait une crise et ses yeux se sont révulsés
+Il est tombé et s'est mis à trembler et maintenant il est tout mou
+Mon fils a mangé des cacahuètes et son visage gonfle
+Après la piqûre d'abeille elle sent sa gorge se fermer
+Sa langue est tellement gonflée qu'elle ne peut pas parler
+Mon mari crache du sang quand il tousse
+Papa a vomi quelque chose avec du sang
+Ma fille a beaucoup de fièvre et crie quand je lui plie le cou
+Mon fils a de la fièvre et ne peut pas mettre le menton sur la poitrine
+Mon petit a avalé des comprimés de la pharmacie
+Mon frère a pris toute la boîte de Doliprane
+Mon fils a bu de la javel
+Ma copine a mélangé des cachets et de l'alcool et ne se réveille pas
+Il est inconscient mais il respire
+Papa s'est écroulé dans la cuisine
+Mon mari a arrêté de respirer et il est bleu
+Elle s'étouffe avec un morceau de viande
+Il a un os coincé dans la gorge et ne peut plus respirer
+Mon père est devenu pâle et se tient la poitrine
+Je n'arrive pas à réveiller ma mère
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
