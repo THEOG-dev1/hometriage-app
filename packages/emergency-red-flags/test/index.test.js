@@ -103,6 +103,20 @@ test('long and short forms mean the same', () => {
   ]) assert.deepEqual(checkEmergency(text).matches, [], text);
 });
 
+test('catches everyday Spanish wording', () => {
+  for (const text of [
+    'siento un peso en el pecho', 'no está respirando', 'dejó de respirar', 'le cuesta trabajo respirar',
+    'se le durmió la cara', 'está arrastrando las palabras', 'le está dando un derrame', 'está sangrando mucho',
+    'no puedo parar la sangre', 'quiere morirse', 'quiere hacerse daño', 'no reacciona', 'le dio un ataque epiléptico',
+    'se le está cerrando la garganta', 'se le hinchó la lengua', 'tose sangre', 'hay sangre en el vómito',
+    'se tomó muchas pastillas', 'un dolor de cabeza muy fuerte de repente',
+  ]) assert.ok(checkEmergency(text).emergency, text);
+  for (const text of [
+    'se le durmió el pie', 'me lastimé la espalda', 'me muero de hambre', 'le sangra un poco la nariz',
+    'tomo una pastilla para la presión', 'me pica la garganta', 'durmió de lado', 'no puedo dormir', 'tiene la nariz hinchada',
+  ]) assert.deepEqual(checkEmergency(text).matches, [], text);
+});
+
 test('ignoring small words does not cause false alarms', () => {
   for (const text of [
     'in the end, life goes on', 'my weekend life is busy', 'pain in his knee', 'her baby blue blanket is itchy',
