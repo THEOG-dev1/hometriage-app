@@ -1141,11 +1141,11 @@ function tr(text){return LANG==='es'?(ES[text]||text):text;}
    A message still loading when the next step begins belongs to the old one, so it is dropped. */
 let moves=0;
 /* say(): typing indicator -> delay -> render. Returns nothing if the message was dropped. */
-async function say(html,opts,always){
+async function say(html,opts){
   const m=moves,t=showTyping();
   await delay(420+Math.random()*200);
   t.remove();
-  if(moves!==m&&!always)return;
+  if(moves!==m)return;
   return bubbleBot(html,opts);
 }
 
@@ -1356,7 +1356,7 @@ function findCareHTML(mode){
   return '<div class="actrow">'+inner+'</div>';
 }
 
-async function showEmergency(why,selfHarm){
+function showEmergency(why,selfHarm){
   moves++;state.phase="done";state.result='er911';lockOptions();clearRestart();
   input.blur(); // Closes the phone's keyboard, so the call button is on screen.
   const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span>'
@@ -1364,7 +1364,7 @@ async function showEmergency(why,selfHarm){
     +'<h2>'+T('headEr')+'</h2><p class="reason">'+why+'</p>'
     +caregiverHTML()+findCareHTML('er')+summaryButtonHTML()
     +'<div class="why">'+T('erWhy')+'</div></div>';
-  await say(html,null,true);addRestart();
+  bubbleBot(html);addRestart(); // at once, without the typing pause
 }
 /* What led to the result, so that people can see and correct it. */
 function reasons(){
