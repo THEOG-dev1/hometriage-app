@@ -145,6 +145,26 @@ test('a slow AI answer never continues past an emergency', async ({ page }) => {
   expect(await page.evaluate('state.phase')).toBe('done');
 });
 
+test('French leaves no English behind', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'fr', size: '1' })));
+  await page.goto('/');
+  await expect(option(page, 'Santé mentale')).toBeVisible();
+  await type(page, 'je tousse');
+  await expect(option(page, /^Non$/)).toBeVisible();
+  for (let i = 0; i < 3; i++) await answer(page, /^Non$/);
+  await option(page, 'Non, ou').tap();
+  await expect(page.locator('.card').first()).toBeVisible();
+  await expect(stream(page)).not.toContainText(/\b(the|your|with|and)\b/i);
+});
+
+test('"je n’arrive pas à respirer" opens the 911 screen in French', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'fr', size: '1' })));
+  await page.goto('/');
+  await expect(option(page, 'Santé mentale')).toBeVisible();
+  await type(page, 'je n’arrive pas à respirer');
+  await expect(page.locator('.card a.callbtn[href="tel:911"]')).toBeInViewport({ ratio: 1 });
+});
+
 test('Spanish leaves no English behind', async ({ page }) => {
   await open(page);
   await page.tap('#setBtn');
