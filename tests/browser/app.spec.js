@@ -808,3 +808,18 @@ test('the keyboard and screen reader keep their place after an answer', async ({
   await expect(page.locator('.card.red .tier')).toBeFocused();
   await expect(page.getByRole('img', { name: 'You' }).last()).toBeVisible();
 });
+
+test('an answer that starts with yes counts, and its details reach the summary', async ({ page }) => {
+  await open(page);
+  await type(page, 'cough');
+  await expect(option(page, 'Yes')).toBeVisible();
+  await type(page, 'Yes, since Monday');
+  await expect(page.locator('.msg.bot').last()).toContainText('short of breath');
+  await type(page, 'no but it hurts a bit');
+  await expect(page.locator('.msg.bot').last()).toContainText("couldn't read that as an answer");
+  await answer(page, 'No');
+  await answer(page, 'No');
+  await page.getByRole('button', { name: 'Summary for my doctor' }).tap();
+  await expect(page.locator('#sumView')).toContainText('Yes, since Monday');
+  await expect(page.locator('#sumView')).toContainText('Answered yes');
+});
