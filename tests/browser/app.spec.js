@@ -413,6 +413,23 @@ test('988 is shown when the AI notices self-harm that no keyword matched', async
   await expect(page.locator('.card a[href="tel:988"]')).toBeVisible();
 });
 
+test('someone who writes about a baby is sent to the baby’s doctor, not to the questions', async ({ page }) => {
+  await open(page);
+  await type(page, 'my baby has a cough');
+  await expect(stream(page)).toContainText('Is this about a child under 2?');
+  await option(page, /^Yes$/).tap();
+  await expect(page.locator('.msg.bot').last()).toContainText('Call the child');
+  await expect(page.locator('.opt:enabled')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Start over' })).toBeVisible();
+  await type(page, 'I have had a cough since I had my baby');
+  await expect(stream(page).getByText('Is this about a child under 2?')).toHaveCount(2);
+  await type(page, 'nope');
+  await expect(stream(page)).toContainText('cough, cold or sore throat');
+  await expect(option(page, /^Not sure$/)).toBeVisible();
+  await type(page, 'my newborn can’t breathe');
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
+});
+
 test('the AI also reads what is typed in the middle of the questions', async ({ page }) => {
   await page.addInitScript(() => {
     window.claude = { complete: async (prompt) => (prompt.includes('all going dark')
