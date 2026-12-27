@@ -255,7 +255,7 @@ const PAIRS_FR = {
     ['parle', 'ivre|bizarrement', 4],
   ],
   'severe-headache': [
-    ['tete', 'dun|coup|soudain*|brutal*', 5],
+    ['tete', 'dun coup|soudain*|brutal*', 5],
   ],
   'severe-bleeding': [
     ['sang', 'partout', 1],
