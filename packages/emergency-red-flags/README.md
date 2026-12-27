@@ -28,7 +28,8 @@ checkEmergency('No puedo respirar', { lang: 'es' }).matches[0].message;
 
 Both languages are always checked. `lang` (`'en'` or `'es'`) only sets the language of the messages.
 
-It isn't on npm yet. For now, copy `index.js` into your project.
+If you are reading this on npm, install it with `npm install emergency-red-flags`. If you are
+reading it on GitHub, you can also copy `index.js` into your project.
 
 ## What it looks for
 
