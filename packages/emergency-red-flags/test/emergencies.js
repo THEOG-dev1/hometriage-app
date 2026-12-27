@@ -653,6 +653,50 @@ sa nuque est raide
 il n'a plus de pouls
 douleur à la poitrine
 dolor de pecho
+mi esposo se agarra el pecho y suda mucho
+me aprieta el pecho desde hace rato
+siento como un elefante en el pecho
+me falta el aire al estar acostada
+mi mama no puede ni hablar de lo que le cuesta respirar
+mi hijo respira muy rapido y se le hunden las costillas
+se esta ahogando con un pedazo de carne
+se le trabo la lengua y no se le entiende
+se le cayo un lado de la cara
+no puede levantar el brazo izquierdo
+de repente no puede mover la pierna
+habla raro desde esta manana
+el peor dolor de cabeza que he tenido
+me exploto un dolor de cabeza de la nada
+no para de salirle sangre de la pierna
+esta sangrando a chorros
+se corto muy feo y no para la sangre
+ya no quiero estar aqui
+estoy pensando en quitarme la vida
+mi hija dice que se quiere morir
+quisiera no despertar mas
+se tomo un monton de pastillas
+mi nino se trago cloro
+bebio liquido para limpiar
+le dieron convulsiones
+esta temblando todo el cuerpo y no contesta
+se desmayo y no despierta
+no reacciona cuando le hablo
+se quedo inconsciente en el bano
+se le esta cerrando la garganta
+se le hincho la lengua despues de comer mani
+le pico una abeja y no puede respirar
+esta vomitando sangre
+escupi sangre al toser
+tiene fiebre y no puede doblar el cuello
+tengo la nuca tiesa y fiebre
+se le pusieron los labios morados
+esta azul y no respira
+me duele el pecho y el brazo
+siento que me voy a morir me falta aire
+mi papa esta tirado en el piso y no responde
+se metio demasiada droga
+creo que le esta dando un derrame
+le esta dando un infarto
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.

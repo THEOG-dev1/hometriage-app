@@ -676,4 +676,23 @@ tengo el estómago hinchado
 siento la cara grasosa
 el lado derecho de la espalda me molesta
 me duele un diente cuando tomo frío
+me falta dinero para la consulta
+se me trabo el telefono
+se me durmio el pie un ratito
+mi hijo se trago un chicle
+me pico un mosquito en el brazo
+me sangran un poco las encias
+se le cayo un diente
+no quiero estar aqui en el trabajo con gripe
+se me hinchó el dedo
+estoy cansada de toser
+tengo los pies frios y morados del frio
+me tiembla el cuerpo de frio con la fiebre
+estoy temblando de todo el cuerpo por la fiebre
+no puedo levantar el brazo por el dolor de hombro
+no puedo mover la pierna por un calambre
+se me traba la puerta
+no para de salir agua de la llave
+mi nuca me duele por la almohada
+trague saliva y me dolio
 `.trim().split(/\n+/);
