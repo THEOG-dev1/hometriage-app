@@ -333,7 +333,7 @@ const RULES = [
   {
     id: 'stroke',
     phrases: {
-      en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'speech slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my face numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke', 'face looks droop', 'he cant talk', 'she cant talk', 'cant talk right', 'words are coming out wrong', 'arm is weak', 'left side went numb', 'right side went numb', 'left side is numb', 'right side is numb', 'half my face is numb', 'cant feel my left side', 'cant feel my right side', 'cant feel one side', 'cant move one side', 'cant move my right side', 'cant move my left side', 'cant smile', 'get his words out', 'get her words out', 'get my words out', 'get the words out', 'speech is messed up', 'speech is garbled', 'speech is weird'],
+      en: ['stroke symptoms', 'this a stroke', 'face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'speech slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my face numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke', 'face looks droop', 'he cant talk', 'she cant talk', 'cant talk right', 'words are coming out wrong', 'arm is weak', 'left side went numb', 'right side went numb', 'left side is numb', 'right side is numb', 'half my face is numb', 'cant feel my left side', 'cant feel my right side', 'cant feel one side', 'cant move one side', 'cant move my right side', 'cant move my left side', 'cant smile', 'get his words out', 'get her words out', 'get my words out', 'get the words out', 'speech is messed up', 'speech is garbled', 'speech is weird'],
       es: ['cara caida', 'cayo un lado de la cara', 'no puedo mover un lado', 'no puede mover un lado', 'un lado dormido', 'durmio la cara', 'durmio un lado', 'arrastrando las palabras', 'dando un derrame', 'embolia', 'no siento un lado', 'cara torcida', 'no puedo hablar', 'no puede hablar', 'arrastro las palabras', 'arrastra las palabras', 'debilidad en un lado', 'debil de un lado', 'entumecido un lado', 'dormido un lado', 'debilidad en un brazo', 'debilidad en el brazo', 'no puedo mover el brazo', 'no puede mover el brazo', 'se me durmio la cara', 'derrame cerebral'],
     },
     message: {
@@ -1064,6 +1064,30 @@ const MATCH_ES={
   general:["cansado","cansada","cansancio","fatiga","fiebre","calentura","escalofrios","debil","malestar","me siento mal"]
 };
 /* Short words must match whole ("ear" is not in "heart"); longer ones may be word starts. */
+/* Everyday wording, slang and misspellings for the same categories. */
+const MATCH_MORE={
+  respiratory:["hacking","catarro","throat","scratchy","snot","mucus","phlegm","stuffed up","blocked nose","lost my voice","hoarse","flu","sinus","wheez","post nasal","swollen glands","covid","coff","flema","ronco","ronca","nariz tapada"],
+  gi:["my guts","gases","be sick","ate something bad","threw up","throwing up","puk","the runs","tummy","queasy","food down","constipat","poop","food poisoning","heartburn","reflux","indigestion","bloated","gassy","loose stool","diarhea","diarreah","diarrea","nauseous","nausious","asco","estrenid","acidez","agruras"],
+  head:["forehead","head is pounding","head is throbbing","head really hurts","splitting head","head ache","migrane","migrain","headake","hedache","revienta la cabeza","duele mucho la cabeza"],
+  skin:["bee sting","wasp sting","sting","hives on","cold sore","athletes foot","mosquito bite","acne","chapped","splinter","toenail","broken nail","dandruff","labios partidos","caspa","spider","insect bite","bitten","cracked","red dots","poison ivy","sunburn on my","bug bite","tick","bit me","stung","scrape","pimple","sunburn","eczema","ringworm","bruise","peeling","infected cut","me pico","picadura","granos","moreton","quemadura de sol"],
+  urinary:["stings when i go","when i go to the bathroom","orino","hago pipi"],
+  musculoskeletal:["sore arm","fell asleep","se me durmio","charley horse","restless legs","sciatica","arthritis","hamstring","calf pain","heel pain","leg cramp","foot cramp","sore from the gym","stiff","calambre"],
+  eye:["pinkeye","eyes are itchy","itchy eye","eyes itch","cant see","seeing double","double vision","stye","veo doble","no veo bien"],
+  ear:["cant hear","hard of hearing","no oigo"],
+  dental:["cavity","jaw","tongue","la lengua","canker sore","filling","toothace","wisdom teeth","dolor de muelas","rompio un diente"],
+  allergy:["allergic","hayfever"],
+  mentalHealth:["burned out","burnt out","cant cope","feeling low","really low","feel empty","hopeless","stop worrying","worry all","worry too","crying","feel down","lonely","insomnia","nervous","feel sad","sad all","anxeity","anxios","depresed","nervioso","nerviosa","insomnio","muy solo","muy sola"],
+  injury:["me corte","dropped a","in a door","in the door","jammed","slammed","accident","crash","rolled my","hit in the","got hit","me pegue","accidente","choque"],
+  dizziness:["is spinning","woozy","light headed","dizy","my balance"],
+  general:["body aches","duele el cuerpo","feel awful","feel like crap","feel terrible","no energy","exhausted","have a temperature","feaver","night sweat","hot and cold","feel good","feel well","feel right","not feeling well","not feeling good","under the weather","siento fatal","todo el cuerpo","temperatura","no me siento bien"]
+};
+/* A body part alone is a weak clue, so any other match beats it. */
+const BODY_PARTS={
+  respiratory:["nose","nariz"],
+  gi:["belly","panza","barriga"],
+  head:["head","cabeza"],
+  musculoskeletal:["neck","arm","hand","finger","thumb","leg","thigh","calf","shin","foot","feet","heel","toe","hip","back","brazo","mano","dedo","pierna","pie","pies","talon","cuello"]
+};
 function mentions(padded,word){
   const w=normalize(word);
   if(w.length>4)return padded.includes(' '+w);
@@ -1071,12 +1095,13 @@ function mentions(padded,word){
 }
 function clusterWords(k,text){
   const t=' '+normalize(text)+' ';
-  return [...CLUSTERS[k].match,...MATCH_ES[k]].filter(w=>mentions(t,w));
+  return [...CLUSTERS[k].match,...MATCH_ES[k],...MATCH_MORE[k]].filter(w=>!(BODY_PARTS[k]||[]).includes(w)&&mentions(t,w));
 }
 function detectCluster(text){
-  let best=null,bh=0;
+  const t=' '+normalize(text)+' ';let best=null,bh=0;
   for(const k in CLUSTERS){
-    const h=clusterWords(k,text).length;
+    let h=clusterWords(k,text).reduce((n,w)=>n+w.split(' ').length,0);
+    if((BODY_PARTS[k]||[]).some(w=>mentions(t,w)))h+=.5;
     if(h>bh){bh=h;best=k;}
   }
   return {key:best,hits:bh};
