@@ -29,7 +29,7 @@ so it never fully breaks.
 
 It never names a disease. Naming a condition is what turns software into a regulated
 medical device and is where symptom checkers do the most harm. This tool decides
-**urgency** — self-care, see a clinician soon, or seek urgent care — which is the
+**urgency** — self-care, see a doctor or nurse soon, or seek urgent care — which is the
 safer and more useful problem.
 
 ## Safety design (worth knowing)
