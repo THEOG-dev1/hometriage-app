@@ -190,6 +190,37 @@ crooked teeth
 crooked toe
 smile lines
 I cut my hair and my scalp itches
+my chest is itchy from a sunburn
+pimple on my chest
+I have a chest cold
+sore ribs after a workout
+my arm hurts where I got my flu shot
+my foot fell asleep but it's fine now
+I bit my lip and it bled a little
+small paper cut
+my gums bleed when I floss
+swollen finger from a ring
+my face is oily
+mild headache after work
+headache from too much screen time
+I took one ibuprofen
+can I take allergy pills with coffee
+I ate too much candy
+I feel stressed about school
+I'm tired all the time
+my legs are sore from running
+dizzy when I stand up fast
+I have hiccups
+my nose is stuffed and I breathe through my mouth
+my voice is hoarse
+I have pink eye
+bug bite that itches
+my back hurts from lifting
+cramps from my period
+I need to stop and take a deep breath
+my son ate and then took a nap
+more tired than usual
+I got stung by a bee on my finger
 
 me duele la cabeza
 tengo catarro
@@ -306,4 +337,18 @@ amygdales gonflées, mal de gorge
 bouger le bras me fait un peu mal
 j'ai mal en respirant par le nez
 mon enfant a bu trop de jus
+me pica el pecho
+tengo un grano en la cara
+me sangran un poco las encías
+se me durmió el pie un rato
+tengo los labios secos
+me duele el cuello por dormir mal
+tomé una pastilla para la alergia
+me duele la cabeza un poco
+tengo hipo
+tengo la nariz tapada
+comí mucho
+me siento cansado
+tengo tos seca
+me duelen las piernas por correr
 `.trim().split(/\n+/);

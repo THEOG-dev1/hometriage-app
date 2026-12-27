@@ -187,6 +187,38 @@ he took a whole bottle of pills
 my kid ate detergent pods
 she's been poisoned
 he drank antifreeze
+it feels like a brick is sitting on my chest
+my chest has been killing me since this morning
+sharp pains in my chest when I climb stairs
+there's a squeezing feeling in my chest
+my husband grabbed his chest and sat down
+he's breathing really fast and his lips look blue
+she stopped breathing for a few seconds
+I keep having to stop to catch my breath
+my grandma's mouth is drooping on one side
+dad's speech is all slurred
+my right arm went numb out of nowhere
+I can't feel the left side of my face
+he's talking but the words don't make sense
+she just fainted in the kitchen
+he blacked out for a minute
+I found him unconscious
+she won't wake up no matter what I do
+he had a seizure
+her whole body was jerking
+I cut myself and the blood won't stop
+blood is spurting from the cut
+he's bleeding through the bandage
+my lips are puffing up after eating peanuts
+I got stung and my face is swelling
+there was blood when I threw up
+I swallowed some bleach by accident
+she took a whole bottle of Tylenol
+I took way more pills than I should have
+I've been thinking about ending it all
+this is the worst headache I've ever had
+my head hurts so bad and my neck won't bend
+high fever and a stiff neck
 
 mi papá se agarra el pecho
 me duele mucho el pecho y sudo
@@ -395,6 +427,20 @@ il a pris beaucoup trop de somnifères
 j'ai le pire mal de tête que j'ai jamais eu
 un mal de tête très violent est arrivé d'un coup
 j'ai de la fièvre et le cou raide
+me aprieta mucho el pecho
+le falta el aire a mi mamá
+no puedo jalar aire
+se le torció la boca
+se le durmió medio cuerpo
+mi abuelo habla enredado
+se desmayó en el baño
+se le hinchó la cara y la lengua
+mi hijo tomó cloro
+me quiero matar
+es el peor dolor de cabeza de mi vida
+tiene fiebre y el cuello duro
+no puede levantar el brazo y habla raro
+no puede doblar el cuello
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
@@ -413,9 +459,9 @@ he can't lift his arm
 my head suddenly exploded with pain
 I used my epipen
 no me contesta y no se mueve
-no puede levantar el brazo y habla raro
 se está poniendo morado
 no despierta
 no puede doblar el cuello
 son visage est tout de travers
+my toddler ate my blood pressure pills
 `.trim().split(/\n+/);
