@@ -758,3 +758,11 @@ test('the package demo shows the result as someone types', async ({ page }) => {
   await page.evaluate(axe);
   expect(await page.evaluate(() => window.axe.run().then((r) => r.violations.map((v) => v.id)))).toEqual([]);
 });
+
+test('a message taller than the screen is shown from its top', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 420 });
+  await open(page);
+  await type(page, 'something odd');
+  await expect(option(page, 'Just feel unwell')).toBeAttached();
+  await expect(page.getByText('If it could be an emergency, call 911 now.')).toBeInViewport({ ratio: 1 });
+});
