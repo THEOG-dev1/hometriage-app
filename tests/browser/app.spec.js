@@ -166,6 +166,25 @@ test('read aloud says the message and its choices, but not Yes and No', async ({
   await expect.poll(spoken).toContain('911');
 });
 
+test('the 911 button stays on screen when the keyboard covers part of the page', async ({ page }) => {
+  await page.addInitScript(() => {
+    const view = Object.assign(new EventTarget(), { height: innerHeight, scale: 1 });
+    Object.defineProperty(window, 'visualViewport', { value: view });
+    window.keyboard = (height, scale = 1) => { Object.assign(view, { height, scale }); view.dispatchEvent(new Event('resize')); };
+  });
+  await open(page);
+  const height = () => page.evaluate(() => document.body.getBoundingClientRect().height);
+  const full = await height();
+  await page.evaluate(() => window.keyboard(330));
+  expect(await height()).toBe(330);
+  await expect(page.locator('header a[href="tel:911"]')).toBeInViewport({ ratio: 1 });
+  expect((await page.locator('#sendBtn').boundingBox()).y).toBeLessThan(330);
+  await page.evaluate(() => window.keyboard(330, 2)); // zoomed in, not a keyboard
+  expect(await height()).toBe(full);
+  await page.evaluate(() => window.keyboard(innerHeight));
+  expect(await height()).toBe(full);
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
