@@ -50,7 +50,7 @@ for (const [key, w] of Object.entries(WATCH)) {
 out += `
 # Words that open the 911 screen
 
-The app also checks what people type for emergency warning signs. The list follows MedlinePlus: [recognizing medical emergencies](https://medlineplus.gov/ency/article/001927.htm) and [when to use the emergency room](https://medlineplus.gov/ency/patientinstructions/000593.htm). The exact phrases are the app's own. Gunshot and stab wounds and cut-off fingers are not named there. The app counts them as a "deep or large wound".
+The app also checks what people type for emergency warning signs. The list follows MedlinePlus: [recognizing medical emergencies](https://medlineplus.gov/ency/article/001927.htm) and [when to use the emergency room](https://medlineplus.gov/ency/patientinstructions/000593.htm). The exact phrases are the app's own. Gunshot and stab wounds and cut-off fingers are not named there. The app counts them as a "deep or large wound". Swallowed batteries and magnets come from MedlinePlus on [swallowed objects](https://medlineplus.gov/ency/article/000036.htm), which says to contact a health care provider or call 911 if a child may have swallowed something. The app shows the 911 screen at any age.
 `;
 
 const file = new URL('../docs/medical-sources.md', import.meta.url);
