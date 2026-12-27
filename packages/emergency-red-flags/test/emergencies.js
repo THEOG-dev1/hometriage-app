@@ -293,6 +293,47 @@ my daughter says she wants to die
 he's threatening to kill himself
 he has a fever and can't touch his chin to his chest
 chest pain
+theres a weight on my chest and im sweating
+my chest is throbbing
+chest hurts when i lay down and im dizzy
+i cant take a full breath
+cant get a deep breath
+breathing is getting worse
+lungs feel like theyre closing up
+hes wheezing and cant finish a sentence
+choking on a piece of meat
+her face looks lopsided
+he woke up and cant move one arm
+numb on one side
+my speech is messed up
+grandma isnt making sense
+head pain came on like a lightning bolt
+cut my leg and it wont quit bleeding
+bleeding like crazy
+blood pouring out of his nose
+she hit an artery
+he fell unconscious
+she blacked out while driving
+wont wake up from nap
+having a fit and shaking
+eyes rolled back and shes jerking
+throat swelling after peanut butter
+lips are huge after a bee sting
+i vomited blood
+coughed up a clot of blood
+there is blood in my vomit
+she ate a bunch of gummies with thc and wont wake up
+mixed bleach and ammonia and breathed it in
+took double my insulin
+he took too much oxycodone
+i want to end my life
+i keep thinking about killing myself
+im going to hurt myself tonight
+i dont want to wake up tomorrow
+theres no point in living
+feeling suicidal
+my friend said shes going to kill herself
+neck is so stiff i cant look down and i have a fever
 
 mi papá se agarra el pecho
 me duele mucho el pecho y sudo
@@ -543,4 +584,6 @@ mom suddenly can't talk
 I can't see all of a sudden
 vomit looks like coffee grounds
 headache like I got hit with a bat out of nowhere
+heart feels like its going to explode
+swallowed a battery
 `.trim().split(/\n+/);
