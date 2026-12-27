@@ -14,22 +14,22 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(respond(request));
+  const network = download(request);
+  event.waitUntil(network.catch(() => {})); // Keep a slow download going, for the next visit.
+  event.respondWith(respond(request, network));
 });
 
-async function respond(request) {
-  const cache = await caches.open(CACHE);
-  // If nothing answers within 4 seconds, use the saved copy.
-  const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), 4000);
-  try {
-    const response = await fetch(request, { cache: 'no-cache', signal: abort.signal });
-    clearTimeout(timer);
-    if (response.ok) await cache.put(request, response.clone());
-    return response;
-  } catch (error) {
-    const saved = await cache.match(request, { ignoreSearch: true });
-    if (saved) return saved;
-    throw error;
-  }
+async function download(request) {
+  const response = await fetch(request, { cache: 'no-cache' });
+  if (response.ok) await (await caches.open(CACHE)).put(request, response.clone());
+  return response;
+}
+
+// Uses the saved copy if the download fails, or hasn't finished after 4 seconds.
+async function respond(request, network) {
+  const saved = await (await caches.open(CACHE)).match(request, { ignoreSearch: true });
+  if (!saved) return network;
+  const usable = network.then((response) => (response.ok ? response : saved), () => saved);
+  const timeout = new Promise((resolve) => setTimeout(resolve, 4000, saved));
+  return Promise.race([usable, timeout]);
 }

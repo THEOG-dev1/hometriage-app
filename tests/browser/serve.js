@@ -9,12 +9,18 @@ const types = {
   '.webmanifest': 'application/manifest+json',
 };
 
-createServer((request, response) => {
+const start = (port, state = {}) => createServer((request, response) => {
+  if (state.broken) return response.writeHead(503).end();
   const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
   const file = normalize(join(root, path.endsWith('/') ? `${path}index.html` : path));
   if (!file.startsWith(root + sep)) return response.writeHead(403).end();
   readFile(file, (error, body) => {
     if (error) return response.writeHead(404).end();
-    response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
+    response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
+    if (state.stalled) return response.write(body.subarray(0, 1000)); // Starts, but never finishes.
+    response.end(body);
   });
-}).listen(8124, '127.0.0.1');
+}).listen(port, '127.0.0.1');
+
+if (require.main === module) start(8124);
+module.exports = { start };
