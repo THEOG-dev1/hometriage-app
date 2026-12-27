@@ -88,3 +88,10 @@ test('small talk does not pick a category', () => {
     assert.equal(detectCluster(text).key, null, text);
   }
 });
+
+test('Spanish keeps the emergency room and urgent care apart', () => {
+  // "Urgencias" can mean either one, so the app never uses it alone.
+  for (const text of [...Object.values(STR.es), ...Object.values(ES)]) {
+    assert.doesNotMatch(text, /\burgencias\b/i, text);
+  }
+});
