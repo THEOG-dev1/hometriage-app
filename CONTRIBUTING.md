@@ -15,9 +15,20 @@ Issues are public, so never include names, health records or other personal deta
 - **Try it on your phone**, especially with VoiceOver, TalkBack, large text or a slow connection.
 - **Fix something.** For anything bigger than a small fix, open an issue first so we can agree on it.
 
+### Good first changes
+
+- Pick a sentence from `STILL_MISSED` in `packages/emergency-red-flags/test/emergencies.js` and make the
+  emergency check catch it, without flagging anything in `everyday.js`.
+- Write ten sentences the way you or your family would describe an emergency, run them through the
+  check, and add the ones it gets right or wrong to the tests.
+- Add everyday complaints that open the 911 screen by mistake.
+
+These need no medical decision, as long as they are only new ways to say a warning sign that is
+already listed.
+
 ## Rules the app keeps
 
-1. It never names a disease. It only says how soon to get care.
+1. It never tells someone which disease they have. It only says how soon to get care.
 2. The emergency check runs before anything else, and it prefers a false alarm to a miss.
 3. AI may read a message and flag an emergency. It never sets the urgency level.
 4. Symptoms and answers are never saved or sent to a server of ours.
