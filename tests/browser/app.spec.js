@@ -284,6 +284,22 @@ test('settings can be saved or closed without scrolling', async ({ page }) => {
   expect(await page.evaluate('DARK')).toBe(false);
 });
 
+test('printing shows the summary when it is open, and otherwise the conversation', async ({ page }) => {
+  await open(page);
+  await type(page, 'chest pain');
+  await expect(page.locator('.card')).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.card')).toBeVisible();
+  await expect(page.locator('#sumModal')).toBeHidden();
+  await page.emulateMedia({ media: null });
+  await page.locator('.card').getByRole('button', { name: /summary/i }).tap();
+  await expect(page.locator('#sumPrint')).toBeInViewport({ ratio: 1 });
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#sumView')).toContainText('chest pain');
+  await expect(page.locator('.card')).toBeHidden();
+  await expect(page.locator('#sumPrint')).toBeHidden();
+});
+
 test('the keyboard stays inside an open dialog and returns when it closes', async ({ page }) => {
   await open(page);
   await page.focus('#setBtn');

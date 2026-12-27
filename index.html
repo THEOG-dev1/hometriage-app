@@ -119,9 +119,8 @@
   .modal details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
   .modal summary{cursor:pointer;font-size:calc(13.5px*var(--fs));font-weight:600;color:var(--accent)}
   .modal details p{font-size:calc(12.8px*var(--fs));color:var(--mut);line-height:1.6}
-  .modal-actions{flex-wrap:wrap;display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .modal-actions{flex-wrap:wrap;display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:-22px;margin:6px 0 -22px;padding:12px 0 22px;background:var(--panel)}
   .modal-actions button{padding:10px 18px;border-radius:11px;font-size:calc(14px*var(--fs));font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--mut)}
-  #setModal .modal-actions{position:sticky;bottom:-22px;margin-bottom:-22px;padding:12px 0 22px;background:var(--panel)}
   .modal-actions .primary{background:var(--fill);color:#fff;border:none}
   .modal-actions .primary:hover{background:var(--fillDk)}
 #sumView{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;font-size:calc(14px*var(--fs));line-height:1.5}
@@ -155,12 +154,20 @@
   #offline{display:none;background:var(--amberBg);border-bottom:1px solid var(--amberLn);padding:8px 14px;text-align:center;font-size:calc(13px*var(--fs))}
   #offline.on{display:block}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @page{margin:15mm}
   @media print{
-    body{height:auto;display:block;background:#fff}
-    header,main,#offline,#setModal,#sumModal .noprint{display:none!important}
-    #sumModal{position:static;display:block;padding:0;background:none}
+    :root,html[data-theme="dark"]{color-scheme:light}
+    body,main,.chat{height:auto;display:block;overflow:visible;background:#fff}
+    .stream{overflow:visible;display:block}
+    .msg{max-width:none;margin-bottom:10px;break-inside:avoid}
+    .bot .bubble,.me .bubble,.card,.opt{background:#fff;color:#000;box-shadow:none}
+    .card .why,.card ul{color:#000}
+    header,.composer,.av,.restart,.opt.quiet,.actrow,#offline,#setModal,#sumModal .noprint{display:none!important}
+    body:has(#sumModal.open) main{display:none}
+    #sumModal.open{position:static;display:block;padding:0;background:none}
     #sumModal .modal{width:auto;max-height:none;overflow:visible;border:none;box-shadow:none;padding:0;background:#fff;color:#000}
     #sumView{border:none;padding:0}
+    #sumView h3{color:#333;break-after:avoid}
   }
 </style>
 </head>
