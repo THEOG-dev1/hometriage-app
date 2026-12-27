@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const vm = require('node:vm');
 
@@ -53,4 +53,12 @@ for (const [key, texts] of Object.entries(CASES)) {
 test('short words do not match inside longer ones', () => {
   assert.equal(detectCluster('I had this last year').key, null);
   assert.equal(detectCluster('my heart feels odd').key, null);
+});
+
+test('every file saved for offline use exists', () => {
+  const root = join(__dirname, '..');
+  const files = readFileSync(join(root, 'sw.js'), 'utf8').match(/const FILES = (\[.*\]);/)[1];
+  for (const file of JSON.parse(files.replaceAll("'", '"'))) assert.ok(existsSync(join(root, file)), file);
+  const { icons } = JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
+  for (const { src } of icons) assert.ok(existsSync(join(root, src)), src);
 });
