@@ -209,6 +209,7 @@ test('swapped or missing letters in telling words still trigger', () => {
     'chset pian', 'trouble brething', 'my thraot is closing', 'blooding coughing up bolod', 'im having a haert attack',
     'slured speech', 'she took too many pilsl', 'vomting blood', 'my tounge is sweling', 'worst hedache of my life',
     'dolro de pecho', 'no puedo respriar', 'quiero matrame', 'escupo sanrge',
+    'douluer à la potirine', 'je ne peux pas respier', 'ma lagnue gonfle', 'il a perdu consicence',
   ]) assert.equal(checkEmergency(text).emergency, true, text);
 });
 
