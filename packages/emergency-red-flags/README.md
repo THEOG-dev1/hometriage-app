@@ -56,7 +56,7 @@ async function reply(message) {
 | --- | --- |
 | `emergency` | `true` if at least one warning sign was found |
 | `matches[].id` | Which warning sign, such as `'stroke'`. `RULE_IDS` lists them all |
-| `matches[].phrase` | The phrase that matched, after misspellings were corrected |
+| `matches[].phrase` | The listed phrase that matched. The text can word it a little differently, such as "his" for "my" |
 | `matches[].message` | A short explanation you can show to the person |
 
 It ignores capitals, accents, punctuation, line breaks, stretched letters ("cheeest pain") and
