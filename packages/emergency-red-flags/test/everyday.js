@@ -755,4 +755,24 @@ Me sangró la nariz y empapé un pañuelo
 No puedo agarrar el sueño
 Se me atoró la comida entre los dientes
 Tengo la cara hinchada por una muela
+Mon père reste assis toute la journée et il a mal au dos
+Ma femme a des chaussures trop serrées
+Ma fille ne peut manger que des choses molles à cause d'une dent
+Papi ne trouve plus ses lunettes
+Mon mari n'arrive plus à se retenir d'uriner
+Ma mère a un bouton de fièvre sur la lèvre
+Ma sœur s'est coupé les cheveux et son cuir chevelu gratte
+Mamie est fatiguée et veut dormir
+Mon petit a attrapé un rhume
+Mon frère a pris un Doliprane pour son mal de tête
+Mon fils tousse de temps en temps
+Mon mari ronfle beaucoup
+Ma fille a de la fièvre et ne veut pas se lever
+Sa cheville a gonflé au foot
+J'ai du mal à me réveiller le matin
+Le bruit me réveille la nuit
+J'ai avalé de travers et j'ai toussé
+Mon fils s'est coupé les ongles trop court
+J'ai coincé mon doigt dans la porte
+Ce formulaire n'a aucun sens et j'ai la grippe
 `.trim().split(/\n+/);
