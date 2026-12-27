@@ -4,6 +4,14 @@ A home symptom checker that tells you **how soon to get care**, not what disease
 You describe how you feel in plain language; it screens for emergencies first, asks a few
 follow-up questions, and returns one of three urgency levels with clear next steps.
 
+## Try it
+
+Open **[theog-dev1.github.io/hometriage-app](https://theog-dev1.github.io/hometriage-app/)** on your
+phone. In Safari, tap Share, then Add to Home Screen, and it also works offline. The website uses
+keyword matching, without AI.
+
+No clinician has reviewed the medical wording yet, and it is not for children under 2.
+
 ## How to run it (with AI, through your Claude subscription)
 
 This is a single file: `index.html`.
@@ -40,6 +48,7 @@ safer and more useful problem.
 - `sw.js`, `manifest.webmanifest`, `icons/` — let the website version open offline from the Home Screen.
 - `packages/emergency-red-flags/` — the emergency check as a small package other developers can use.
 - `scripts/sync-app.mjs` — copies that check into `index.html`, so the app stays one file.
+- `tests/` — automatic tests, including ones that use the app on a phone-sized screen.
 - `LICENSE` — the MIT license this project is shared under.
 
 ## Status
@@ -47,18 +56,10 @@ safer and more useful problem.
 Working prototype. Covers 14 symptom categories, in English and Spanish. Roadmap: real image analysis for
 photos, a vetted medical knowledge base, and session logging to measure accuracy.
 
-## Working on the code
+## Help improve it
 
-The emergency check lives in `packages/emergency-red-flags/index.js`. After changing it, run:
-
-```sh
-node --test packages/emergency-red-flags/test/*.test.js
-node scripts/sync-app.mjs
-node --test tests/*.test.js
-```
-
-Missed phrases are the most useful thing to report. Open an issue with the exact words
-that should have triggered the emergency screen, without anyone's personal details.
+Missed phrases are the most useful thing to report, and you don't need to write code.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to report one, set up the project and run the tests.
 
 ## Disclaimer
 

@@ -1,0 +1,21 @@
+name: Medical wording or translation
+description: A question, a piece of advice or a translation that is wrong or unclear
+title: "Wording: "
+body:
+  - type: textarea
+    id: now
+    attributes:
+      label: What does the app say now?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Published source, for medical changes
+      placeholder: https://medlineplus.gov/...
