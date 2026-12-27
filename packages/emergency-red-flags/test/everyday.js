@@ -604,4 +604,72 @@ j'ai le ventre gonflé
 j'ai une dent sensible au froid
 mort de rire mais mal au ventre
 j'ai coupé mon doigt avec du papier
+tengo gripa y mocos
+me duele la panza después de comer
+vomité una vez en la mañana
+me muero de hambre
+me muero de sueño
+esta tarea me está matando
+me matan los pies
+tengo la regla muy abundante
+llevo 5 días con la regla
+me salen moretones fácil
+tengo flema en el pecho
+se me acalambró la pierna
+el pantalón me aprieta la barriga
+me aprietan los zapatos
+presión en los oídos en el avión
+no paro de estornudar
+no paro de toser en la noche
+me cuesta tragar por la garganta irritada
+no huelo nada
+no me sabe la comida
+me salieron granitos en la cara
+tengo la cara roja por el sol
+la encía dormida por el dentista
+se me duerme la mano al dormir
+calambres en la noche
+me torcí la muñeca
+me cayó una caja en el pie
+me quemé un poco con la plancha
+uña enterrada
+un ganglio inflamado
+tengo las encías hinchadas
+pies hinchados después del vuelo
+tengo un fuego en el labio
+tengo una llaga en la lengua
+tomo pastillas para la presión
+tengo el azúcar un poco alta
+se me acabaron las pastillas
+se me olvidó tomar la pastilla
+tomé dos vitaminas
+ando depre desde que terminé con mi novio
+estoy nervioso por un examen
+lloro mucho últimamente
+estoy agobiado
+tengo resaca
+tomé mucho anoche
+ronco mucho
+tengo hemorroides
+infección de orina
+sudores en la noche
+bajé de peso
+se me cae el pelo
+me picó una araña y me da comezón
+me rasguñó el gato
+tos seca hace dos semanas
+se me dobla la rodilla
+me jalé un músculo del pecho en el gimnasio
+me falta el apetito
+me falta energía
+me quedé sin voz
+estoy sin ganas de nada
+el niño se cayó de la bici y se raspó
+me pegué en la cabeza con la puerta, solo un chichón
+me salió sangre de una espinilla
+sangro un poco cuando me lavo los dientes
+tengo el estómago hinchado
+siento la cara grasosa
+el lado derecho de la espalda me molesta
+me duele un diente cuando tomo frío
 `.trim().split(/\n+/);
