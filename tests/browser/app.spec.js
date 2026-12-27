@@ -194,6 +194,24 @@ test('the 911 button stays on screen when the keyboard covers part of the page',
   expect(await height()).toBe(full);
 });
 
+test('an unused app that was open for a day loads the newest version, but never drops a visit', async ({ page }) => {
+  await open(page);
+  const comeBack = () => page.evaluate(() => {
+    window.sameLoad = true;
+    const now = Date.now();
+    Date.now = () => now + 25 * 3600 * 1000;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await type(page, 'I have a cough');
+  await comeBack();
+  await expect(stream(page)).toContainText('Sounds like');
+  expect(await page.evaluate(() => window.sameLoad)).toBe(true);
+  await page.evaluate(() => start());
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await Promise.all([page.waitForEvent('load'), comeBack()]);
+  expect(await page.evaluate(() => window.sameLoad)).toBeUndefined();
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
