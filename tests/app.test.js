@@ -62,3 +62,29 @@ test('every file saved for offline use exists', () => {
   const { icons } = JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
   for (const { src } of icons) assert.ok(existsSync(join(root, src)), src);
 });
+
+test('everyday wording reaches the right questions', () => {
+  for (const [text, key] of [
+    ['my throat is killing me', 'respiratory'], ["I've been throwing up all night", 'gi'], ['diarhea', 'gi'],
+    ['my head is pounding', 'head'], ['bug bite on my leg', 'skin'], ['spider bite on my foot', 'skin'],
+    ['my foot hurts', 'musculoskeletal'], ['leg cramps', 'musculoskeletal'], ["I can't see well", 'eye'],
+    ["I can't stop worrying", 'mentalHealth'], ["I'm burned out", 'mentalHealth'], ['the room is spinning', 'dizziness'],
+    ["I don't feel good", 'general'], ['me duele la pierna', 'musculoskeletal'], ['no me siento bien', 'general'],
+  ]) {
+    assert.equal(detectCluster(text).key, key, text);
+  }
+});
+
+test('a body part alone never beats a clearer word', () => {
+  for (const [text, key] of [
+    ['rash on my arm', 'skin'], ['burned my hand on the stove', 'injury'], ["I'm worried about my foot", 'musculoskeletal'],
+  ]) {
+    assert.equal(detectCluster(text).key, key, text);
+  }
+});
+
+test('small talk does not pick a category', () => {
+  for (const text of ['hello', 'thank you', 'what can you do', 'who made this', 'hola', 'it hurts']) {
+    assert.equal(detectCluster(text).key, null, text);
+  }
+});
