@@ -143,6 +143,21 @@ test('catches everyday English wording', () => {
   ]) assert.deepEqual(checkEmergency(text).matches, [], text);
 });
 
+test('catches everyday French wording', () => {
+  for (const text of [
+    'ma poitrine me fait mal', 'mon cœur me fait mal', "j'ai un poids sur la poitrine", "je m'étouffe", 'je respire à peine', 'il respire mal',
+    'sa bouche est tordue', 'je ne peux plus bouger un côté du corps', 'il a perdu beaucoup de sang',
+    "le sang ne s'arrête pas", 'je ne veux plus vivre', 'je veux en finir', "je n'arrive pas à le réveiller", 'il convulse',
+    'sa langue est gonflée', 'elle a avalé une boîte de cachets',
+  ]) assert.ok(checkEmergency(text).emergency, text);
+  for (const text of [
+    "j'ai le nez qui coule", 'mal à la gorge', 'je tousse', 'mal au ventre', 'mal au dos', "j'ai de la fièvre",
+    "une piqûre d'abeille", 'je me suis tordu la cheville', "j'ai vomi deux fois", 'ma main est engourdie',
+    'je saigne un peu du nez', 'je meurs de faim', 'il a pris un comprimé', 'mes lèvres sont gercées', "j'ai mal au cœur",
+    'je veux en savoir plus', 'mon chat me fait mal',
+  ]) assert.deepEqual(checkEmergency(text).matches, [], text);
+});
+
 test('catches everyday Spanish wording', () => {
   for (const text of [
     'siento un peso en el pecho', 'no está respirando', 'dejó de respirar', 'le cuesta trabajo respirar',
