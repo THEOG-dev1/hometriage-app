@@ -74,6 +74,30 @@ test('odd typing does not hide a warning sign', () => {
   }
 });
 
+test('catches warning signs written about someone else', () => {
+  for (const text of [
+    'pain in his chest', "my mom's chest hurts", "she can't catch her breath", "my dad can't move his left arm",
+    'one side of her face is numb', 'blood in her vomit', "can't stop his bleeding", "my husband's speech is slurred",
+    'my wife wants to end her life', 'she wants to kill herself', 'he said he will kill himself',
+    'mi papá tiene dolor en su pecho', 'mi mamá no puede mover su brazo', 'él quiere quitarse la vida',
+  ]) assert.ok(checkEmergency(text).emergency, text);
+});
+
+test('catches warning signs with small words left out', () => {
+  for (const text of [
+    'pain in chest', 'tightness in chest', 'cant move left arm', 'having stroke', 'lips blue',
+    'throat swollen shut', 'dolor en pecho', 'perdió conocimiento',
+  ]) assert.ok(checkEmergency(text).emergency, text);
+});
+
+test('ignoring small words does not cause false alarms', () => {
+  for (const text of [
+    'in the end, life goes on', 'my weekend life is busy', 'pain in his knee', 'her baby blue blanket is itchy',
+    'his throat hurts', 'he hurt himself playing soccer', 'my chest cold is back', "she can't move her bowels",
+    "my son's ear hurts", 'le duele la cabeza a mi hijo', 'tengo flema en el pecho',
+  ]) assert.deepEqual(checkEmergency(text).matches, [], text);
+});
+
 test('a very long text is checked quickly', () => {
   const start = performance.now();
   assert.ok(checkEmergency(`${'my chest feels fine '.repeat(20000)} chest pain`).emergency);
