@@ -354,6 +354,13 @@ test('questions can be answered by typing or speaking', async ({ page }) => {
   await expect(page.locator('.card')).toBeVisible();
   expect(await page.evaluate('state.answers.map((a) => a.val).join() + "|" + (state.condBump > 0) + "|" + state.words')).toBe('false,false,false|true|I have a cough');
   expect(await page.evaluate(() => ['I don’t know', 'Claro', 'no, since Monday'].map((t) => window.eval('typedReply')(t)))).toEqual(['unsure', 'yes', null]);
+  const kinds = await page.evaluate(() => Object.fromEntries([
+    'I think so', 'She does', 'Creo que sí', 'Not at all', "No, it doesn't", 'Nunca', "I don't think so", 'A little', 'A veces',
+  ].map((t) => [t, window.eval('typedReply')(t)])));
+  expect(kinds).toEqual({
+    'I think so': 'yes', 'She does': 'yes', 'Creo que sí': 'yes', 'Not at all': 'no', "No, it doesn't": 'no', Nunca: 'no',
+    "I don't think so": 'unsure', 'A little': 'unsure', 'A veces': 'unsure',
+  });
 });
 
 test('a trusted contact added from the 911 screen gets a call button at once', async ({ page }) => {

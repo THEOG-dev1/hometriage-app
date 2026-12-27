@@ -1423,11 +1423,12 @@ function openSummary(i){
 }
 
 /* ---------------------- input wiring ---------------------- */
-/* Typed or spoken answers to a yes or no question. Anything longer counts as a description. */
+/* Typed or spoken answers to a yes or no question. Anything longer counts as a description.
+   A doubtful no counts as not sure, to stay on the careful side. */
 const REPLIES={
-  yes:['yes','yeah','yep','yup','yes i do','yes i am','yes i have','i do','i am','si','claro','claro que si','oui','ouais','bien sur','oui jen ai'],
-  no:['no','nope','nah','no i dont','no im not','no i havent','not really','i dont','para nada','no tengo','non','pas vraiment','non merci'],
-  unsure:['not sure','im not sure','unsure','i dont know','dont know','idk','maybe','no se','no lo se','no estoy seguro','no estoy segura','tal vez','quizas','je ne sais pas','je sais pas','pas sur','pas sure','je ne suis pas sur','je ne suis pas sure','peut etre']
+  yes:['yes','yeah','yep','yup','yes i do','yes i am','yes i have','i do','i am','i have','y','ya','yea','ye','sure','correct','definitely','it is','it does','it has','he is','he does','he has','she is','she does','she has','they are','they do','i think so','probably','yes a little','si','claro','claro que si','asi es','si tengo','si a veces','creo que si','correcto','oui','ouais','bien sur','oui jen ai','je crois que oui','je crois','oui un peu','je pense que oui','cest ca'],
+  no:['no','nope','nah','no i dont','no im not','no i havent','not really','i dont','n','not at all','none','never','no it isnt','no it doesnt','it isnt','it doesnt','no he isnt','no he doesnt','no he hasnt','no she isnt','no she doesnt','no she hasnt','para nada','no tengo','no nada','nada','nunca','ninguno','ninguna','non','pas vraiment','non merci','pas du tout','jamais','aucun','aucune','non rien'],
+  unsure:['not sure','im not sure','unsure','i dont know','dont know','idk','maybe','no se','no lo se','no estoy seguro','no estoy segura','tal vez','quizas','a little','a little bit','a bit','kind of','kinda','sort of','sometimes','possibly','i guess','i dont think so','probably not','hard to say','un poco','un poquito','mas o menos','a veces','creo que no','puede ser','je ne sais pas','je sais pas','pas sur','pas sure','je ne suis pas sur','je ne suis pas sure','peut etre','un peu','parfois','je ne crois pas','je ne pense pas','je crois que non']
 };
 function typedReply(text){const t=normalize(text);return Object.keys(REPLIES).find(k=>REPLIES[k].includes(t))||null;}
 async function send(){
