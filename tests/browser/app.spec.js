@@ -828,4 +828,9 @@ test('the app answers in the language someone types', async ({ page }) => {
   await expect(page.getByText('Cambié a español.')).toHaveCount(0);
   await type(page, 'I have a cough since Monday');
   await expect(page.getByText("I've switched to English.")).toBeVisible();
+  await page.reload();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await type(page, "je n'arrive plus à respirer");
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('.card.red')).toBeVisible();
 });
