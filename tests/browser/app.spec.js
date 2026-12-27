@@ -440,6 +440,23 @@ test('someone who writes about a baby is sent to the baby’s doctor, not to the
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
 });
 
+test('a second problem in the description gets its own check', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough and a headache');
+  for (let i = 0; i < 3; i++) await answer(page, /^No$/);
+  await option(page, 'No, or').tap();
+  await expect(page.locator('.card')).toHaveCount(1);
+  await option(page, 'Check: headache').tap();
+  await expect(stream(page)).toContainText('worst headache of your life');
+  for (let i = 0; i < 6 && await page.locator('.card').count() < 2; i++) {
+    const before = await page.locator('.opt').count();
+    await option(page, /^No$|^No, or/).tap();
+    await expect.poll(async () => (await page.locator('.opt').count()) > before || (await page.locator('.card').count()) > 1).toBe(true);
+  }
+  await expect(page.locator('.card')).toHaveCount(2);
+  await expect(option(page, 'Check:')).toHaveCount(0);
+});
+
 test('the AI also reads what is typed in the middle of the questions', async ({ page }) => {
   await page.addInitScript(() => {
     window.claude = { complete: async (prompt) => (prompt.includes('all going dark')
