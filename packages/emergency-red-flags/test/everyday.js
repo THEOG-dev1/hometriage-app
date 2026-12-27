@@ -315,4 +315,31 @@ comí mucho
 me siento cansado
 tengo tos seca
 me duelen las piernas por correr
+me duele la garganta al tragar
+tengo la garganta seca
+me duele la cabeza por el sol
+se me tapó el oído
+me salió un moretón en el brazo
+me duele el brazo por la vacuna
+tengo calentura desde ayer
+estoy resfriado
+se me cayó una uña
+me cortaron el pelo y me pica
+me arde el estómago
+tengo acidez
+me duele la muela
+tengo los ojos rojos
+estoy estresado por el trabajo
+me duele la espalda al agacharme
+me mareo en el carro
+me pican los mosquitos
+se me hinchó el tobillo
+me salieron ronchas en las piernas
+me falta sueño
+me duele al orinar
+tengo hambre todo el tiempo
+se me quebró un diente
+me siento triste
+sangre en la encía al cepillarme
+me saqué sangre para un examen
 `.trim().split(/\n+/);
