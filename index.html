@@ -121,8 +121,9 @@
   .modal details p{font-size:calc(12.8px*var(--fs));color:var(--mut);line-height:1.6}
   .modal-actions{flex-wrap:wrap;display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   .modal-actions button{padding:10px 18px;border-radius:11px;font-size:calc(14px*var(--fs));font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--mut)}
-  .primary{background:var(--fill);color:#fff;border:none}
-  .primary:hover{background:var(--fillDk)}
+  #setModal .modal-actions{position:sticky;bottom:-22px;margin-bottom:-22px;padding:12px 0 22px;background:var(--panel)}
+  .modal-actions .primary{background:var(--fill);color:#fff;border:none}
+  .modal-actions .primary:hover{background:var(--fillDk)}
 #sumView{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;font-size:calc(14px*var(--fs));line-height:1.5}
   #sumView h3{margin:12px 0 3px;font-size:calc(12.5px*var(--fs));text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
   #sumView h3:first-child{margin-top:0}
@@ -236,6 +237,7 @@
     <details><summary id="lblPrivacy">Privacy &amp; safety</summary><p id="privacyText"></p></details>
 
     <div class="modal-actions">
+      <button id="setClose">Close</button>
       <button class="primary" id="setSave">Save</button>
     </div>
   </div>
@@ -776,25 +778,25 @@ const STR={
     disclaimer:"Esto es una primera orientación, no un diagnóstico, y no reemplaza a su médico. Si es una emergencia, llame al 911.",
     babyNote:"<b>No es para niños menores de 2 años.</b> HomeTriage todavía no está hecho para bebés ni niños pequeños. Llame al médico del niño, o al 911 en una emergencia.",
     pickPrompt:"¿Cuál de estos se parece más a lo que tiene?",
-    yes:"Sí",no:"No",unsure:"No estoy seguro",restart:"Empezar de nuevo",undo:"Cambiar la última respuesta",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYesSum:"Respondió que sí a una condición de salud continua o embarazo",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
+    yes:"Sí",no:"No",unsure:"No sé",restart:"Empezar de nuevo",undo:"Cambiar la última respuesta",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYesSum:"Respondió que sí a una condición de salud continua o embarazo",condYes:"Sí, tengo una",condNo:"No, o no sé",condAdj:" (ajustado por su información de salud)",
     qsPain:"Dolor físico o lesión",qsMSK:"Músculo, articulación o espalda",qsMind:"Salud mental",
     qsResp:"Tos o resfriado",qsGI:"Estómago o náuseas",qsElse:"Otra cosa — la escribo",
     intro:"Parece",askIntro:"Le haré unas preguntas rápidas para medir qué tan urgente es.",
     call911:"Toque para llamar al 911",callName:"Llamar a",textSummary:"Enviar resumen",addContact:"Agregar contacto de confianza",
-    summaryBtn:"Resumen para mi médico",findUrgent:"Centro de urgencias cercano",findER:"Sala de emergencias cercana",whatToDo:"Qué hacer",watchFor:"Esté atento a",
+    summaryBtn:"Resumen para mi médico",findUrgent:"Centro de atención urgente cercano",findER:"Sala de emergencias cercana",whatToDo:"Qué hacer",watchFor:"Esté atento a",
     er911:"Llame al 911 ahora",seeUrgent:"Busque atención urgente hoy",seeSoon:"Vea a un médico pronto",selfcare:"El autocuidado es razonable",
     headUrgent:"Evalúese pronto",headSoon:"Vale la pena una revisión profesional",headSelf:"Probablemente puede manejarlo en casa",headEr:"Este patrón necesita atención de emergencia",
-    leadUrgent:"Sus respuestas incluyen algo que puede ser serio. Vaya a atención urgente o a urgencias hoy, o llame ahora a la línea urgente de su médico.",
+    leadUrgent:"Sus respuestas incluyen algo que puede ser serio. Vaya hoy a un centro de atención urgente o a una sala de emergencias, o llame ahora a la línea urgente de su médico.",
     leadSoon:"No parece una emergencia, pero va más allá del autocuidado. Reserve una visita o telemedicina en uno o dos días, antes si empeora.",
     leadSelf:"Nada en sus respuestas apunta a una emergencia. Pruebe el autocuidado y observe cómo evoluciona.",
-    watchLine:"<b>Llame al 911 o vaya a urgencias</b> si presenta dolor de pecho, dificultad para respirar, confusión, desmayo, cuello rígido con fiebre, o síntomas que de repente empeoran mucho.",
+    watchLine:"<b>Llame al 911 o vaya a la sala de emergencias</b> si presenta dolor de pecho, dificultad para respirar, confusión, desmayo, cuello rígido con fiebre, o síntomas que de repente empeoran mucho.",
     pkHead:"Dolor de cabeza",pkSkin:"Piel / sarpullido / herida",pkEye:"Ojos / visión",pkEar:"Oído / audición",pkDental:"Dientes / boca",pkAllergy:"Alergias",pkDizzy:"Mareo / desmayo",pkUrinary:"Orina / ardor",pkGeneral:"Solo me siento mal",
     erYes:"Respondió que sí a una señal de alerta que necesita atención de emergencia.",erAI:"Su descripción coincide con algo que puede ser serio.",
     erWhy:"Esto coincide con una de las reglas de emergencia de la aplicación. Usted siempre toca el botón; la aplicación nunca llama por su cuenta.",
     resWhy:"Esto es una orientación sobre qué tan pronto buscar atención, no un diagnóstico. Puntaje de urgencia",
     call988:"Llamar al 988 (línea de crisis)",text988:"Mensaje al 988",useButtons:"Entendido. Use los botones de arriba para responder.",
     sumTitle:"Resumen para su médico",sumHint:"Muéstrelo en la clínica o envíelo. No se envía nada a menos que usted lo comparta.",close:"Cerrar",copy:"Copiar",copied:"Copiado",
-    sumCheck:"Consulta de HomeTriage",sumTime:"Fecha y hora",sumWords:"En sus propias palabras",sumLevel:"HomeTriage sugirió",sumArea:"Tema",sumYes:"Respondió que sí",sumUnsure:"No está seguro",sumNo:"Respondió que no",sumAbout:"Sobre la persona",sumNotes:"Notas",
+    sumCheck:"Consulta de HomeTriage",sumTime:"Fecha y hora",sumWords:"En sus propias palabras",sumLevel:"HomeTriage sugirió",sumArea:"Tema",sumYes:"Respondió que sí",sumUnsure:"No sabe",sumNo:"Respondió que no",sumAbout:"Sobre la persona",sumNotes:"Notas",
     notesLabel:"¿Algo que agregar?",notesPh:"Cuándo empezó, medicinas, alergias…",print:"Imprimir",share:"Compartir",emergencySign:"Señal de emergencia",
     size:"Tamaño del texto",sizeNormal:"Normal",sizeLarge:"Grande",sizeXL:"Muy grande",dark:"Modo oscuro",aloudOn:"La lectura en voz alta está activada.",
     mic:"Diga sus síntomas",listening:"Escuchando…",micFail:"El micrófono no funcionó aquí. Puede usar el micrófono de su teclado.",send:"Enviar",
@@ -1257,6 +1259,7 @@ function applyFrameStrings(){
   document.getElementById('sumTitle').textContent=T('sumTitle');
   document.getElementById('sumHint').textContent=T('sumHint');
   document.getElementById('sumClose').textContent=T('close');
+  document.getElementById('setClose').textContent=T('close');
   document.getElementById('sumCopy').textContent=T('copy');
   document.getElementById('cName').placeholder=T('phName');
   document.getElementById('cPhone').placeholder=T('phPhone');
@@ -1277,6 +1280,7 @@ function openSettings(){
   openDialog(setModal);
 }
 document.getElementById('setBtn').onclick=openSettings;
+document.getElementById('setClose').onclick=()=>closeDialog(setModal);
 document.getElementById('setSave').onclick=()=>{
   const changed=LANG!==document.getElementById('langSel').value;
   LANG=document.getElementById('langSel').value;

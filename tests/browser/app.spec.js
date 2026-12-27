@@ -274,6 +274,16 @@ for (const problem of ['stalled', 'broken']) {
   });
 }
 
+test('settings can be saved or closed without scrolling', async ({ page }) => {
+  await open(page);
+  await page.tap('#setBtn');
+  await expect(page.locator('#setSave')).toBeInViewport({ ratio: 1 });
+  await page.check('#darkChk');
+  await page.tap('#setClose');
+  await expect(page.locator('#setModal')).toBeHidden();
+  expect(await page.evaluate('DARK')).toBe(false);
+});
+
 test('the keyboard stays inside an open dialog and returns when it closes', async ({ page }) => {
   await open(page);
   await page.focus('#setBtn');
