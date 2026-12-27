@@ -113,6 +113,83 @@ passed a kidney stone last year
 stroke my cat and I sneeze
 head cold
 I'm down with the flu
+sore throat, pain when swallowing and chest congestion
+my throat hurts and I have chest congestion
+hard to get a breath mint
+bad breath won't go away
+it is hard to sleep, bad breath too
+my lips are chapped and my ankle is swollen
+swollen ankle and dry lips
+my face is dry
+my face breaks out
+I dropped something on my face
+I cut my finger
+paper cut
+I ate a lot of spicy food and drank coffee
+I drank milk that went bad
+he ate dirt
+I took medicine for my headache
+I took two pills
+mild headache
+I get a headache suddenly when I eat ice cream
+worst cold of my life
+worst cramps ever
+my head itches
+coughing and I need a blood test
+threw up after giving blood
+I had a blood test
+my blood pressure medicine makes me cough
+my blood sugar is high
+low blood sugar
+trouble sleeping
+my arm is sore
+my leg cramps
+my leg hurts
+limping on my left leg
+tight muscles
+tight shoes hurt my foot
+pressure behind my eyes
+sinus pressure and a cough
+burning feet
+burning stomach
+my stomach is tight
+heavy legs
+aching legs
+aching back
+breast pain
+rib pain
+shoulder pain
+pain in my elbow
+the pain got worse
+cough is getting worse
+words are blurry when I read
+my speech class made me tired
+I lost my voice
+I lost my appetite
+losing hair
+losing weight
+bit my tongue and it hurts
+tongue piercing sore
+white tongue
+swollen gums
+swollen eye
+swollen finger
+swollen knee
+swelling in my feet
+bloody nose
+my nose bled
+spitting a lot
+I throw up when I drive
+cleaning my ears
+cleaning products give me a rash
+the bottle says take two pills
+bottle feeding
+hard time sleeping
+my face hurts
+crooked teeth
+crooked toe
+smile lines
+I cut my hair and my scalp itches
 
 me duele la cabeza
 tengo catarro
@@ -154,4 +231,35 @@ estoy embarazada y tengo náuseas
 me sangran las encías
 tengo gases
 acidez
+me duele la garganta y tengo flema en el pecho
+mal aliento
+dolor de brazo
+dolor de pierna
+me duele el lado derecho de la espalda
+me duele un lado de la cabeza
+la boca seca
+me arde la boca
+tengo la cara seca
+granos en la cara
+me lavé la cara
+peor tos
+la peor gripa
+tomo pastillas para dormir
+tomé una medicina para la tos
+tos y presión alta
+presión arterial alta
+examen de sangre
+me sacaron sangre
+tengo la rodilla hinchada
+labios resecos
+me duele la lengua
+perdí el apetito
+perdí peso
+me cuesta dormir
+me cuesta caminar
+tos con mocos
+tomo cerveza
+corto de vista
+la herida pica
+dolor en la planta del pie
 `.trim().split(/\n+/);
