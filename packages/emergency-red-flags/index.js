@@ -218,7 +218,7 @@ const PAIRS = {
     ['blood|sangre', 'cough*|vomit*|threw|toser|tos', 2],
   ],
   'major-injury': [
-    ['fell|fall|crash|accident', 'cant (?:feel|move) (?:legs|arms|neck|anything)', 6],
+    ['fell|fall|crash|accident', 'cant feel legs|cant move legs|cant feel arms|cant move arms|cant move neck|cant feel anything', 6],
     ['hit|banged', 'confused|passed|vomiting', 5],
     ['bone', 'sticking|poking', 1],
   ],
