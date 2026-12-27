@@ -1,0 +1,56 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const vm = require('node:vm');
+
+// index.html is a single file, so load only its data and matching functions.
+const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+const between = (from, to) => html.slice(html.indexOf(from), html.indexOf(to));
+const code =
+  between('const {checkEmergency,normalize}', '/* ---------------------- app state') +
+  between('const STR={', 'function T(k)') +
+  '\n({ CLUSTERS, ES, MATCH_ES, STR, detectCluster });';
+const { CLUSTERS, ES, MATCH_ES, STR, detectCluster } = vm.runInNewContext(code);
+
+test('every question and piece of advice has a Spanish version', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const text of [c.label, ...c.follow.map((f) => f.q), ...c.selfcare, ...c.soon]) {
+      assert.ok(ES[text], `missing Spanish for: ${text}`);
+    }
+  }
+  assert.deepEqual(Object.keys(MATCH_ES).sort(), Object.keys(CLUSTERS).sort());
+  assert.deepEqual(Object.keys(STR.es).sort(), Object.keys(STR.en).sort());
+});
+
+test('every emergency question sends a yes to the emergency screen', () => {
+  const marked = Object.values(CLUSTERS).flatMap((c) => c.follow.filter((f) => f.er));
+  assert.equal(marked.length, 10);
+  assert.equal(CLUSTERS.mentalHealth.follow[0].er, 'self-harm');
+});
+
+const CASES = {
+  respiratory: ['I have a cough', 'sore throat and stuffy nose', 'tengo tos', 'me duele la garganta'],
+  gi: ['my stomach hurts', 'náuseas y vómito'],
+  head: ['I have a migraine', 'me duele la cabeza'],
+  skin: ['an itchy rash', 'tengo un sarpullido'],
+  urinary: ['it burns when I pee', 'ardor al orinar'],
+  musculoskeletal: ['my knees hurt', 'me duele la espalda'],
+  eye: ['my eyes are red', 'veo borroso'],
+  ear: ['my ear hurts', 'me duele el oído'],
+  dental: ['toothache', 'me duele una muela'],
+  mentalHealth: ['I feel anxious', 'tengo mucha ansiedad'],
+  injury: ['I burned my hand', 'me caí ayer'],
+  dizziness: ['I feel dizzy', 'estoy mareada'],
+  general: ['I am so tired', 'tengo fiebre'],
+};
+for (const [key, texts] of Object.entries(CASES)) {
+  for (const text of texts) {
+    test(`${key}: ${text}`, () => assert.equal(detectCluster(text).key, key));
+  }
+}
+
+test('short words do not match inside longer ones', () => {
+  assert.equal(detectCluster('I had this last year').key, null);
+  assert.equal(detectCluster('my heart feels odd').key, null);
+});

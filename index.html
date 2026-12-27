@@ -70,8 +70,6 @@
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
   .send{background:var(--accent);border:none;color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:18px;flex:none;box-shadow:0 4px 10px rgba(37,99,235,.25)}
   .send:hover{background:var(--accentDk)}
-  .photoChip{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12.5px}
-  .photoChip img{width:34px;height:34px;object-fit:cover;border-radius:6px}
   .card{border-radius:16px;padding:18px;border:1px solid var(--line);margin-top:2px;box-shadow:var(--shadow);background:var(--panel)}
   .card.red{background:var(--panel);border:3px solid var(--red)}
   .card.amber{background:var(--panel);border:3px solid var(--amber)}
@@ -118,6 +116,16 @@
   .primary:hover{background:var(--accentDk)}
   #summaryText{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre-wrap;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:11px;color:var(--txt)}
   ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+  .modal .toggle input{flex:none;width:22px;height:22px}
+  .opt:disabled{opacity:.5;cursor:default}
+  .opt.picked:disabled{opacity:1;background:var(--accent);color:#fff}
+  @media(max-width:560px){
+    header{padding:10px 12px;gap:8px}
+    header .logo{flex:none}
+    header .badge,header #tagline{display:none}
+    header .hbtn,header .call911{flex:none}
+  }
+  @supports(height:100dvh){body{height:100dvh}}
 </style>
 </head>
 <body>
@@ -139,8 +147,6 @@
     <div class="stream" id="stream"></div>
     <div class="composer">
       <button class="iconbtn" id="micBtn" title="Speak your symptoms" style="display:none">🎤</button>
-      <button class="iconbtn" id="photoBtn" title="Add a photo" style="display:none">📷</button>
-      <input type="file" id="photoInput" accept="image/*" hidden>
       <textarea id="input" rows="1" placeholder="Describe how you're feeling…"></textarea>
       <button class="send" id="sendBtn" title="Send">➤</button>
     </div>
@@ -151,7 +157,7 @@
 <div class="modal-bg" id="setModal">
   <div class="modal">
     <h2 id="setTitle">Settings</h2>
-    <p class="mhint" id="setHint">Everything here stays on this device. Nothing is sent to a server.</p>
+    <p class="mhint" id="setHint">HomeTriage doesn't save these details. They're cleared when you close the app.</p>
 
     <h4 id="lblLanguage">Language</h4>
     <select id="langSel">
@@ -174,11 +180,11 @@
     <input id="ageIn" type="number" min="0" max="120" placeholder="e.g. 41">
     <label id="lblCond">Health conditions</label>
     <div class="chk" id="condBox">
-      <label><input type="checkbox" value="immune">Weakened immune system</label>
-      <label><input type="checkbox" value="lung">Asthma / COPD</label>
-      <label><input type="checkbox" value="heart">Heart condition</label>
-      <label><input type="checkbox" value="diabetes">Diabetes</label>
-      <label><input type="checkbox" value="pregnant">Pregnant</label>
+      <label><input type="checkbox" value="immune"><span data-t="c_immune">Weakened immune system</span></label>
+      <label><input type="checkbox" value="lung"><span data-t="c_lung">Asthma / COPD</span></label>
+      <label><input type="checkbox" value="heart"><span data-t="c_heart">Heart condition</span></label>
+      <label><input type="checkbox" value="diabetes"><span data-t="c_diabetes">Diabetes</span></label>
+      <label><input type="checkbox" value="pregnant"><span data-t="c_pregnant">Pregnant</span></label>
     </div>
 
     <details><summary id="lblMission">Our mission</summary><p id="missionText"></p></details>
@@ -213,7 +219,7 @@
 /* ---- EMERGENCY red-flag check (screened first, every message) ----
    Copied from packages/emergency-red-flags by scripts/sync-app.mjs.
    Edit it there, not here. */
-const checkEmergency=(()=>{
+const {checkEmergency,normalize}=(()=>{
 // <emergency-red-flags>
 const RULES = [
   {
@@ -274,8 +280,8 @@ const RULES = [
   {
     id: 'self-harm',
     phrases: {
-      en: ['suicidal', 'suicide', 'kill myself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'want to die', 'wanna die'],
-      es: ['suicid', 'matarme', 'quitarme la vida', 'acabar con mi vida', 'hacerme dano', 'quiero morir', 'me quiero morir'],
+      en: ['suicidal', 'suicide', 'kill myself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die'],
+      es: ['suicid', 'matarme', 'quitarme la vida', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir'],
     },
     message: {
       en: 'You deserve immediate support. In the US call or text 988.',
@@ -370,15 +376,16 @@ function checkEmergency(text, { lang = 'en' } = {}) {
   return { emergency: matches.length > 0, matches };
 }
 // </emergency-red-flags>
-return checkEmergency;
+return {checkEmergency,normalize};
 })();
 
-/* ---- Symptom clusters. tier: 1=self-care, 2=clinician soon, 3=urgent ---- */
+/* ---- Symptom clusters. tier: 1=self-care, 2=clinician soon, 3=urgent ----
+   er: a "yes" goes straight to the emergency screen. */
 const CLUSTERS = {
   respiratory:{label:"cough, cold or sore throat",
     match:["cough","sore throat","runny nose","congestion","sneez","stuffy","cold"],base:1,
     follow:[{q:"Do you have a fever over 103°F (39.4°C), or a fever lasting more than 3 days?",bump:2},
-      {q:"Are you short of breath even at rest, or is your breathing fast?",bump:3},
+      {q:"Are you short of breath even at rest, or is your breathing fast?",bump:3,er:true},
       {q:"Do you have a condition like asthma, COPD, or a weakened immune system?",bump:1}],
     selfcare:["Rest and drink plenty of fluids.","Warm liquids, honey (if over 1 yr), and a saltwater gargle ease a sore throat.","Most colds improve within 7–10 days."],
     soon:["A fever that's high or lingering, or symptoms past 10 days, is worth a clinician visit.","Ask about a strep test if your throat pain is severe without much cough."]},
@@ -392,14 +399,14 @@ const CLUSTERS = {
     soon:["Persistent vomiting, dehydration signs, or pain that won't ease should be seen.","Severe or worsening right-lower-abdomen pain needs urgent evaluation (possible appendicitis)."]},
   head:{label:"headache",
     match:["headache","migraine","head hurts","head pain","pressure in my head"],base:1,
-    follow:[{q:"Did it come on SUDDENLY and feel like the worst headache of your life?",bump:3},
-      {q:"Any fever with a stiff neck, confusion, or a new rash?",bump:3},
-      {q:"Any vision changes, weakness, numbness, or trouble speaking?",bump:3},
+    follow:[{q:"Did it come on SUDDENLY and feel like the worst headache of your life?",bump:3,er:true},
+      {q:"Any fever with a stiff neck, confusion, or a new rash?",bump:3,er:true},
+      {q:"Any vision changes, weakness, numbness, or trouble speaking?",bump:3,er:true},
       {q:"Is this a familiar headache pattern you've had before?",bump:0}],
     selfcare:["Rest in a quiet, dark room and hydrate.","An OTC pain reliever per label can help a typical tension headache or migraine.","Track triggers — sleep, screens, caffeine, stress."],
     soon:["New, changing, or unusually frequent headaches deserve a clinician's look."]},
   skin:{label:"a rash, skin change or wound",
-    match:["rash","skin","mole","spot","bump","wound","cut","blister","itch","hives","swelling"],base:1,needsPhoto:true,
+    match:["rash","skin","mole","spot","bump","wound","cut","blister","itch","itchy","hives","swelling"],base:1,
     follow:[{q:"Is the rash spreading fast, with fever, or are your lips/face swelling?",bump:3},
       {q:"Is a mole or spot changing in size, color, or shape, or bleeding?",bump:2},
       {q:"Is a wound hot, increasingly red, swollen, or oozing pus?",bump:2}],
@@ -420,7 +427,7 @@ const CLUSTERS = {
     selfcare:["Rest, ice for the first 48 hours then switch to heat, and gentle movement as tolerated.","An OTC anti-inflammatory per label can ease pain and swelling.","Most strains and simple back pain improve within 1–2 weeks."],
     soon:["Pain after a significant injury, or that isn't improving, should be evaluated.","Numbness, leg weakness, or loss of bladder control needs urgent care — it can signal nerve compression."]},
   eye:{label:"eye pain or vision changes",
-    match:["eye","vision","blurry","blurred","floaters","red eye","eye pain","pink eye"],base:2,needsPhoto:true,
+    match:["eye","vision","blurry","blurred","floaters","red eye","eye pain","pink eye"],base:2,
     follow:[{q:"Sudden vision loss, double vision, or a curtain/shadow over your sight?",bump:3},
       {q:"Severe eye pain, or pain after something hit or got into your eye?",bump:3},
       {q:"Mild redness or itching with some discharge, like pink eye?",bump:0}],
@@ -442,29 +449,29 @@ const CLUSTERS = {
     soon:["See a dentist for ongoing tooth pain.","Facial swelling or fever with tooth pain can mean a spreading infection — seek care urgently."]},
   allergy:{label:"allergy symptoms",
     match:["allergy","allergies","itchy eyes","sneezing","hay fever","pollen"],base:1,
-    follow:[{q:"Any swelling of your lips, tongue, or throat, or trouble breathing?",bump:3},
+    follow:[{q:"Any swelling of your lips, tongue, or throat, or trouble breathing?",bump:3,er:true},
       {q:"Widespread hives that are spreading quickly?",bump:2},
       {q:"Mainly sneezing, itchy eyes, and a runny nose?",bump:0}],
     selfcare:["An OTC antihistamine per label usually helps seasonal allergies.","Reduce exposure — close windows on high-pollen days, shower after being outdoors."],
     soon:["Allergies that don't respond to OTC treatment are worth a clinician visit.","Any throat swelling or breathing trouble is an emergency — call 911."]},
   mentalHealth:{label:"stress, anxiety or low mood",
     match:["anxiety","anxious","depress","stress","panic","can't sleep","cant sleep","feeling sad","overwhelmed","mood","burnout"],base:1,
-    follow:[{q:"Any thoughts of harming yourself or others?",bump:3},
+    follow:[{q:"Any thoughts of harming yourself or others?",bump:3,er:"self-harm"},
       {q:"Is this making it hard to work, sleep, or function for more than two weeks?",bump:2},
       {q:"Are you having panic attacks or near-constant worry?",bump:1}],
     selfcare:["Steady sleep, daily movement, and limiting caffeine and alcohol genuinely help.","Talking to someone you trust, plus slow-breathing exercises, can ease acute stress."],
     soon:["Persistent anxiety or low mood is very treatable — a clinician or therapist can help.","If you ever have thoughts of harming yourself, call or text 988 (Suicide & Crisis Lifeline) right away."]},
   injury:{label:"a recent injury",
-    match:["fell","i fell","injury","injured","burn","hit my head","twisted","i broke","fracture","banged","rolled my ankle","turned my ankle"],base:2,
-    follow:[{q:"Any loss of consciousness, confusion, repeated vomiting, or a hard head hit?",bump:3},
+    match:["fell","i fell","injury","injured","burn","burned","hit my head","twisted","i broke","fracture","banged","rolled my ankle","turned my ankle"],base:2,
+    follow:[{q:"Any loss of consciousness, confusion, repeated vomiting, or a hard head hit?",bump:3,er:true},
       {q:"Visible deformity, bone through skin, or can't bear weight or use the limb?",bump:3},
-      {q:"A deep cut that won't stop bleeding or gapes open?",bump:3},
+      {q:"A deep cut that won't stop bleeding or gapes open?",bump:3,er:true},
       {q:"Just a minor scrape or bruise?",bump:0}],
     selfcare:["Clean minor cuts and scrapes, press firmly to stop bleeding, and cover.","Rest, ice, compression, and elevation for minor sprains and bruises."],
     soon:["Possible fractures, deep cuts, and head injuries need prompt evaluation.","Any head injury with confusion, vomiting, or fainting is an emergency — go now."]},
   dizziness:{label:"dizziness or feeling faint",
     match:["dizzy","dizziness","vertigo","lightheaded","faint","room spinning","off balance"],base:1,
-    follow:[{q:"Along with chest pain, trouble speaking, face droop, or one-sided weakness?",bump:3},
+    follow:[{q:"Along with chest pain, trouble speaking, face droop, or one-sided weakness?",bump:3,er:true},
       {q:"Did you actually pass out, or nearly pass out?",bump:2},
       {q:"Room-spinning vertigo with vomiting that won't settle?",bump:2}],
     selfcare:["Sit or lie down until it passes, then stand up slowly.","Hydrate and eat something if you might be low on food or fluids."],
@@ -472,29 +479,180 @@ const CLUSTERS = {
   general:{label:"feeling generally unwell",
     match:["tired","fatigue","ache","weak","fever","chills","unwell","sick","run down"],base:1,
     follow:[{q:"Is your fever over 103°F (39.4°C) or lasting more than 3 days?",bump:2},
-      {q:"Any trouble breathing, chest pain, or confusion?",bump:3},
+      {q:"Any trouble breathing, chest pain, or confusion?",bump:3,er:true},
       {q:"Have symptoms lasted more than two weeks?",bump:2}],
     selfcare:["Rest, fluids, and monitor your temperature.","OTC fever reducers per label can help you feel better."],
     soon:["Symptoms that linger beyond two weeks or keep worsening should be checked."]}
 };
 const CATEGORY_KEYS=Object.keys(CLUSTERS);
+/* ---- Spanish for the questions and advice above, keyed by the English text ---- */
+const ES={
+  "cough, cold or sore throat":"tos, resfriado o dolor de garganta",
+  "Do you have a fever over 103°F (39.4°C), or a fever lasting more than 3 days?":"¿Tiene fiebre de más de 39.4 °C (103 °F), o fiebre que ha durado más de 3 días?",
+  "Are you short of breath even at rest, or is your breathing fast?":"¿Le falta el aire incluso en reposo, o respira rápido?",
+  "Do you have a condition like asthma, COPD, or a weakened immune system?":"¿Tiene una condición como asma, EPOC o un sistema inmunitario debilitado?",
+  "Rest and drink plenty of fluids.":"Descanse y tome muchos líquidos.",
+  "Warm liquids, honey (if over 1 yr), and a saltwater gargle ease a sore throat.":"Los líquidos tibios, la miel (solo en mayores de 1 año) y las gárgaras con agua y sal alivian el dolor de garganta.",
+  "Most colds improve within 7–10 days.":"La mayoría de los resfriados mejoran en 7 a 10 días.",
+  "A fever that's high or lingering, or symptoms past 10 days, is worth a clinician visit.":"Una fiebre alta o persistente, o síntomas de más de 10 días, ameritan una visita médica.",
+  "Ask about a strep test if your throat pain is severe without much cough.":"Pregunte por una prueba de estreptococo si el dolor de garganta es fuerte y casi no tiene tos.",
+  "stomach upset, nausea or diarrhea":"malestar estomacal, náuseas o diarrea",
+  "Is the pain mainly low on your RIGHT side, and getting worse?":"¿El dolor está sobre todo en la parte baja del lado DERECHO y va empeorando?",
+  "Have you been unable to keep ANY fluids down for over 24 hours?":"¿Lleva más de 24 horas sin poder retener NINGÚN líquido?",
+  "Do you see blood, or black tarry stools?":"¿Ve sangre, o heces negras como alquitrán?",
+  "Signs of dehydration — very dark urine, dizziness, no urination in 8+ hours?":"¿Señales de deshidratación: orina muy oscura, mareos, o más de 8 horas sin orinar?",
+  "Sip clear fluids or an oral rehydration drink in small amounts.":"Tome a sorbos pequeños líquidos claros o una bebida de rehidratación oral.",
+  "Ease back to bland foods like rice, toast, and bananas.":"Vuelva poco a poco a comidas suaves como arroz, pan tostado y plátano.",
+  "Most stomach bugs settle in 1–3 days.":"La mayoría de las infecciones estomacales mejoran en 1 a 3 días.",
+  "Persistent vomiting, dehydration signs, or pain that won't ease should be seen.":"El vómito persistente, las señales de deshidratación o un dolor que no cede deben ser evaluados.",
+  "Severe or worsening right-lower-abdomen pain needs urgent evaluation (possible appendicitis).":"Un dolor fuerte o que empeora en la parte baja derecha del abdomen necesita evaluación urgente (posible apendicitis).",
+  "headache":"dolor de cabeza",
+  "Did it come on SUDDENLY and feel like the worst headache of your life?":"¿Empezó DE REPENTE y se siente como el peor dolor de cabeza de su vida?",
+  "Any fever with a stiff neck, confusion, or a new rash?":"¿Tiene fiebre con cuello rígido, confusión o un sarpullido nuevo?",
+  "Any vision changes, weakness, numbness, or trouble speaking?":"¿Tiene cambios en la visión, debilidad, entumecimiento o dificultad para hablar?",
+  "Is this a familiar headache pattern you've had before?":"¿Es un tipo de dolor de cabeza que ya ha tenido antes?",
+  "Rest in a quiet, dark room and hydrate.":"Descanse en un cuarto oscuro y tranquilo, y tome líquidos.",
+  "An OTC pain reliever per label can help a typical tension headache or migraine.":"Un analgésico de venta libre, según la etiqueta, puede ayudar con un dolor de cabeza por tensión o una migraña típica.",
+  "Track triggers — sleep, screens, caffeine, stress.":"Anote los posibles desencadenantes: sueño, pantallas, cafeína, estrés.",
+  "New, changing, or unusually frequent headaches deserve a clinician's look.":"Los dolores de cabeza nuevos, que cambian o que son más frecuentes de lo normal deben ser revisados por un médico.",
+  "a rash, skin change or wound":"un sarpullido, un cambio en la piel o una herida",
+  "Is the rash spreading fast, with fever, or are your lips/face swelling?":"¿El sarpullido se extiende rápido, con fiebre, o se le hinchan los labios o la cara?",
+  "Is a mole or spot changing in size, color, or shape, or bleeding?":"¿Un lunar o mancha está cambiando de tamaño, color o forma, o sangra?",
+  "Is a wound hot, increasingly red, swollen, or oozing pus?":"¿Una herida está caliente, cada vez más roja, hinchada o con pus?",
+  "Keep the area clean and dry; avoid scratching.":"Mantenga la zona limpia y seca; evite rascarse.",
+  "A cool compress and OTC anti-itch cream can calm mild irritation.":"Una compresa fría y una crema de venta libre contra la picazón pueden calmar una irritación leve.",
+  "A spreading rash, a changing mole, or signs of wound infection should be evaluated.":"Un sarpullido que se extiende, un lunar que cambia o señales de infección en una herida deben ser evaluados.",
+  "Photos over several days help a clinician judge whether something is changing.":"Tomar fotos durante varios días ayuda al médico a ver si algo está cambiando.",
+  "urinary or burning symptoms":"síntomas urinarios o ardor",
+  "Any fever, chills, or pain in your back or side (flank)?":"¿Tiene fiebre, escalofríos o dolor en la espalda o el costado?",
+  "Is there blood in your urine?":"¿Hay sangre en su orina?",
+  "Drink extra water.":"Tome más agua.",
+  "Burning with urination usually needs a clinician to test for and treat an infection.":"El ardor al orinar suele necesitar que un médico haga una prueba y trate una infección.",
+  "Fever or flank pain can mean a kidney infection and needs prompt care.":"La fiebre o el dolor en el costado pueden indicar una infección del riñón y necesitan atención pronto.",
+  "muscle, joint or back pain":"dolor muscular, de articulaciones o de espalda",
+  "Did this follow a major injury, fall, or car accident?":"¿Empezó después de una lesión fuerte, una caída o un accidente de auto?",
+  "Any numbness, tingling, or weakness in your legs, or loss of bladder/bowel control?":"¿Tiene entumecimiento, hormigueo o debilidad en las piernas, o pérdida de control de la vejiga o los intestinos?",
+  "Is a joint hot, red, and swollen along with a fever?":"¿Tiene una articulación caliente, roja e hinchada, junto con fiebre?",
+  "Is the pain mild and slowly improving with rest?":"¿El dolor es leve y mejora poco a poco con el descanso?",
+  "Rest, ice for the first 48 hours then switch to heat, and gentle movement as tolerated.":"Descanso, hielo durante las primeras 48 horas y luego calor, y movimiento suave según lo tolere.",
+  "An OTC anti-inflammatory per label can ease pain and swelling.":"Un antiinflamatorio de venta libre, según la etiqueta, puede aliviar el dolor y la hinchazón.",
+  "Most strains and simple back pain improve within 1–2 weeks.":"La mayoría de las distensiones y los dolores de espalda simples mejoran en 1 a 2 semanas.",
+  "Pain after a significant injury, or that isn't improving, should be evaluated.":"El dolor después de una lesión importante, o que no mejora, debe ser evaluado.",
+  "Numbness, leg weakness, or loss of bladder control needs urgent care — it can signal nerve compression.":"El entumecimiento, la debilidad en las piernas o la pérdida de control de la vejiga necesitan atención urgente: pueden indicar compresión de un nervio.",
+  "eye pain or vision changes":"dolor de ojos o cambios en la visión",
+  "Sudden vision loss, double vision, or a curtain/shadow over your sight?":"¿Pérdida repentina de la visión, visión doble, o una cortina o sombra sobre la vista?",
+  "Severe eye pain, or pain after something hit or got into your eye?":"¿Dolor fuerte en el ojo, o dolor después de que algo lo golpeó o le entró?",
+  "Mild redness or itching with some discharge, like pink eye?":"¿Enrojecimiento o picazón leve con algo de secreción, como conjuntivitis?",
+  "For mild irritation, avoid rubbing, use clean hands, and try lubricating drops.":"Para una irritación leve, no se frote, use las manos limpias y pruebe gotas lubricantes.",
+  "Pink eye often clears on its own but can be contagious — wash hands often.":"La conjuntivitis suele quitarse sola, pero puede ser contagiosa: lávese las manos con frecuencia.",
+  "Most eye symptoms beyond mild irritation should be checked.":"La mayoría de los síntomas de los ojos que van más allá de una irritación leve deben ser revisados.",
+  "Sudden vision loss or an eye injury is an emergency — go now.":"La pérdida repentina de la visión o una lesión en el ojo es una emergencia: vaya ahora.",
+  "ear pain or hearing change":"dolor de oído o cambios en la audición",
+  "Severe pain with a high fever, or swelling/redness behind the ear?":"¿Dolor fuerte con fiebre alta, o hinchazón o enrojecimiento detrás de la oreja?",
+  "Sudden hearing loss, or fluid/pus draining from the ear?":"¿Pérdida repentina de la audición, o líquido o pus que sale del oído?",
+  "Just a mild ache, often after a recent cold?":"¿Solo una molestia leve, por ejemplo después de un resfriado reciente?",
+  "A warm compress and OTC pain reliever per label can ease a mild earache.":"Una compresa tibia y un analgésico de venta libre, según la etiqueta, pueden aliviar un dolor de oído leve.",
+  "Keep the ear dry.":"Mantenga el oído seco.",
+  "Ear pain with high fever, drainage, or sudden hearing loss should be seen promptly.":"El dolor de oído con fiebre alta, secreción o pérdida repentina de la audición debe ser atendido pronto.",
+  "tooth or mouth pain":"dolor de dientes o de boca",
+  "Any facial swelling, fever, or trouble swallowing or breathing?":"¿Tiene hinchazón en la cara, fiebre, o dificultad para tragar o respirar?",
+  "Severe constant throbbing, or a broken or knocked-out tooth?":"¿Un dolor pulsante fuerte y constante, o un diente roto o que se le cayó por un golpe?",
+  "Just mild sensitivity to hot or cold?":"¿Solo sensibilidad leve al calor o al frío?",
+  "Rinse with warm salt water and use OTC pain relief per label.":"Enjuáguese con agua tibia con sal y use un analgésico de venta libre según la etiqueta.",
+  "Avoid very hot, cold, or sugary foods until you can see a dentist.":"Evite los alimentos muy calientes, fríos o azucarados hasta que vea a un dentista.",
+  "See a dentist for ongoing tooth pain.":"Vea a un dentista si el dolor continúa.",
+  "Facial swelling or fever with tooth pain can mean a spreading infection — seek care urgently.":"La hinchazón de la cara o la fiebre con dolor de dientes puede indicar una infección que se extiende: busque atención urgente.",
+  "allergy symptoms":"síntomas de alergia",
+  "Any swelling of your lips, tongue, or throat, or trouble breathing?":"¿Tiene hinchazón en los labios, la lengua o la garganta, o dificultad para respirar?",
+  "Widespread hives that are spreading quickly?":"¿Tiene ronchas en gran parte del cuerpo que se extienden rápido?",
+  "Mainly sneezing, itchy eyes, and a runny nose?":"¿Sobre todo estornudos, picazón en los ojos y secreción nasal?",
+  "An OTC antihistamine per label usually helps seasonal allergies.":"Un antihistamínico de venta libre, según la etiqueta, suele ayudar con las alergias estacionales.",
+  "Reduce exposure — close windows on high-pollen days, shower after being outdoors.":"Reduzca la exposición: cierre las ventanas en días con mucho polen y báñese después de estar al aire libre.",
+  "Allergies that don't respond to OTC treatment are worth a clinician visit.":"Las alergias que no responden a medicinas de venta libre ameritan una visita médica.",
+  "Any throat swelling or breathing trouble is an emergency — call 911.":"La hinchazón de la garganta o la dificultad para respirar es una emergencia: llame al 911.",
+  "stress, anxiety or low mood":"estrés, ansiedad o desánimo",
+  "Any thoughts of harming yourself or others?":"¿Ha pensado en hacerse daño o en hacer daño a otros?",
+  "Is this making it hard to work, sleep, or function for more than two weeks?":"¿Esto le ha dificultado trabajar, dormir o hacer su vida normal por más de dos semanas?",
+  "Are you having panic attacks or near-constant worry?":"¿Tiene ataques de pánico o una preocupación casi constante?",
+  "Steady sleep, daily movement, and limiting caffeine and alcohol genuinely help.":"Dormir con regularidad, moverse todos los días y limitar la cafeína y el alcohol ayudan de verdad.",
+  "Talking to someone you trust, plus slow-breathing exercises, can ease acute stress.":"Hablar con alguien de confianza y hacer ejercicios de respiración lenta puede aliviar el estrés.",
+  "Persistent anxiety or low mood is very treatable — a clinician or therapist can help.":"La ansiedad o el desánimo persistentes tienen buen tratamiento: un médico o terapeuta puede ayudarle.",
+  "If you ever have thoughts of harming yourself, call or text 988 (Suicide & Crisis Lifeline) right away.":"Si alguna vez piensa en hacerse daño, llame o envíe un mensaje de texto al 988 (Línea de Prevención del Suicidio y Crisis) de inmediato.",
+  "a recent injury":"una lesión reciente",
+  "Any loss of consciousness, confusion, repeated vomiting, or a hard head hit?":"¿Hubo pérdida del conocimiento, confusión, vómitos repetidos o un golpe fuerte en la cabeza?",
+  "Visible deformity, bone through skin, or can't bear weight or use the limb?":"¿Hay una deformidad visible, un hueso que atraviesa la piel, o no puede apoyar o usar el brazo o la pierna?",
+  "A deep cut that won't stop bleeding or gapes open?":"¿Tiene una cortada profunda que no deja de sangrar o que queda abierta?",
+  "Just a minor scrape or bruise?":"¿Solo un raspón o moretón leve?",
+  "Clean minor cuts and scrapes, press firmly to stop bleeding, and cover.":"Limpie las cortadas y los raspones leves, presione con firmeza para detener el sangrado y cúbralos.",
+  "Rest, ice, compression, and elevation for minor sprains and bruises.":"Descanso, hielo, compresión y elevación para esguinces y moretones leves.",
+  "Possible fractures, deep cuts, and head injuries need prompt evaluation.":"Las posibles fracturas, las cortadas profundas y los golpes en la cabeza necesitan evaluación pronto.",
+  "Any head injury with confusion, vomiting, or fainting is an emergency — go now.":"Un golpe en la cabeza con confusión, vómito o desmayo es una emergencia: vaya ahora.",
+  "dizziness or feeling faint":"mareos o sensación de desmayo",
+  "Along with chest pain, trouble speaking, face droop, or one-sided weakness?":"¿Junto con dolor de pecho, dificultad para hablar, cara caída o debilidad en un lado?",
+  "Did you actually pass out, or nearly pass out?":"¿Llegó a desmayarse, o casi se desmaya?",
+  "Room-spinning vertigo with vomiting that won't settle?":"¿Siente que todo da vueltas, con vómito que no se calma?",
+  "Sit or lie down until it passes, then stand up slowly.":"Siéntese o acuéstese hasta que pase, y luego levántese despacio.",
+  "Hydrate and eat something if you might be low on food or fluids.":"Tome líquidos y coma algo si cree que le hace falta.",
+  "Recurring dizziness or fainting should be evaluated.":"Los mareos o desmayos repetidos deben ser evaluados.",
+  "Dizziness with any stroke sign or chest pain is an emergency — call 911.":"Los mareos con dolor de pecho o cualquier señal de derrame cerebral son una emergencia: llame al 911.",
+  "feeling generally unwell":"malestar general",
+  "Is your fever over 103°F (39.4°C) or lasting more than 3 days?":"¿Tiene fiebre de más de 39.4 °C (103 °F) o que ha durado más de 3 días?",
+  "Any trouble breathing, chest pain, or confusion?":"¿Tiene dificultad para respirar, dolor de pecho o confusión?",
+  "Have symptoms lasted more than two weeks?":"¿Los síntomas han durado más de dos semanas?",
+  "Rest, fluids, and monitor your temperature.":"Descanse, tome líquidos y vigile su temperatura.",
+  "OTC fever reducers per label can help you feel better.":"Los medicamentos de venta libre para la fiebre, según la etiqueta, pueden ayudarle a sentirse mejor.",
+  "Symptoms that linger beyond two weeks or keep worsening should be checked.":"Los síntomas que duran más de dos semanas o siguen empeorando deben ser revisados."
+};
+/* Spanish words that point to each category. */
+const MATCH_ES={
+  respiratory:["tos","garganta","mocos","congestion","congestionado","congestionada","estornud","resfriado","resfrio","gripe","gripa"],
+  gi:["nausea","vomit","diarrea","estomago","panza","barriga","vientre","abdomen","colico"],
+  head:["dolor de cabeza","duele la cabeza","migrana","jaqueca"],
+  skin:["sarpullido","erupcion","piel","lunar","mancha","roncha","ampolla","picazon","comezon","herida","cortada","hinchazon"],
+  urinary:["orina","orinar","ardor al orinar","vejiga"],
+  musculoskeletal:["espalda","rodilla","hombro","tobillo","muneca","codo","cadera","articulacion","musculo","esguince","dolor de cuello","duele el cuello"],
+  eye:["ojo","ojos","vista","vision","borroso","borrosa","conjuntivitis"],
+  ear:["oido","oidos","oreja","zumbido"],
+  dental:["diente","muela","encia","mandibula"],
+  allergy:["alergia","alergias","polen"],
+  mentalHealth:["ansiedad","ansioso","ansiosa","depresion","deprimido","deprimida","estres","panico","triste","no puedo dormir","agobiado","agobiada"],
+  injury:["me cai","caida","lesion","quemadura","me queme","me golpee","golpe","fractura","me rompi","me torci"],
+  dizziness:["mareo","mareado","mareada","vertigo","todo me da vueltas"],
+  general:["cansado","cansada","cansancio","fatiga","fiebre","calentura","escalofrios","debil","malestar","me siento mal"]
+};
+/* Short words must match whole ("ear" is not in "heart"); longer ones may be word starts. */
+function mentions(padded,word){
+  const w=normalize(word);
+  if(w.length>4)return padded.includes(' '+w);
+  return new RegExp(' '+w+'(s|es|ed|y|ing|ness)? ').test(padded);
+}
+function detectCluster(text){
+  const t=' '+normalize(text)+' ';let best=null,bh=0;
+  for(const k in CLUSTERS){
+    const h=[...CLUSTERS[k].match,...MATCH_ES[k]].filter(w=>mentions(t,w)).length;
+    if(h>bh){bh=h;best=k;}
+  }
+  return {key:best,hits:bh};
+}
+
 
 /* ---------------------- app state & settings ---------------------- */
 let state=null;
-function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,score:0,photo:null,askedPhoto:false,askedConditions:false,condBump:0};}
+function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,score:0,askedConditions:false,condBump:0};}
 const CONTACT={name:"",phone:""};
 const PROFILE={age:null,conditions:[]};
 let LANG="en";
 let READ_ALOUD=false;
-const trCache=new Map();
 
-const MISSION=`Hi, I'm Otto Grimes. I built HomeTriage because I wanted to help people live better lives through frictionless triage. This got personal for me early. My father survived hospice when I was young, and my grandfather is a doctor at UCSF. Watching both sides taught me that the scariest part of being sick is often not knowing how serious it is or what to do next. HomeTriage does not diagnose you and it does not replace your doctor. It is a calm first read that helps you act sooner. My hope is simple: I want you to feel less afraid and more in control of your own health.`;
-const PRIVACY=`HomeTriage is not a HIPAA-covered service, and it is not a medical device. HomeTriage has no server of its own and does not save what you enter after you close it. In keyword mode, your answers are processed on your device. When the badge reads "AI reading on", the symptom description you type is sent to Claude to be read, and in languages other than English some of the app's replies are also sent to Claude to be translated. Claude's own privacy terms apply to that text. Because it is a general wellness tool, the privacy protections of HIPAA do not apply here. Never enter information you would not be comfortable sharing, and always confirm anything here with a licensed clinician. In an emergency, call 911.`;
+const MISSION={en:`Hi, I'm Otto Grimes. I built HomeTriage because I wanted to help people live better lives through frictionless triage. This got personal for me early. My father survived hospice when I was young, and my grandfather is a doctor at UCSF. Watching both sides taught me that the scariest part of being sick is often not knowing how serious it is or what to do next. HomeTriage does not diagnose you and it does not replace your doctor. It is a calm first read that helps you act sooner. My hope is simple: I want you to feel less afraid and more in control of your own health.`,
+es:`Hola, soy Otto Grimes. Creé HomeTriage porque quería ayudar a las personas a vivir mejor con una orientación sencilla. Esto se volvió personal para mí desde temprano. Mi padre sobrevivió a los cuidados paliativos cuando yo era joven, y mi abuelo es médico en UCSF. Ver ambos lados me enseñó que lo que más asusta de estar enfermo suele ser no saber qué tan grave es ni qué hacer después. HomeTriage no le da un diagnóstico ni reemplaza a su médico. Es una primera orientación tranquila que le ayuda a actuar antes. Mi esperanza es sencilla: quiero que sienta menos miedo y más control sobre su propia salud.`};
+const PRIVACY={en:`HomeTriage is not a HIPAA-covered service, and it is not a medical device. HomeTriage has no server of its own and does not save what you enter after you close it. In keyword mode, your answers are processed on your device. When the badge reads "AI reading on", the symptom description you type is sent to Claude to be read, and Claude's own privacy terms apply to that text. Your button answers and settings are not sent. Because it is a general wellness tool, the privacy protections of HIPAA do not apply here. Never enter information you would not be comfortable sharing, and always confirm anything here with a licensed clinician. In an emergency, call 911.`,
+es:`HomeTriage no es un servicio cubierto por HIPAA ni un dispositivo médico. HomeTriage no tiene un servidor propio y no guarda lo que usted escribe después de cerrarlo. En el modo de palabras clave, sus respuestas se procesan en su dispositivo. Cuando la etiqueta dice "lectura con IA activada", la descripción de síntomas que escribe se envía a Claude para que la lea, y a ese texto se le aplican las condiciones de privacidad de Claude. Las respuestas que da con botones y sus ajustes no se envían. Como es una herramienta de bienestar general, las protecciones de privacidad de HIPAA no se aplican aquí. No escriba información que no quiera compartir y confirme siempre todo con un médico. En una emergencia, llame al 911.`};
 
 /* ---------------------- tiny i18n for the app frame ---------------------- */
 const STR={
   en:{tagline:"Know how soon to get care",keyword:"keyword mode",ai:"AI reading on",
-    settings:"Settings",setHint:"Everything here stays on this device. Nothing is sent to a server.",
+    settings:"Settings",setHint:"HomeTriage doesn't save these details. They're cleared when you close the app.",
     language:"Language",aloud:"Read results aloud",contact:"Trusted contact",
     contactHint:"Save someone you trust. On urgent results you can call or text them in one tap.",
     name:"Name",phone:"Phone number",about:"About you (optional)",
@@ -503,7 +661,7 @@ const STR={
     greeting:"Hi, I'm your HomeTriage guide. Tell me how you're feeling in your own words, or tap a button below. I'll help you figure out how soon to get care.",
     disclaimer:"This is a calm first read, not a diagnosis, and not a replacement for your doctor. If this is an emergency, call 911.",
     pickPrompt:"Which of these is closest to what you're dealing with?",
-    yes:"Yes",no:"No",unsure:"Not sure",skipPhoto:"Skip the photo",restart:"Start over",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
+    yes:"Yes",no:"No",unsure:"Not sure",restart:"Start over",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
     qsPain:"Physical pain or injury",qsMSK:"Muscle, joint or back",qsMind:"Mental health",
     qsResp:"Cough or cold",qsGI:"Stomach or nausea",qsElse:"Something else — I'll type it",
     intro:"Sounds like",askIntro:"I'll ask a few quick questions to gauge how urgent this is.",
@@ -514,9 +672,18 @@ const STR={
     leadUrgent:"Your answers include a feature that can be serious. Go to urgent care or the ER today, or call your doctor's urgent line now.",
     leadSoon:"This doesn't look like an emergency, but it's beyond simple self-care. Book a visit or telehealth in the next day or two, sooner if it worsens.",
     leadSelf:"Nothing in your answers points to an emergency. Try self-care and watch how things go.",
-    watchLine:"<b>Call 911 or go to the ER</b> if you develop chest pain, trouble breathing, confusion, fainting, a stiff neck with fever, or symptoms that suddenly get much worse."},
+    watchLine:"<b>Call 911 or go to the ER</b> if you develop chest pain, trouble breathing, confusion, fainting, a stiff neck with fever, or symptoms that suddenly get much worse.",
+    pkHead:"Headache",pkSkin:"Skin / rash / wound",pkEye:"Eyes / vision",pkEar:"Ear / hearing",pkDental:"Tooth / mouth",pkAllergy:"Allergies",pkDizzy:"Dizziness / faint",pkUrinary:"Urinary / burning",pkGeneral:"Just feel unwell",
+    erYes:"You said yes to a warning sign that needs emergency care.",erAI:"Your description matched a potentially serious pattern.",
+    erWhy:"This matched one of the app's emergency rules. You always tap the button yourself; the app never calls on its own.",
+    resWhy:"This is guidance on how soon to get care, not a diagnosis. Urgency score",
+    call988:"Call 988 (crisis line)",text988:"Text 988",useButtons:"Got it. Please use the buttons above to answer.",
+    sumTitle:"Summary for your doctor",sumHint:"A recap of this check. Copy it, or text it to your trusted contact.",close:"Close",copy:"Copy",copied:"Copied",
+    sumCheck:"HomeTriage check",sumArea:"Area",sumResponses:"Responses",sumNote:"Note: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a clinician.",
+    phName:"e.g. Mom, Grandpa, Janet",phPhone:"e.g. 5551234567",phAge:"e.g. 41",
+    c_immune:"Weakened immune system",c_lung:"Asthma / COPD",c_heart:"Heart condition",c_diabetes:"Diabetes",c_pregnant:"Pregnant"},
   es:{tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
-    settings:"Ajustes",setHint:"Todo aquí permanece en este dispositivo. No se envía a ningún servidor.",
+    settings:"Ajustes",setHint:"HomeTriage no guarda estos datos. Se borran cuando cierra la aplicación.",
     language:"Idioma",aloud:"Leer resultados en voz alta",contact:"Contacto de confianza",
     contactHint:"Guarde a alguien de confianza. En resultados urgentes puede llamar o enviar un mensaje con un toque.",
     name:"Nombre",phone:"Número de teléfono",about:"Sobre usted (opcional)",
@@ -525,7 +692,7 @@ const STR={
     greeting:"Hola, soy su guía de HomeTriage. Cuénteme cómo se siente con sus propias palabras, o toque un botón abajo. Le ayudaré a saber qué tan pronto buscar atención.",
     disclaimer:"Esto es una primera orientación, no un diagnóstico, y no reemplaza a su médico. Si es una emergencia, llame al 911.",
     pickPrompt:"¿Cuál de estos se parece más a lo que tiene?",
-    yes:"Sí",no:"No",unsure:"No estoy seguro",skipPhoto:"Omitir la foto",restart:"Empezar de nuevo",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
+    yes:"Sí",no:"No",unsure:"No estoy seguro",restart:"Empezar de nuevo",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
     qsPain:"Dolor físico o lesión",qsMSK:"Músculo, articulación o espalda",qsMind:"Salud mental",
     qsResp:"Tos o resfriado",qsGI:"Estómago o náuseas",qsElse:"Otra cosa — la escribo",
     intro:"Parece",askIntro:"Le haré unas preguntas rápidas para medir qué tan urgente es.",
@@ -536,7 +703,16 @@ const STR={
     leadUrgent:"Sus respuestas incluyen algo que puede ser serio. Vaya a atención urgente o a urgencias hoy, o llame ahora a la línea urgente de su médico.",
     leadSoon:"No parece una emergencia, pero va más allá del autocuidado. Reserve una visita o telemedicina en uno o dos días, antes si empeora.",
     leadSelf:"Nada en sus respuestas apunta a una emergencia. Pruebe el autocuidado y observe cómo evoluciona.",
-    watchLine:"<b>Llame al 911 o vaya a urgencias</b> si presenta dolor de pecho, dificultad para respirar, confusión, desmayo, cuello rígido con fiebre, o síntomas que de repente empeoran mucho."}
+    watchLine:"<b>Llame al 911 o vaya a urgencias</b> si presenta dolor de pecho, dificultad para respirar, confusión, desmayo, cuello rígido con fiebre, o síntomas que de repente empeoran mucho.",
+    pkHead:"Dolor de cabeza",pkSkin:"Piel / sarpullido / herida",pkEye:"Ojos / visión",pkEar:"Oído / audición",pkDental:"Dientes / boca",pkAllergy:"Alergias",pkDizzy:"Mareo / desmayo",pkUrinary:"Orina / ardor",pkGeneral:"Solo me siento mal",
+    erYes:"Respondió que sí a una señal de alerta que necesita atención de emergencia.",erAI:"Su descripción coincide con algo que puede ser serio.",
+    erWhy:"Esto coincide con una de las reglas de emergencia de la aplicación. Usted siempre toca el botón; la aplicación nunca llama por su cuenta.",
+    resWhy:"Esto es una orientación sobre qué tan pronto buscar atención, no un diagnóstico. Puntaje de urgencia",
+    call988:"Llamar al 988 (línea de crisis)",text988:"Mensaje al 988",useButtons:"Entendido. Use los botones de arriba para responder.",
+    sumTitle:"Resumen para su médico",sumHint:"Un resumen de esta consulta. Cópielo o envíelo a su contacto de confianza.",close:"Cerrar",copy:"Copiar",copied:"Copiado",
+    sumCheck:"Consulta de HomeTriage",sumArea:"Tema",sumResponses:"Respuestas",sumNote:"Nota: HomeTriage orienta sobre la urgencia, no da un diagnóstico. Confirme con un médico.",
+    phName:"p. ej. Mamá, Abuelo, Juana",phPhone:"p. ej. 5551234567",phAge:"p. ej. 41",
+    c_immune:"Sistema inmunitario debilitado",c_lung:"Asma / EPOC",c_heart:"Enfermedad del corazón",c_diabetes:"Diabetes",c_pregnant:"Embarazo"}
 };
 function T(k){return (STR[LANG]&&STR[LANG][k])||STR.en[k];}
 
@@ -544,8 +720,6 @@ function T(k){return (STR[LANG]&&STR[LANG][k])||STR.en[k];}
 const stream=document.getElementById('stream');
 const input=document.getElementById('input');
 const sendBtn=document.getElementById('sendBtn');
-const photoBtn=document.getElementById('photoBtn');
-const photoInput=document.getElementById('photoInput');
 const micBtn=document.getElementById('micBtn');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function scroll(){stream.scrollTop=stream.scrollHeight;}
@@ -573,11 +747,16 @@ function bubbleBot(html,opts){
   if(opts&&opts.length){
     const wrap=document.createElement('div');wrap.className='opts';
     opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.label;
-      b.onclick=()=>o.onClick();wrap.appendChild(b);});
+      b.onclick=()=>{if(!o.keepOpen){lockOptions();b.classList.add('picked');}o.onClick();};wrap.appendChild(b);});
     m.querySelector('.bubble').appendChild(wrap);
   }
-  stream.appendChild(m);scroll();speak(html);return m;
+  stream.appendChild(m);scroll();
+  if(m.querySelector('.card'))m.scrollIntoView({block:'start'}); // show a result from its top
+  speak(html);return m;
 }
+/* An answered question can't be answered twice. */
+function lockOptions(){stream.querySelectorAll('.opt').forEach(b=>{b.disabled=true;});}
+function esc(s){const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML.replace(/"/g,'&quot;');}
 function showTyping(){
   const m=document.createElement('div');m.className='msg bot';
   m.innerHTML='<div class="av">✚</div><div class="bubble"><span class="typing"><span></span><span></span><span></span></span></div>';
@@ -600,25 +779,15 @@ function refreshBadge(){
   if(aiEnabled()){b.textContent='✦ '+T('ai');b.classList.add('ai');}
   else{b.textContent='⌨ '+T('keyword');b.classList.remove('ai');}
 }
-/* Translate dynamic (cluster) text to the chosen language when AI is on.
-   Frame strings already come localized from STR, so they skip this. */
-async function tr(text){
-  if(LANG==='en'||!text)return text;
-  const key=LANG+'::'+text;
-  if(trCache.has(key))return trCache.get(key);
-  if(!aiEnabled())return text;
-  try{
-    const out=(await aiComplete(`Translate this short medical-triage text to ${LANG==='es'?'Spanish':LANG}. Keep it simple and clear, preserve any HTML tags and numbers exactly, and return only the translation with no quotes:\n\n${text}`)).trim();
-    trCache.set(key,out);return out;
-  }catch(e){return text;}
-}
-/* say(): typing indicator -> delay -> render (translating dynamic html if needed) */
-async function say(html,opts,dynamic){
+/* Cluster text in the chosen language. */
+function tr(text){return LANG==='es'?(ES[text]||text):text;}
+/* say(): typing indicator -> delay -> render */
+async function say(html,opts){
   const t=showTyping();
   await delay(420+Math.random()*200);
   t.remove();
-  let out=dynamic?await tr(html):html;
-  return bubbleBot(out,opts);
+  if(opts&&state.phase==='done')return; // an emergency came up while this question was loading
+  return bubbleBot(html,opts);
 }
 
 async function classifyWithLLM(text){
@@ -629,6 +798,7 @@ Rules:
 - Set "emergency" true if the text suggests ANY potentially life-threatening red flag: chest pain or pressure; stroke signs; severe trouble breathing; anaphylaxis or throat/lip/tongue swelling; uncontrolled bleeding; coughing or vomiting blood; sudden worst-ever headache; stiff neck with fever; seizure, fainting, or unresponsiveness; or any thoughts of self-harm. When in doubt about danger, set it true.
 - "category" MUST be exactly one of: ${CATEGORY_KEYS.join(', ')}. If nothing fits, use "unknown".
 - "restated" is a short, neutral one-line restatement of the complaint (no diagnosis).
+- Write "restated" and "emergencyReason" in ${LANG==='es'?'Spanish':'English'}.
 Bias toward caution. Output JSON only.
 
 Patient description: """${text}"""`;
@@ -640,7 +810,7 @@ Patient description: """${text}"""`;
 
 /* ---------------------- conversation flow ---------------------- */
 async function start(){
-  state=freshState();stream.innerHTML='';photoBtn.style.display='none';
+  state=freshState();stream.innerHTML='';
   if(window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}}
   await say(T('greeting'));
   await say(T('disclaimer'));
@@ -653,22 +823,24 @@ function quickStarts(){
     {label:T('qsMind'),onClick:()=>pickCluster('mentalHealth')},
     {label:T('qsResp'),onClick:()=>pickCluster('respiratory')},
     {label:T('qsGI'),onClick:()=>pickCluster('gi')},
-    {label:T('qsElse'),onClick:()=>input.focus()}
+    {label:T('qsElse'),keepOpen:true,onClick:()=>input.focus()}
   ];
 }
 /* Returns the reason to show, in the app's language, or null. */
-function detectRedFlag(text){const r=checkEmergency(text,{lang:LANG});return r.emergency?r.matches.map(m=>m.message).join(' '):null;}
-function detectCluster(text){const t=text.toLowerCase();let best=null,bh=0;for(const k in CLUSTERS){let h=0;CLUSTERS[k].match.forEach(mm=>{if(t.includes(mm))h++;});if(h>bh){bh=h;best=k;}}return{key:best,hits:bh};}
+function detectRedFlag(text){
+  const r=checkEmergency(text,{lang:LANG});
+  return r.emergency?{why:r.matches.map(m=>m.message).join(' '),selfHarm:r.matches.some(m=>m.id==='self-harm')}:null;
+}
 
 async function handleIntake(text){
   const rf=detectRedFlag(text);
-  if(rf)return showEmergency(rf,true);
+  if(rf)return showEmergency(rf.why,rf.selfHarm);
   if(aiEnabled()){
     const t=showTyping();
     try{
       const r=await classifyWithLLM(text);t.remove();
-      if(r.emergency)return showEmergency(r.emergencyReason||"Your description matched a potentially serious pattern.");
-      if(r.restated)await say(T('intro')+`: <i>${r.restated}</i>`,null,true);
+      if(r.emergency){const why=r.emergencyReason||T('erAI');return showEmergency(esc(why),!!detectRedFlag(why)?.selfHarm);}
+      if(r.restated)await say(T('intro')+`: <i>${esc(r.restated)}</i>`);
       if(r.category&&CLUSTERS[r.category])return pickCluster(r.category);
     }catch(e){
       t.remove();
@@ -681,24 +853,24 @@ async function handleIntake(text){
   await say(T('pickPrompt'),[
     {label:T('qsResp'),onClick:()=>pickCluster('respiratory')},
     {label:T('qsGI'),onClick:()=>pickCluster('gi')},
-    {label:"Headache",onClick:()=>pickCluster('head')},
-    {label:"Skin / rash / wound",onClick:()=>pickCluster('skin')},
+    {label:T('pkHead'),onClick:()=>pickCluster('head')},
+    {label:T('pkSkin'),onClick:()=>pickCluster('skin')},
     {label:T('qsMSK'),onClick:()=>pickCluster('musculoskeletal')},
     {label:T('qsPain'),onClick:()=>pickCluster('injury')},
     {label:T('qsMind'),onClick:()=>pickCluster('mentalHealth')},
-    {label:"Eyes / vision",onClick:()=>pickCluster('eye')},
-    {label:"Ear / hearing",onClick:()=>pickCluster('ear')},
-    {label:"Tooth / mouth",onClick:()=>pickCluster('dental')},
-    {label:"Allergies",onClick:()=>pickCluster('allergy')},
-    {label:"Dizziness / faint",onClick:()=>pickCluster('dizziness')},
-    {label:"Urinary / burning",onClick:()=>pickCluster('urinary')},
-    {label:"Just feel unwell",onClick:()=>pickCluster('general')}
+    {label:T('pkEye'),onClick:()=>pickCluster('eye')},
+    {label:T('pkEar'),onClick:()=>pickCluster('ear')},
+    {label:T('pkDental'),onClick:()=>pickCluster('dental')},
+    {label:T('pkAllergy'),onClick:()=>pickCluster('allergy')},
+    {label:T('pkDizzy'),onClick:()=>pickCluster('dizziness')},
+    {label:T('pkUrinary'),onClick:()=>pickCluster('urinary')},
+    {label:T('pkGeneral'),onClick:()=>pickCluster('general')}
   ]);
 }
 
 async function pickCluster(key){
   state.cluster=key;state.phase="follow";state.qIndex=0;state.score=CLUSTERS[key].base;
-  const label=await tr(CLUSTERS[key].label);
+  const label=tr(CLUSTERS[key].label);
   await say(`${T('intro')} <b>${label}</b>. ${T('askIntro')}`);
   askNext();
 }
@@ -706,19 +878,20 @@ async function askNext(){
   const c=CLUSTERS[state.cluster];
   if(state.qIndex>=c.follow.length)return afterQuestions();
   const q=c.follow[state.qIndex];
-  const qText=await tr(q.q);
+  const qText=tr(q.q);
   await say(qText,[
     {label:T('yes'),onClick:()=>answer(true)},
     {label:T('no'),onClick:()=>answer(false)},
     {label:T('unsure'),onClick:()=>answer(null)}
   ]);
 }
-function answer(val){
+function answer(val,typed){
   const c=CLUSTERS[state.cluster];const q=c.follow[state.qIndex];
-  bubbleUser(val===true?T('yes'):val===false?T('no'):T('unsure'));
+  if(!typed)bubbleUser(val===true?T('yes'):val===false?T('no'):T('unsure'));
   if(val===true)state.score+=q.bump;
-  if(val===null)state.score+=Math.min(1,q.bump);
+  if(val===null)state.score+=q.er?q.bump:Math.min(1,q.bump); // unsure about an emergency sign counts in full
   state.answers.push({q:q.q,val});
+  if(val===true&&q.er)return showEmergency(T('erYes'),q.er==='self-harm');
   state.qIndex++;askNext();
 }
 const SPECIFIC_COND=['respiratory','dizziness','general','skin','injury','gi','urinary'];
@@ -726,7 +899,7 @@ function maxConditionBump(cluster){return Math.min(2,1+(SPECIFIC_COND.includes(c
 function tierOf(sc){return sc>=3?3:sc>=2?2:1;}
 async function afterQuestions(){
   if(await maybeAskConditions())return;
-  maybePhotoThenResult();
+  showResult();
 }
 async function maybeAskConditions(){
   const cl=state.cluster;
@@ -735,36 +908,13 @@ async function maybeAskConditions(){
   if(!state.askedConditions && unknown && wouldChange){
     state.askedConditions=true;
     await say(T('condQ'),[
-      {label:T('condYes'),onClick:()=>{state.condBump=maxConditionBump(cl);maybePhotoThenResult();}},
-      {label:T('condNo'),onClick:()=>{maybePhotoThenResult();}}
+      {label:T('condYes'),onClick:()=>{state.condBump=maxConditionBump(cl);showResult();}},
+      {label:T('condNo'),onClick:()=>{showResult();}}
     ]);
     return true;
   }
   return false;
 }
-async function maybePhotoThenResult(){
-  const c=CLUSTERS[state.cluster];const ambiguous=(state.score===2);
-  if(!state.askedPhoto&&(c.needsPhoto||ambiguous)&&!state.photo){
-    state.askedPhoto=true;state.phase="photo";photoBtn.style.display='flex';
-    await say("Text only gets me so far here. A clear photo of the affected area would help. Tap the camera to add one, or skip it.",
-      [{label:T('skipPhoto'),onClick:()=>{photoBtn.style.display='none';showResult();}}]);
-    return;
-  }
-  showResult();
-}
-function onPhoto(file){
-  const reader=new FileReader();
-  reader.onload=e=>{
-    state.photo=e.target.result;
-    const mm=document.createElement('div');mm.className='msg me';
-    mm.innerHTML='<div class="av">🧑</div><div class="bubble"><span class="photoChip"><img src="'+state.photo+'"> photo added</span></div>';
-    stream.appendChild(mm);scroll();photoBtn.style.display='none';
-    if(state.score<2)state.score=2;
-    showResult();
-  };
-  reader.readAsDataURL(file);
-}
-
 function profileBump(cluster){
   let b=0;const c=PROFILE.conditions;
   if(PROFILE.age!=null){if(PROFILE.age>=65)b+=1;if(PROFILE.age<=1)b+=1;}
@@ -779,7 +929,7 @@ function profileBump(cluster){
 function caregiverHTML(){
   if(CONTACT.phone){
     const body=encodeURIComponent(buildSummary());
-    return '<div class="actrow"><a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+T('callName')+' '+(CONTACT.name||'')+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
+    return '<div class="actrow"><a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+T('callName')+' '+esc(CONTACT.name)+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
   }
   return '<div class="actrow"><button class="actbtn" onclick="openSettings()">➕ '+T('addContact')+'</button></div>';
 }
@@ -791,13 +941,12 @@ function findCareHTML(mode){
   return '<div class="actrow">'+inner+'</div>';
 }
 
-async function showEmergency(why,localized){
-  state.phase="done";
-  const w=localized?why:await tr(why);
+async function showEmergency(why,selfHarm){
+  state.phase="done";lockOptions();
   const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span><h3>'+T('headEr')+'</h3>'
-    +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+w+'</p>'
-    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+caregiverHTML()+findCareHTML('er')
-    +'<div class="why">Your description matched an emergency red-flag rule. You always tap the button yourself; the app never calls on its own.</div></div>';
+    +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+why+'</p>'
+    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')+caregiverHTML()+findCareHTML('er')
+    +'<div class="why">'+T('erWhy')+'</div></div>';
   await say(html);addRestart();
 }
 async function showResult(){
@@ -809,8 +958,8 @@ async function showResult(){
   if(tier===3){cls="red";label="⚠️ "+T('seeUrgent');head=T('headUrgent');lead=T('leadUrgent');list=c.soon;}
   else if(tier===2){cls="amber";label="🩺 "+T('seeSoon');head=T('headSoon');lead=T('leadSoon');list=c.soon;}
   else{cls="green";label="🏠 "+T('selfcare');head=T('headSelf');lead=T('leadSelf');list=c.selfcare;}
-  const items=(await Promise.all(list.map(x=>tr(x)))).map(x=>'<li>'+x+'</li>').join('');
-  const watch=await tr(T('watchLine'));
+  const items=list.map(x=>'<li>'+tr(x)+'</li>').join('');
+  const watch=T('watchLine');
   const showCaregiver=tier>=2?caregiverHTML():"";
   const findCare=tier>=2?findCareHTML(tier===3?"both":"uc"):"";
   const pb=profileBump(state.cluster);
@@ -819,26 +968,26 @@ async function showResult(){
     +'<h3>'+T('whatToDo')+'</h3><ul>'+items+'</ul>'
     +'<h3>'+T('watchFor')+'</h3><ul><li>'+watch+'</li></ul>'
     +showCaregiver+findCare+summaryButtonHTML()
-    +'<div class="why">This is guidance on how soon to get care, not a diagnosis. Urgency score '+score+((pb||state.condBump)?T('condAdj'):'')+'.</div></div>';
+    +'<div class="why">'+T('resWhy')+' '+score+((pb||state.condBump)?T('condAdj'):'')+'.</div></div>';
   await say(html);addRestart();
 }
 function addRestart(){
   const b=document.createElement('button');b.className='restart';b.textContent='↺ '+T('restart');
-  b.onclick=start;stream.appendChild(b);scroll();
+  b.onclick=start;stream.appendChild(b);
 }
 
 /* ---------------------- visit summary ---------------------- */
 function buildSummary(){
   const d=new Date().toLocaleString();
-  let s='HomeTriage check — '+d+'\n';
-  if(state&&state.cluster)s+='Area: '+CLUSTERS[state.cluster].label+'\n';
-  if(PROFILE.age!=null)s+='Age: '+PROFILE.age+'\n';
-  if(PROFILE.conditions.length)s+='Conditions: '+PROFILE.conditions.join(', ')+'\n';
+  let s=T('sumCheck')+' — '+d+'\n';
+  if(state&&state.cluster)s+=T('sumArea')+': '+tr(CLUSTERS[state.cluster].label)+'\n';
+  if(PROFILE.age!=null)s+=T('age')+': '+PROFILE.age+'\n';
+  if(PROFILE.conditions.length)s+=T('cond')+': '+PROFILE.conditions.map(c=>T('c_'+c)).join(', ')+'\n';
   if(state&&state.answers&&state.answers.length){
-    s+='\nResponses:\n';
-    state.answers.forEach(a=>{s+='- '+a.q+' '+(a.val===true?'Yes':a.val===false?'No':'Not sure')+'\n';});
+    s+='\n'+T('sumResponses')+':\n';
+    state.answers.forEach(a=>{s+='- '+tr(a.q)+' '+(a.val===true?T('yes'):a.val===false?T('no'):T('unsure'))+'\n';});
   }
-  s+='\nNote: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a clinician.';
+  s+='\n'+T('sumNote');
   return s;
 }
 function openSummary(){document.getElementById('summaryText').value=buildSummary();document.getElementById('sumModal').classList.add('open');}
@@ -848,15 +997,17 @@ async function send(){
   const text=input.value.trim();if(!text)return;
   input.value='';input.style.height='auto';
   bubbleUser(text);
+  if(!state||state.phase!=='follow')lockOptions();
   if(!state||state.phase==="done")state=freshState();
   if(state.phase==="intake"||state.phase==="clarify"){handleIntake(text);}
-  else{const rf=detectRedFlag(text);if(rf){showEmergency(rf,true);return;}await say("Got it. Use the buttons above to answer, or tap the camera if I asked for a photo.");}
+  else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why,rf.selfHarm);return;}
+    const a=normalize(text);
+    if(state.phase==='follow'&&state.qIndex<CLUSTERS[state.cluster].follow.length&&stream.querySelector('.opt:not(:disabled)')&&['yes','no','si'].includes(a)){lockOptions();answer(a!=='no',true);return;}
+    await say(T('useButtons'));}
 }
 sendBtn.onclick=send;
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';});
-photoBtn.onclick=()=>photoInput.click();
-photoInput.onchange=e=>{if(e.target.files[0])onPhoto(e.target.files[0]);};
 
 /* ---------------------- voice input ---------------------- */
 let recog=null;
@@ -900,8 +1051,17 @@ function applyFrameStrings(){
   document.getElementById('lblPrivacy').textContent=T('privacy');
   document.getElementById('setSave').textContent=T('save');
   input.placeholder=T('placeholder');
-  document.getElementById('missionText').textContent=MISSION;
-  document.getElementById('privacyText').textContent=PRIVACY;
+  document.getElementById('missionText').textContent=MISSION[LANG];
+  document.getElementById('privacyText').textContent=PRIVACY[LANG];
+  document.getElementById('sumTitle').textContent=T('sumTitle');
+  document.getElementById('sumHint').textContent=T('sumHint');
+  document.getElementById('sumClose').textContent=T('close');
+  document.getElementById('sumCopy').textContent=T('copy');
+  document.getElementById('cName').placeholder=T('phName');
+  document.getElementById('cPhone').placeholder=T('phPhone');
+  document.getElementById('ageIn').placeholder=T('phAge');
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t);});
+  document.documentElement.lang=LANG;
   refreshBadge();
 }
 function openSettings(){
@@ -915,6 +1075,7 @@ function openSettings(){
 }
 document.getElementById('setBtn').onclick=openSettings;
 document.getElementById('setSave').onclick=()=>{
+  const changed=LANG!==document.getElementById('langSel').value;
   LANG=document.getElementById('langSel').value;
   READ_ALOUD=document.getElementById('aloudChk').checked;
   CONTACT.name=document.getElementById('cName').value.trim();
@@ -923,13 +1084,14 @@ document.getElementById('setSave').onclick=()=>{
   PROFILE.conditions=[...document.querySelectorAll('#condBox input:checked')].map(i=>i.value);
   applyFrameStrings();
   setModal.classList.remove('open');
+  if(changed&&state&&!state.cluster&&state.phase!=='done')start(); // greet again in the new language
 };
 setModal.onclick=e=>{if(e.target===setModal)setModal.classList.remove('open');};
 
 /* summary modal */
 const sumModal=document.getElementById('sumModal');
 document.getElementById('sumClose').onclick=()=>sumModal.classList.remove('open');
-document.getElementById('sumCopy').onclick=()=>{const t=document.getElementById('summaryText');t.select();try{document.execCommand('copy');}catch(e){}document.getElementById('sumCopy').textContent='Copied';setTimeout(()=>document.getElementById('sumCopy').textContent='Copy',1200);};
+document.getElementById('sumCopy').onclick=()=>{const t=document.getElementById('summaryText');t.select();try{document.execCommand('copy');}catch(e){}document.getElementById('sumCopy').textContent=T('copied');setTimeout(()=>document.getElementById('sumCopy').textContent=T('copy'),1200);};
 sumModal.onclick=e=>{if(e.target===sumModal)sumModal.classList.remove('open');};
 
 /* ---------------------- boot ---------------------- */

@@ -43,7 +43,7 @@ safer and more useful problem.
 
 ## Status
 
-Working prototype. Covers 14 symptom categories. Roadmap: real image analysis for
+Working prototype. Covers 14 symptom categories, in English and Spanish. Roadmap: real image analysis for
 photos, a vetted medical knowledge base, and session logging to measure accuracy.
 
 ## Working on the code
@@ -53,6 +53,7 @@ The emergency check lives in `packages/emergency-red-flags/index.js`. After chan
 ```sh
 node --test packages/emergency-red-flags/test/*.test.js
 node scripts/sync-app.mjs
+node --test tests/*.test.js
 ```
 
 Missed phrases are the most useful thing to report. Open an issue with the exact words
