@@ -856,7 +856,7 @@ function bubbleBot(html,opts){
   if(opts&&opts.length){
     const wrap=document.createElement('div');wrap.className='opts';
     opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o.quiet?' quiet':'');b.textContent=o.label;b.dataset.says=o.says||'';
-      b.pick=typed=>{hush();if(!o.keepOpen){lockOptions();b.classList.add('picked');}o.onClick(typed);};
+      b.pick=typed=>{hush();if(!o.keepOpen){moves++;lockOptions();b.classList.add('picked');}o.onClick(typed);};
       b.onclick=()=>b.pick(false);wrap.appendChild(b);});
     m.querySelector('.bubble').appendChild(wrap);
   }
@@ -891,13 +891,15 @@ function refreshBadge(){
 }
 /* Cluster text in the chosen language. */
 function tr(text){return LANG==='es'?(ES[text]||text):text;}
-/* say(): typing indicator -> delay -> render */
-async function say(html,opts,stale){
-  const s=state,t=showTyping();
+/* Counts every step forward: an answer, a new description, Start over, an emergency.
+   A message still loading when the next step begins belongs to the old one, so it is dropped. */
+let moves=0;
+/* say(): typing indicator -> delay -> render. Returns nothing if the message was dropped. */
+async function say(html,opts,always){
+  const m=moves,t=showTyping();
   await delay(420+Math.random()*200);
   t.remove();
-  if(stale&&stale())return;
-  if(opts&&(state!==s||s.phase==='done'))return; // an emergency or a new check came up while this question was loading
+  if(moves!==m&&!always)return;
   return bubbleBot(html,opts);
 }
 
@@ -923,11 +925,10 @@ Patient description: """${text}"""`;
 
 /* ---------------------- conversation flow ---------------------- */
 async function start(){
-  const s=state=freshState();stream.innerHTML='';
+  moves++;state=freshState();stream.innerHTML='';
   hush();
-  const busy=()=>state!==s||s.words.length>0; // they are already typing, so the greeting gets out of the way
-  await say(T('greeting'),null,busy);if(busy())return;
-  await say(T('disclaimer')+'<br><br>'+T('babyNote'),null,busy);if(busy())return;
+  if(!await say(T('greeting')))return;
+  if(!await say(T('disclaimer')+'<br><br>'+T('babyNote')))return;
   bubbleBot("", quickStarts());
   stream.scrollTop=0; // keep the greeting in view
 }
@@ -987,8 +988,7 @@ async function handleIntake(text){
 async function pickCluster(key){
   state.cluster=key;state.phase="follow";state.qIndex=0;state.score=CLUSTERS[key].base;
   const label=tr(CLUSTERS[key].label);
-  await say(`${T('intro')} <b>${label}</b>. ${T('askIntro')}<br><br>${T('babyNote')}`);
-  askNext();
+  if(await say(`${T('intro')} <b>${label}</b>. ${T('askIntro')}<br><br>${T('babyNote')}`))askNext();
 }
 async function askNext(){
   const c=CLUSTERS[state.cluster];
@@ -1014,9 +1014,10 @@ function answer(val,typed){
 }
 function undoOption(){return state.answers.length?[{label:'↩ '+T('undo'),quiet:true,onClick:undo}]:[];}
 function undo(){
+  moves++;
   const done=state.phase==='done',reask=done&&state.askedConditions;
   if(done){ // take the old result away, so that only one is on screen
-    hush();[...stream.querySelectorAll('.msg.bot')].pop().remove();stream.querySelectorAll('.restart').forEach(b=>b.remove());
+    hush();[...stream.querySelectorAll('.card')].pop()?.closest('.msg').remove();clearRestart();
     state={...state,phase:'follow',result:null,answers:[...state.answers]};
   }
   bubbleUser(T('undo'));
@@ -1083,14 +1084,14 @@ function findCareHTML(mode){
 }
 
 async function showEmergency(why,selfHarm){
-  state.phase="done";state.result='er911';lockOptions();
+  moves++;state.phase="done";state.result='er911';lockOptions();clearRestart();
   input.blur(); // Closes the phone's keyboard, so the call button is on screen.
   const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span>'
     +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')
     +'<h2>'+T('headEr')+'</h2><p class="reason">'+why+'</p>'
     +caregiverHTML()+findCareHTML('er')+summaryButtonHTML()
     +'<div class="why">'+T('erWhy')+'</div></div>';
-  await say(html);addRestart();
+  await say(html,null,true);addRestart();
 }
 /* What led to the result, so that people can see and correct it. */
 function reasons(){
@@ -1120,9 +1121,11 @@ async function showResult(){
     +'<h3>'+T('whyTitle')+'</h3><ul>'+reasons().map(x=>'<li>'+x+'</li>').join('')+'</ul>'
     +showCaregiver+findCare+summaryButtonHTML()
     +'<div class="why">'+T('resWhy')+'</div></div>';
-  await say(html);addRestart(true);
+  if(await say(html))addRestart(true);
 }
+function clearRestart(){stream.querySelectorAll('.restart').forEach(b=>b.remove());}
 function addRestart(canUndo){
+  clearRestart();
   if(canUndo){
     const u=document.createElement('button');u.className='restart';u.textContent='↩ '+T('undo');
     u.onclick=undo;stream.appendChild(u);
@@ -1172,8 +1175,8 @@ async function send(){
   const text=input.value.trim();if(!text)return;
   input.value='';input.style.height='auto';
   bubbleUser(text);
-  if(!state||state.phase!=='follow')lockOptions();
-  if(!state||state.phase==="done")state=freshState();
+  if(state.phase!=='follow'){moves++;lockOptions();}
+  if(state.phase==="done"){state=freshState();clearRestart();} // the old result stays, but can no longer be changed
   hush();
   const reply=typedReply(text);
   if(!reply)state.words.push(text);
