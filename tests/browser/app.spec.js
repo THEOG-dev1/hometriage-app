@@ -38,6 +38,20 @@ test('the 911 button and the page fit on a phone', async ({ page }) => {
   expect(await widthFits(page)).toBe(true);
 });
 
+test('the website can’t send anything to a server', async ({ page }) => {
+  await open(page);
+  const blocked = await page.evaluate(async () => {
+    const seen = [];
+    addEventListener('securitypolicyviolation', (event) => seen.push(event.effectiveDirective));
+    await fetch('/index.html').catch(() => {});
+    navigator.sendBeacon('/x', 'symptoms');
+    new Image().src = 'https://example.com/x.png?symptoms';
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return seen;
+  });
+  expect(new Set(blocked)).toEqual(new Set(['connect-src', 'img-src']));
+});
+
 for (const text of ['my chest hurts', 'I can’t breathe', 'no puedo respirar']) {
   test(`"${text}" opens the 911 screen`, async ({ page }) => {
     await open(page);
