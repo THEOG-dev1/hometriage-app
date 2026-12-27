@@ -6,6 +6,56 @@ HomeTriage's questions are based on published US health guidance, checked on Dec
 
 This file is made by `node scripts/medical-sources.mjs`. Change the rules in `index.html`, not here.
 
+# Extra questions, by who it is for
+
+These are asked first. Guidance from the American Academy of Pediatrics (healthychildren.org) is used along with US government sources.
+
+## Baby under 3 months
+
+| Question | What a yes does | Source | Not settled by the source |
+| --- | --- | --- | --- |
+| Is the baby hard to wake, impossible to calm, having trouble breathing, having a seizure, or blue around the lips? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm) |  |
+| Is there a fever along with a new rash or bruises, a stiff neck, or refusing to move an arm or leg? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm) |  |
+| Is the baby's temperature 100.4°F (38°C) or higher? | Care today | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm), [healthychildren.org](https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/when-to-call-the-pediatrician.aspx) |  |
+| Has the baby had no wet diaper in 8 hours, or no tears when crying? | Care today | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm) |  |
+
+## Baby or toddler, 3 months to 2 years
+
+| Question | What a yes does | Source | Not settled by the source |
+| --- | --- | --- | --- |
+| Is the child hard to wake, impossible to calm, having trouble breathing, having a seizure, or blue around the lips? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm) |  |
+| Is there a fever along with a new rash or bruises, a stiff neck, or refusing to move an arm or leg? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm) |  |
+| Is there a fever of 102.2°F (39°C) or higher, or a fever lasting more than 24 hours? | Care today | [medlineplus.gov](https://medlineplus.gov/ency/article/003090.htm), [healthychildren.org](https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/when-to-call-the-pediatrician.aspx) | The pediatricians' group says 24 hours. MedlinePlus says 24 to 48. The app uses 24. |
+| Has the child had no wet diaper in 8 hours, or no tears when crying? | Care today | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm) |  |
+
+## Child, 2 to 17
+
+| Question | What a yes does | Source | Not settled by the source |
+| --- | --- | --- | --- |
+| Is the child hard to wake, confused, unable to walk, having a seizure, or having trouble breathing? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/article/003090.htm) |  |
+| Is there a fever along with a purple rash or new bruises, a stiff neck, or a very bad headache? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000319.htm), [medlineplus.gov](https://medlineplus.gov/ency/article/003090.htm) |  |
+| Does the fever keep going above 104°F (40°C)? | Care today | [healthychildren.org](https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/when-to-call-the-pediatrician.aspx) |  |
+| Has a fever lasted more than 3 days? | Care today | [healthychildren.org](https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/when-to-call-the-pediatrician.aspx) |  |
+
+## Adult 65 or older
+
+| Question | What a yes does | Source | Not settled by the source |
+| --- | --- | --- | --- |
+| Is there new confusion, or sudden weakness or trouble walking? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000593.htm) |  |
+
+## Pregnant, or was in the last year
+
+| Question | What a yes does | Source | Not settled by the source |
+| --- | --- | --- | --- |
+| Is there chest pain, trouble breathing, fainting, or a fast or irregular heartbeat? | 911 screen | [cdc.gov](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) | CDC says to get medical care immediately. It doesn't say to call 911. |
+| Is there a fever of 100.4°F (38°C) or higher, a headache that won't go away, vision changes, or severe belly pain? | Care today | [cdc.gov](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) |  |
+| Is there extreme swelling of the hands or face, or swelling, redness or pain in one leg or arm? | Care today | [cdc.gov](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) |  |
+| Is there vaginal bleeding beyond spotting, leaking fluid, or a baby moving less than usual? | Care today | [cdc.gov](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) |  |
+| Is there heavy bleeding that soaks a pad in an hour, no fluids kept down for 8 hours, or sudden overwhelming tiredness? | Care today | [cdc.gov](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) |  |
+| Any thoughts of harming yourself or the baby? | 911 screen | [cdc.gov](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) |  |
+
+# Questions by problem
+
 ## Cough, cold or sore throat
 
 | Question | What a yes does | Source | Not settled by the source |
@@ -133,3 +183,101 @@ This file is made by `node scripts/medical-sources.mjs`. Change the rules in `in
 | Any trouble breathing, chest pain, confusion, a seizure, or a very stiff neck? | 911 screen | [medlineplus.gov](https://medlineplus.gov/ency/article/003090.htm), [medlineplus.gov](https://medlineplus.gov/ency/article/001927.htm) |  |
 | Are you peeing very little or not at all? | Care today | [medlineplus.gov](https://medlineplus.gov/ency/article/003088.htm), [cdc.gov](https://www.cdc.gov/flu/signs-symptoms/index.html) |  |
 | Have symptoms lasted more than two weeks? | See a doctor soon | [medlineplus.gov](https://medlineplus.gov/ency/article/003088.htm) | MedlinePlus says to make an appointment and gives no number of weeks. Two weeks is the app's own choice. |
+
+# What to watch for
+
+Each result ends with these signs. The app also suggests checking again after 12 or 24 hours, which is its own choice, not from a source.
+
+**Cough, cold or sore throat** ([medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000466.htm))
+
+- Trouble breathing, or sudden chest or belly pain
+- Acting strangely, or sudden dizziness
+- Severe vomiting that doesn't stop
+- No improvement after 10 days
+
+**Stomach upset, nausea or diarrhea** ([medlineplus.gov](https://medlineplus.gov/ency/article/003120.htm))
+
+- Sudden, sharp belly pain, or a hard, tender belly
+- Blood in vomit or stool
+- Not being able to keep liquids down
+- Pain that gets worse or doesn't improve in 24 to 48 hours
+
+**Headache** ([medlineplus.gov](https://medlineplus.gov/ency/article/003024.htm))
+
+- A sudden, explosive headache, or the worst ever
+- Slurred speech, vision changes, confusion, or trouble moving an arm or leg
+- Fever, stiff neck, or vomiting with the headache
+- A headache that gets worse over 24 hours
+
+**A rash, skin change or wound** ([medlineplus.gov](https://medlineplus.gov/ency/article/003220.htm))
+
+- Trouble breathing, a tight throat, or a swollen face
+- A purple rash that looks like a bruise
+- Fever, or joint pain
+- Red streaks, swelling, or very tender skin
+
+**Urinary or burning symptoms** ([medlineplus.gov](https://medlineplus.gov/ency/article/000521.htm))
+
+- Fever or chills
+- Pain in the back or side
+- Vomiting
+- Symptoms that come back after treatment
+
+**Muscle, joint or back pain** ([medlineplus.gov](https://medlineplus.gov/ency/article/007425.htm))
+
+- Loss of bladder or bowel control
+- Weakness or numbness in the leg, thigh or buttocks
+- Fever with back pain
+- Pain that gets worse lying down or wakes you at night
+
+**Eye pain or vision changes** ([medlineplus.gov](https://medlineplus.gov/ency/article/003032.htm))
+
+- Any loss of vision
+- Severe pain, or pain that doesn't go away
+- More redness, swelling, discharge or pressure
+
+**Ear pain or hearing change** ([medlineplus.gov](https://medlineplus.gov/ency/article/003046.htm))
+
+- High fever or severe pain
+- Swelling around the ear, dizziness, or weak face muscles
+- Severe pain that suddenly stops
+- No improvement in 24 to 48 hours
+
+**Tooth or mouth pain** ([medlineplus.gov](https://medlineplus.gov/ency/article/003067.htm))
+
+- Fever or earache
+- Pain when opening the mouth wide
+- Pain that is severe or lasts more than a day or two
+
+**Allergy symptoms** ([medlineplus.gov](https://medlineplus.gov/ency/article/000844.htm))
+
+- Trouble breathing or swallowing, or wheezing
+- Swelling of the face, eyes or tongue
+- Hives together with dizziness or vomiting
+
+**Stress, anxiety or low mood** ([medlineplus.gov](https://medlineplus.gov/ency/article/003211.htm), [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000593.htm))
+
+- Any thoughts of harming yourself: call or text 988 right away
+- Fears you can't control, or panic
+- Not being able to work or function at home
+
+**A recent injury** ([medlineplus.gov](https://medlineplus.gov/ency/article/000028.htm))
+
+- After a hit to the head: unusual sleepiness, confusion or strange behavior
+- A severe headache or stiff neck, a seizure, or vomiting more than once
+- Not being able to move an arm or leg
+- Fainting, even briefly
+
+**Dizziness or feeling faint** ([medlineplus.gov](https://medlineplus.gov/ency/article/003093.htm))
+
+- Chest pain, shortness of breath, or an irregular heartbeat
+- Changes in vision or speech, or weakness
+- Fainting
+- Trouble keeping fluids down
+
+**Feeling generally unwell** ([medlineplus.gov](https://medlineplus.gov/ency/article/003090.htm), [medlineplus.gov](https://medlineplus.gov/ency/article/003088.htm))
+
+- Fever that stays above 103°F (39.4°C), or lasts more than 2 to 3 days
+- Confusion, or being very hard to wake
+- Little or no urine
+- A new rash or bruises

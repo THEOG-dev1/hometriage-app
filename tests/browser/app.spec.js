@@ -87,6 +87,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 380 }
 test('thoughts of self-harm show 988 as well', async ({ page }) => {
   await open(page);
   await answer(page, 'Mental health');
+  await answer(page, /^Adult$/);
   await option(page, /^Yes$/).tap();
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
   await expect(page.locator('.card a[href="tel:988"]')).toBeVisible();
@@ -97,6 +98,7 @@ for (const [name, words] of [['rash', 'an itchy rash'], ['tooth', 'toothache'], 
   test(`a yes to the first ${name} question opens the 911 screen`, async ({ page }) => {
     await open(page);
     await type(page, words);
+    await answer(page, /^Adult$/);
     await option(page, /^Yes$/).tap();
     await expect(page.locator('.card')).toContainText(/call 911 now/i);
   });
@@ -105,6 +107,7 @@ for (const [name, words] of [['rash', 'an itchy rash'], ['tooth', 'toothache'], 
 test('an emergency typed in the middle of the questions stops them', async ({ page }) => {
   await open(page);
   await type(page, 'I feel dizzy');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   await type(page, 'I can’t breathe');
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
@@ -114,6 +117,7 @@ test('an emergency typed in the middle of the questions stops them', async ({ pa
 test('a mild cough ends in self-care, with a summary to share', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   for (let i = 0; i < 4; i++) await answer(page, /^No$/);
   await option(page, 'No, or').tap();
@@ -128,6 +132,7 @@ test('the result says which answers led to it', async ({ page }) => {
   await page.goto('/');
   await expect(option(page, 'Mental health')).toBeVisible();
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await answer(page, /^Yes$/);
   await answer(page, /^No$/);
   await answer(page, /^No$/);
@@ -138,9 +143,20 @@ test('the result says which answers led to it', async ({ page }) => {
   await expect(card).not.toContainText('short of breath even at rest');
 });
 
+test('typing at "Who is this for?" keeps its buttons working', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  await expect(option(page, /^Adult$/)).toBeVisible();
+  await type(page, 'my son');
+  await expect(stream(page)).toContainText('Please use the buttons above');
+  await answer(page, /^Adult$/);
+  await expect(option(page, /^Yes$/)).toBeVisible();
+});
+
 test('an emergency after a result cannot be undone with the old button', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await answer(page, /^Yes$/);
   for (let i = 0; i < 3; i++) await answer(page, /^No$/);
   await expect(page.locator('.restart')).toHaveCount(2);
@@ -167,6 +183,7 @@ test('starting over while a message is loading leaves nothing of the old visit',
 test('adding an age after the result updates it', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   for (let i = 0; i < 4; i++) await answer(page, /^No$/);
   await option(page, 'No, or').tap();
   await expect(page.locator('.card.green')).toBeVisible();
@@ -191,6 +208,7 @@ test('read aloud says the message and its choices, but not Yes and No', async ({
   await type(page, 'asdf');
   await expect.poll(spoken).toContain('Headache. Skin, rash, wound.');
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   expect(await spoken()).toMatch(/3 days\?$/);
   await page.tap('#aloudBtn');
@@ -334,14 +352,34 @@ test('the 911 buttons keep an edge in high contrast mode', async ({ page, browse
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await option(page, /^No$/).evaluate((button) => { button.click(); button.click(); });
   await expect(option(page, /^No$/)).toBeVisible();
   expect(await page.evaluate('state.qIndex')).toBe(1);
 });
 
+test('a fever in a baby under 3 months leads to urgent care, with no medicine advice', async ({ page }) => {
+  await open(page);
+  await type(page, 'fever');
+  await answer(page, 'under 3');
+  for (const name of [/^No$/, /^No$/, /^Yes$/, /^No$/, /^No$/, /^No$/]) await answer(page, name);
+  await option(page, /^No$/).tap();
+  await expect(page.locator('.card').first()).toContainText(/urgent care today/i);
+  await expect(stream(page)).not.toContainText(/over-the-counter/i);
+});
+
+test('a fever with an emergency sign in pregnancy opens the 911 screen', async ({ page }) => {
+  await open(page);
+  await type(page, 'fever');
+  await answer(page, 'Pregnant');
+  await option(page, /^Yes$/).tap();
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
+});
+
 test('the last answer can be changed, before and after the result', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   await expect(option(page, 'Change last answer')).toHaveCount(0);
   await answer(page, 'Not sure');
@@ -389,6 +427,7 @@ test('a slow AI answer never continues past an emergency', async ({ page }) => {
 test('questions can be answered by typing or speaking', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   for (const [index, words] of ['nope', 'nah', 'No.', 'not at all'].entries()) {
     await expect(option(page, /^No$/)).toBeVisible();
     await type(page, words);
@@ -433,26 +472,10 @@ test('988 is shown when the AI notices self-harm that no keyword matched', async
   await expect(page.locator('.card a[href="tel:988"]')).toBeVisible();
 });
 
-test('someone who writes about a baby is sent to the baby’s doctor, not to the questions', async ({ page }) => {
-  await open(page);
-  await type(page, 'my baby has a cough');
-  await expect(stream(page)).toContainText('Is this about a child under 2?');
-  await option(page, /^Yes$/).tap();
-  await expect(page.locator('.msg.bot').last()).toContainText('Call the child');
-  await expect(page.locator('.opt:enabled')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Start over' })).toBeVisible();
-  await type(page, 'I have had a cough since I had my baby');
-  await expect(stream(page).getByText('Is this about a child under 2?')).toHaveCount(2);
-  await type(page, 'nope');
-  await expect(stream(page)).toContainText('cough, cold or sore throat');
-  await expect(option(page, /^Not sure$/)).toBeVisible();
-  await type(page, 'my newborn can’t breathe');
-  await expect(page.locator('.card')).toContainText(/call 911 now/i);
-});
-
 test('a second problem in the description gets its own check', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough and a headache');
+  await answer(page, /^Adult$/);
   const finish = async (cards) => {
     await expect(option(page, /^No$/)).toBeVisible();
     for (let i = 0; i < 8 && await page.locator('.card').count() < cards; i++) {
@@ -497,6 +520,7 @@ test('a health condition makes a result more urgent, and the summary lists it', 
   await page.check('#condBox input[value="heart"]');
   await page.tap('#setSave');
   await type(page, 'I feel dizzy');
+  await answer(page, /^Adult$/);
   for (let i = 0; i < 8 && !(await page.locator('.card').count()); i++) await answer(page, /^No$/);
   await expect(page.locator('.card')).toContainText('Seek urgent care today');
   await expect(page.locator('.card')).toContainText('Your age or health conditions');
@@ -533,7 +557,8 @@ test('Enter sends, and Shift+Enter starts a new line', async ({ page }) => {
   await page.keyboard.type('a cough');
   await expect(page.locator('.msg.me')).toHaveCount(0);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.msg.me')).toHaveCount(1);
+  await answer(page, /^Adult$/);
+  await expect(page.locator('.msg.me')).not.toHaveCount(0);
   await expect(option(page, /^No$/)).toBeVisible();
 });
 
@@ -545,6 +570,7 @@ test('the AI also reads what is typed in the middle of the questions', async ({ 
   });
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   await type(page, 'since Monday');
   await expect(stream(page)).toContainText('Please use the buttons above');
@@ -559,7 +585,7 @@ for (const [problem, reply] of [['has no category', '{"emergency":false,"categor
     await withAI(page, reply);
     await open(page);
     await type(page, 'I have a cough');
-    await expect(option(page, /^No$/)).toBeVisible();
+    await expect(option(page, /^Adult$/)).toBeVisible();
     expect(await page.evaluate('state.cluster')).toBe('respiratory');
   });
 }
@@ -569,6 +595,7 @@ for (const reply of ['Sorry, I cannot help.', 'null', '{"category":"toString"}',
     await withAI(page, reply);
     await open(page);
     await type(page, 'I have a cough');
+    await answer(page, /^Adult$/);
     await expect(option(page, /^No$/)).toBeVisible();
     await expect(stream(page)).toContainText('cough, cold or sore throat');
     await expect(stream(page)).not.toContainText('object');
@@ -583,7 +610,7 @@ test('keywords take over when the AI never answers', async ({ page }) => {
   await type(page, 'I have a cough');
   await page.clock.runFor(16000);
   await page.clock.runFor(3000);
-  await expect(option(page, /^No$/)).toBeVisible();
+  await expect(option(page, /^Adult$/)).toBeVisible();
 });
 
 test('Spanish leaves no English behind', async ({ page }) => {
@@ -593,6 +620,7 @@ test('Spanish leaves no English behind', async ({ page }) => {
   await page.tap('#setSave');
   await expect(option(page, 'Salud mental')).toBeVisible();
   await type(page, 'tengo tos');
+  await answer(page, /^Adulto$/);
   await expect(option(page, /^No$/)).toBeVisible();
   for (let i = 0; i < 4; i++) await answer(page, /^No$/);
   await option(page, 'No, o').tap();
@@ -708,6 +736,7 @@ test('dark mode follows the phone until someone chooses', async ({ page }) => {
 test('Back closes an open screen and keeps the visit', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await answer(page, /^No$/);
   await page.tap('#setBtn');
   await page.evaluate(() => history.back());
@@ -782,6 +811,7 @@ test('the keyboard and screen reader keep their place after an answer', async ({
   await open(page);
   await expect(page.locator('body')).toBeFocused(); // so that the greeting is read first
   await type(page, 'cough');
+  await answer(page, /^Adult$/);
   await answer(page, 'No');
   const answers = page.getByRole('group').last();
   await expect(answers).toContainText('Change last answer');
@@ -794,6 +824,7 @@ test('the keyboard and screen reader keep their place after an answer', async ({
 test('an answer that starts with yes counts, and its details reach the summary', async ({ page }) => {
   await open(page);
   await type(page, 'cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, 'Yes')).toBeVisible();
   await type(page, 'Yes, since Monday');
   await expect(page.locator('.msg.bot').last()).toContainText('short of breath');
@@ -811,6 +842,7 @@ test('the app answers in the language someone types', async ({ page }) => {
   await open(page);
   await type(page, 'tengo tos desde ayer');
   await expect(page.getByText('Cambié a español.')).toBeVisible();
+  await answer(page, /^Adulto$/);
   await expect(option(page, 'No sé')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await page.reload();

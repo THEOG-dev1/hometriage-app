@@ -11,8 +11,8 @@ const code =
   between('const {checkEmergency,normalize}', '/* ---------------------- app state') +
   between('const MISSION=', '/* ---------------------- tiny i18n') +
   between('const STR={', 'function T(k)') +
-  '\n({ CLUSTERS, ES, MATCH_ES, STR, MISSION, PRIVACY, detectCluster });';
-const { CLUSTERS, ES, MATCH_ES, STR, MISSION, PRIVACY, detectCluster } = vm.runInNewContext(code);
+  '\n({ CLUSTERS, ES, MATCH_ES, STR, MISSION, PRIVACY, WHO, WATCH, detectCluster, questionsFor, adviceFor });';
+const { CLUSTERS, ES, MATCH_ES, STR, MISSION, PRIVACY, WHO, WATCH, detectCluster, questionsFor, adviceFor } = vm.runInNewContext(code);
 
 test('every question and piece of advice has a Spanish version', () => {
   for (const c of Object.values(CLUSTERS)) {
@@ -39,11 +39,10 @@ test('every emergency question sends a yes to the emergency screen', () => {
 });
 
 test('every question that changes the advice names the US guidance it comes from', () => {
-  for (const c of Object.values(CLUSTERS)) {
-    for (const f of c.follow.filter((x) => x.bump)) {
-      assert.ok(f.src?.length, `missing source for: ${f.q}`);
-      for (const url of f.src) assert.match(url, /^https:\/\/(medlineplus\.gov|www\.(cdc|nimh\.nih|nidcd\.nih)\.gov)\//);
-    }
+  const questions = [...Object.values(CLUSTERS).flatMap((c) => c.follow), ...Object.values(WHO).flatMap((w) => w.ask || [])];
+  for (const f of questions.filter((x) => x.bump)) {
+    assert.ok(f.src?.length, `missing source for: ${f.q}`);
+    for (const url of f.src) assert.match(url, /^https:\/\/(medlineplus\.gov|www\.(cdc|nimh\.nih|nidcd\.nih)\.gov|www\.healthychildren\.org)\//);
   }
 });
 
@@ -115,6 +114,41 @@ test('a body part alone never beats a clearer word', () => {
 test('small talk does not pick a category', () => {
   for (const text of ['hello', 'thank you', 'what can you do', 'who made this', 'hola', 'it hurts']) {
     assert.equal(detectCluster(text).key, null, text);
+  }
+});
+
+test('every new medical question and warning sign has a source and Spanish', () => {
+  for (const { ask = [] } of Object.values(WHO)) {
+    for (const f of ask) assert.ok(f.src.length && f.es && ES[f.q] === f.es, f.q);
+  }
+  for (const key of Object.keys(CLUSTERS)) {
+    assert.ok(WATCH[key].src.length, key);
+    assert.equal(WATCH[key].en.length, WATCH[key].es.length, key);
+  }
+});
+
+test('trouble breathing, a swelling throat and sudden vision loss open the 911 screen in every category', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const f of c.follow) {
+      if (/breath|throat|vision loss/i.test(f.q)) assert.ok(f.er, f.q);
+    }
+  }
+});
+
+test('children get their own fever questions, not the adult one', () => {
+  for (const key of ['respiratory', 'general']) {
+    assert.ok(questionsFor(key, 'adult').some((f) => f.q.includes('103')));
+    for (const who of ['newborn', 'infant', 'child']) {
+      assert.ok(!questionsFor(key, who).some((f) => f.q.includes('103')), `${key} ${who}`);
+    }
+  }
+});
+
+test('no medicine is suggested for children or in pregnancy', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const who of ['newborn', 'infant', 'child', 'pregnant']) {
+      assert.ok(!/over-the-counter|honey|anti-inflammatory|antihistamine/i.test(adviceFor([...c.selfcare, ...c.soon], who).join()), c.label);
+    }
   }
 });
 

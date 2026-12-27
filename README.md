@@ -14,7 +14,7 @@ phone. In Safari, tap Share, then Add to Home Screen, and it also works offline.
 keyword matching, without AI.
 
 The questions follow published US health guidance, and [each one lists its source](docs/medical-sources.md).
-No clinician has reviewed them, and the app is not for children under 2.
+No clinician has reviewed them.
 
 ## How to run it (with AI, through your Claude subscription)
 
