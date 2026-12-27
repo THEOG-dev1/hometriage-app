@@ -5,6 +5,14 @@ You describe how you feel in plain language; it screens for emergencies first, a
 follow-up questions, and returns one of three urgency levels with clear next steps. In an
 emergency, it shows a button to call 911.
 
+**[Open the app](https://theog-dev1.github.io/hometriage-app/)** ·
+[Send feedback](https://github.com/THEOG-dev1/hometriage-app/issues/new/choose) ·
+[Find a first task](https://github.com/THEOG-dev1/hometriage-app/labels/good%20first%20issue) ·
+[Use the emergency check in your own app](packages/emergency-red-flags)
+
+It's free, with no ads or accounts, and the website doesn't save or send what you type. It works in English, Spanish and
+French, can read aloud, and asks different questions for babies, children, older adults and pregnancy.
+
 ![Three phone screens: a follow-up question, a self-care result, and the 911 screen](docs/screenshots.png)
 
 ## Try it
@@ -64,8 +72,10 @@ photos, a vetted medical knowledge base, and a way to measure accuracy without c
 
 ## Help improve it
 
-Missed phrases are the most useful thing to report, and you don't need to write code.
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to report one, set up the project and run the tests.
+You don't need to write code. Trying the app and [telling us what was confusing](https://github.com/THEOG-dev1/hometriage-app/issues/new/choose)
+helps, and so does reporting words the emergency check missed. If you do write code, pick a
+[good first issue](https://github.com/THEOG-dev1/hometriage-app/labels/good%20first%20issue).
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up the project and run the tests.
 
 ## Disclaimer
 

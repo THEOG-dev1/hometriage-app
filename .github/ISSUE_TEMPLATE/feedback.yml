@@ -1,0 +1,18 @@
+name: Tell us what you think
+description: Something confusing, missing or helpful. No coding knowledge needed
+title: "Feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public, so leave out names and health details. **In an emergency, call 911.**"
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What was confusing, missing or helpful?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer
+      placeholder: iPhone 15

@@ -765,6 +765,22 @@ test('an open app loads a newer version when someone comes back, but never durin
   }
 });
 
+test('feedback is offered with a result and in Settings, but not on the 911 screen', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
+  for (let i = 0; i < 4; i++) await answer(page, /^No$/);
+  await option(page, 'No, or').tap();
+  await expect(page.locator('.card .feedback')).toHaveAttribute('href', /^https:\/\/github\.com\/.*\/issues\/new\/choose$/);
+  await page.tap('#setBtn');
+  await page.locator('#lblFeedback').tap();
+  await expect(page.locator('#feedbackText')).toContainText('leave out your name and health details');
+  await page.keyboard.press('Escape');
+  await type(page, 'chest pain');
+  await expect(page.locator('.card').last()).toContainText(/call 911 now/i);
+  await expect(page.locator('.card').last().locator('.feedback')).toHaveCount(0);
+});
+
 test('works without a connection after the first visit', async ({ page }) => {
   // Shuts the server down. Playwright's offline switch can't reload a page in WebKit.
   const server = start(0);

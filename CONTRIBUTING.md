@@ -17,8 +17,10 @@ Issues are public, so never include names, health records or other personal deta
 
 ### Good first changes
 
-- Pick a sentence from `STILL_MISSED` in `packages/emergency-red-flags/test/emergencies.js` and make the
-  emergency check catch it, without flagging anything in `everyday.js`.
+Small tasks with everything you need to start are labeled
+[good first issue](https://github.com/THEOG-dev1/hometriage-app/labels/good%20first%20issue). Comment on one to
+say you're taking it. You can also do these at any time:
+
 - Write ten sentences the way you or your family would describe an emergency, run them through the
   check, and add the ones it gets right or wrong to the tests.
 - Add everyday complaints that open the 911 screen by mistake.

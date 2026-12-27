@@ -828,4 +828,18 @@ Se me cerró el ojo por una lagaña
 No es un dolor de cabeza de nada
 Dolor de cabeza y no me sirve de nada el tylenol
 Me sangran las encías y no para el dolor de muela
+I can't see well without my glasses
+my heart is burning after pizza
+she can't walk far because of her knee
+my left arm hurts from tennis
+the battery in my hearing aid died
+I suddenly feel tired in the afternoon
+my nose suddenly started running
+I want to disappear under the covers with this cold
+I need a refill for my epipen
+I suddenly got hiccups
+no veo bien de lejos
+my headache went away suddenly
+I can't talk because I lost my voice
+my lips are bigger since the filler
 `.trim().split(/\n+/);
