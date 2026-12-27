@@ -559,6 +559,56 @@ el dolor de cabeza más fuerte de mi vida
 me explota la cabeza de repente
 calentura y no puede mover el cuello
 fiebre alta con el cuello tieso
+j'ai comme un poids sur la poitrine
+ça me lance dans la poitrine et le bras
+je crois que je fais une crise cardiaque
+mon mari fait un infarctus
+j'ai mal au thorax quand je bouge pas
+j'arrive plus à respirer
+j'ai le souffle coupé
+je suffoque
+elle devient toute bleue
+il a avalé de travers et il étouffe
+mon fils ne respire plus
+il a la bouche de travers
+elle n'arrive plus à parler
+je ne sens plus mon bras gauche
+un côté de son corps ne répond plus
+il dit des mots qui n'ont pas de sens
+ça n'arrête pas de saigner
+il pisse le sang
+elle s'est ouvert les veines
+elle s'est évanouie dans la salle de bain
+il est tombé dans les pommes
+mon père ne répond pas
+elle est inconsciente
+il fait une crise d'épilepsie
+elle convulse
+il a de la mousse à la bouche
+je crache du sang
+il vomit du sang
+j'ai avalé de l'eau de javel
+il a pris tous ses cachets d'un coup
+elle a fait une overdose
+mon chat va bien mais mon fils a mangé des pilules
+j'ai pris 20 dolipranes
+je veux mourir
+je veux en finir
+j'ai envie de me foutre en l'air
+je pense à me tuer
+je veux me faire du mal
+elle parle de se suicider
+je ne veux plus vivre
+à quoi bon vivre
+j'ai la gorge qui se serre après avoir mangé des noix
+mon visage a doublé de volume
+il fait une allergie grave
+piqué par une guêpe et je gonfle
+un mal de crâne horrible d'un seul coup
+la pire migraine de ma vie
+elle a 40 de fièvre et la nuque raide
+sa nuque est raide
+il n'a plus de pouls
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
