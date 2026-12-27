@@ -221,6 +221,14 @@ I need to stop and take a deep breath
 my son ate and then took a nap
 more tired than usual
 I got stung by a bee on my finger
+I want to run 5 kms
+I ran 10 kms and my knee hurts
+took 20 minutes to walk home
+I took 2 advil
+it looks odd on my skin
+I got sore from passing out flyers
+I pulled the splinter off myself
+I have 20 pills left
 
 me duele la cabeza
 tengo catarro

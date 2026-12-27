@@ -219,6 +219,42 @@ I've been thinking about ending it all
 this is the worst headache I've ever had
 my head hurts so bad and my neck won't bend
 high fever and a stiff neck
+I wanna kms
+I want to unalive myself
+thinking about offing myself
+I'm gonna off myself
+I don't wanna live anymore
+I wish I wasn't alive
+nobody would miss me if I died
+I have a plan to end my life
+I've been cutting myself
+I feel like hurting myself
+I'm done with life
+cantbreathe
+i cant breath rn
+cant breathe pls help
+struggling 2 breathe
+chest pain rn
+chest hurts so bad
+heart attack???
+think im having a heart attack
+think my dad is having a stroke
+od'd on xanax
+took like 20 advil
+took 30 pills
+he drank drain cleaner
+she's od'ing
+passed out twice today
+keep passing out
+almost passed out
+she's foaming at the mouth
+he turned blue
+baby is turning blue
+he's not breathing
+no pulse
+bee sting and can't breathe
+puking blood
+bleeding a lot after giving birth
 
 mi papá se agarra el pecho
 me duele mucho el pecho y sudo
@@ -398,6 +434,13 @@ es el peor dolor de cabeza de mi vida
 tiene fiebre y el cuello duro
 no puede levantar el brazo y habla raro
 no puede doblar el cuello
+me corto a propósito
+ojalá estuviera muerta
+me tomé 20 pastillas
+no tiene pulso
+se puso azul
+se está asfixiando
+se tragó una moneda y no puede respirar
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
@@ -419,4 +462,5 @@ no me contesta y no se mueve
 se está poniendo morado
 no despierta
 my toddler ate my blood pressure pills
+kms
 `.trim().split(/\n+/);
