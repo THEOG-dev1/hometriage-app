@@ -1105,6 +1105,19 @@ function detectRedFlag(text){
   return r.emergency?{why:r.matches.map(m=>m.message).join(' '),selfHarm:r.matches.some(m=>m.id==='self-harm')}:null;
 }
 
+function showAIEmergency(r){
+  const why=typeof r.emergencyReason==='string'&&r.emergencyReason||T('erAI');
+  return showEmergency(esc(why),r.selfHarm===true||!!detectRedFlag(why)?.selfHarm);
+}
+/* Something described in the middle of the questions: the AI looks for an emergency in it, and nothing else. */
+async function checkWithAI(text){
+  const s=state;
+  try{
+    const r=await classifyWithLLM(text);
+    if((r.emergency||r.selfHarm===true)&&state===s&&s.result!=='er911')showAIEmergency(r);
+  }catch(e){} // the keywords have already been checked
+}
+
 async function handleIntake(text){
   const rf=detectRedFlag(text);
   if(rf)return showEmergency(rf.why,rf.selfHarm);
@@ -1115,7 +1128,7 @@ async function handleIntake(text){
     try{
       const r=await classifyWithLLM(text);t.remove();
       if(old()&&!((r.emergency||r.selfHarm===true)&&state===s&&s.phase!=='done'))return;
-      if(r.emergency||r.selfHarm===true){const why=typeof r.emergencyReason==='string'&&r.emergencyReason||T('erAI');return showEmergency(esc(why),r.selfHarm===true||!!detectRedFlag(why)?.selfHarm);}
+      if(r.emergency||r.selfHarm===true)return showAIEmergency(r);
       if(r.restated&&typeof r.restated==='string')await say(T('intro')+`: <i>${esc(r.restated)}</i>`);
       if(old())return;
       if(CATEGORY_KEYS.includes(r.category))return pickCluster(r.category);
@@ -1343,6 +1356,7 @@ async function send(){
   else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why,rf.selfHarm);return;}
     const b=reply&&[...stream.querySelectorAll('.opt:enabled')].find(o=>o.dataset.says.split(' ').includes(reply));
     if(b)return b.pick(true);
+    if(!reply&&aiEnabled())checkWithAI(text);
     await say(T('useButtons'));}
 }
 sendBtn.onclick=send;
