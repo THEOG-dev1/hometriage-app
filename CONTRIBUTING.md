@@ -9,7 +9,7 @@ Issues are public, so never include names, health records or other personal deta
 ## Good ways to help
 
 - **Report a missed emergency.** Send the exact words that should have opened the 911 screen.
-- **Check the Spanish.** Tell us what a native speaker would say instead.
+- **Check the Spanish or French.** Tell us what a native speaker would say instead.
 - **Review the medical wording.** If you are a clinician, tell us what is wrong or missing and
   link to published guidance.
 - **Try it on your phone**, especially with VoiceOver, TalkBack, large text or a slow connection.

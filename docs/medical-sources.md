@@ -281,3 +281,7 @@ Each result ends with these signs. The app also suggests checking again after 12
 - Confusion, or being very hard to wake
 - Little or no urine
 - A new rash or bruises
+
+# Words that open the 911 screen
+
+The app also checks what people type for emergency warning signs. The list follows MedlinePlus: [recognizing medical emergencies](https://medlineplus.gov/ency/article/001927.htm) and [when to use the emergency room](https://medlineplus.gov/ency/patientinstructions/000593.htm). The exact phrases are the app's own. Gunshot and stab wounds and cut-off fingers are not named there. The app counts them as a "deep or large wound".

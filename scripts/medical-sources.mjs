@@ -47,6 +47,12 @@ for (const [key, w] of Object.entries(WATCH)) {
   out += `\n**${label[0].toUpperCase()}${label.slice(1)}** (${w.src.map(link).join(', ')})\n\n${w.en.map((x) => `- ${x}`).join('\n')}\n`;
 }
 
+out += `
+# Words that open the 911 screen
+
+The app also checks what people type for emergency warning signs. The list follows MedlinePlus: [recognizing medical emergencies](https://medlineplus.gov/ency/article/001927.htm) and [when to use the emergency room](https://medlineplus.gov/ency/patientinstructions/000593.htm). The exact phrases are the app's own. Gunshot and stab wounds and cut-off fingers are not named there. The app counts them as a "deep or large wound".
+`;
+
 const file = new URL('../docs/medical-sources.md', import.meta.url);
 if (process.argv.includes('--check')) {
   if (readFileSync(file, 'utf8') !== out) {
