@@ -9,9 +9,10 @@ const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
 const between = (from, to) => html.slice(html.indexOf(from), html.indexOf(to));
 const code =
   between('const {checkEmergency,normalize}', '/* ---------------------- app state') +
+  between('const MISSION=', '/* ---------------------- tiny i18n') +
   between('const STR={', 'function T(k)') +
-  '\n({ CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, detectCluster });';
-const { CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, detectCluster } = vm.runInNewContext(code);
+  '\n({ CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, MISSION, PRIVACY, detectCluster });';
+const { CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, MISSION, PRIVACY, detectCluster } = vm.runInNewContext(code);
 
 test('every question and piece of advice has a Spanish and French version', () => {
   for (const c of Object.values(CLUSTERS)) {
@@ -22,8 +23,15 @@ test('every question and piece of advice has a Spanish and French version', () =
   }
   assert.deepEqual(Object.keys(MATCH_ES).sort(), Object.keys(CLUSTERS).sort());
   assert.deepEqual(Object.keys(MATCH_FR).sort(), Object.keys(CLUSTERS).sort());
-  assert.deepEqual(Object.keys(STR.es).sort(), Object.keys(STR.en).sort());
-  assert.deepEqual(Object.keys(STR.fr).sort(), Object.keys(STR.en).sort());
+});
+
+test('every language has the whole app, including the intro and privacy note', () => {
+  const keys = Object.keys(STR.en).sort();
+  for (const [lang, strings] of Object.entries(STR)) {
+    assert.deepEqual(Object.keys(strings).sort(), keys, lang);
+    assert.ok(MISSION[lang], `missing intro: ${lang}`);
+    assert.ok(PRIVACY[lang], `missing privacy note: ${lang}`);
+  }
 });
 
 test('every emergency question sends a yes to the emergency screen', () => {
