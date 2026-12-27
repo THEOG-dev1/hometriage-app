@@ -13,7 +13,7 @@ export type RuleId =
 
 export interface Match {
   id: RuleId;
-  /** The listed phrase that matched, without accents, apostrophes or capitals. The text may word it a little differently. */
+  /** What matched: a listed phrase, or the words around a matching word pair. Without accents, apostrophes or capitals. */
   phrase: string;
   /** A short explanation to show to the person. */
   message: string;
