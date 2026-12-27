@@ -120,6 +120,8 @@ test('the last answer can be changed, before and after the result', async ({ pag
 });
 
 test('typing during the greeting is not talked over', async ({ page }) => {
+  // The greeting takes its longest and the 911 screen its shortest time to appear.
+  await page.addInitScript(() => { let calls = 0; Math.random = () => (calls++ ? 0 : 0.999); });
   await page.goto('/');
   await type(page, 'chest pain');
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
