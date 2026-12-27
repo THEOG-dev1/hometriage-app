@@ -241,17 +241,29 @@ test('what the AI writes is shown as text, never as HTML', async ({ page }) => {
   await expect(page.locator('#stream img')).toHaveCount(0);
 });
 
-test('works without a connection after the first visit', async ({ page, context }) => {
-  await open(page);
+test('works without a connection after the first visit', async ({ page }) => {
+  // Shuts the server down. Playwright's offline switch can't reload a page in WebKit.
+  const server = start(0);
+  await once(server, 'listening');
+  const url = `http://localhost:${server.address().port}/`;
+  await page.goto(url);
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
-  await page.reload();
-  await expect(option(page, 'Mental health')).toBeVisible();
-  await context.setOffline(true);
-  await page.reload();
-  await expect(page.locator('#offline')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  server.closeAllConnections();
+  await new Promise((resolve) => { server.close(resolve); });
+  await page.goto(url);
   await expect(option(page, 'Mental health')).toBeVisible();
   await type(page, 'I can’t breathe');
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
+});
+
+test('says when there is no connection', async ({ page, context }) => {
+  await open(page);
+  await expect(page.locator('#offline')).toBeHidden();
+  await context.setOffline(true);
+  await expect(page.locator('#offline')).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.locator('#offline')).toBeHidden();
 });
 
 for (const problem of ['stalled', 'broken']) {
