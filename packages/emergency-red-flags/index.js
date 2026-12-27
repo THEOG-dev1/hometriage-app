@@ -69,7 +69,7 @@ const RULES = [
     id: 'self-harm',
     phrases: {
       en: ['suicidal', 'suicide', 'kill myself', 'kill himself', 'kill herself', 'kill themselves', 'kill themself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die', 'want to be dead', 'dont want to be alive', 'dont want to live', 'to end it all', 'gonna end it all', 'better off dead', 'want to end it', 'ending it all', 'dont want to be here anymore', 'wish i was dead', 'wish i were dead', 'better off without me', 'cut myself on purpose', 'no reason to live', 'cant go on anymore', 'cant go on living', 'isnt worth living', 'is not worth living', 'not worth living', 'wants to die', 'wanting to die', 'unalive', 'offing myself', 'to off myself', 'gonna off myself', 'dont wanna live', 'dont wanna be alive', 'dont wanna be here anymore', 'wish i wasnt alive', 'miss me if i died', 'miss me if i was gone', 'been cutting myself', 'done with life', 'end it tonight', 'end it today', 'use it on myself', 'want it to be over', 'shoot myself', 'hang myself', 'jump off a bridge', 'dont want to wake up tomorrow', 'dont want to wake up anymore', 'no point in living', 'no point living', 'is cutting herself', 'is cutting himself', 'nobody will miss me', 'nobody will miss him', 'nobody will miss her', 'no one will miss me', 'nobody would miss me', 'no one would miss me', 'wishes he were dead', 'wishes she were dead', 'wishes he was dead', 'wishes she was dead'],
-      es: ['suicid', 'se quiere morir', 'quiere morirse', 'quiere hacerse dano', 'quiero lastimarme', 'mejor estaria muerto', 'mejor estaria muerta', 'matarme', 'me quiero matar', 'me voy a matar', 'no quiero vivir', 'no quiero seguir viviendo', 'quitarme la vida', 'quitarse la vida', 'quiere matarse', 'se quiere matar', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir', 'acabar con todo', 'quitar la vida', 'no aguanto vivir', 'corto las venas', 'cortarme las venas', 'cortarse las venas', 'me corto a proposito', 'estuviera muerta', 'estuviera muerto', 'sentido a la vida', 'quisiera no despertar', 'no quiero volver a despertar', 'ya no quiero estar aqui'],
+      es: ['suicid', 'se quiere morir', 'quiere morirse', 'quiere hacerse dano', 'quiero lastimarme', 'mejor estaria muerto', 'mejor estaria muerta', 'matarme', 'me quiero matar', 'me voy a matar', 'no quiero vivir', 'no quiero seguir viviendo', 'quitarme la vida', 'quitarse la vida', 'quiere matarse', 'se quiere matar', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir', 'acabar con todo', 'quitar la vida', 'no aguanto vivir', 'corto las venas', 'cortarme las venas', 'cortarse las venas', 'me corto a proposito', 'estuviera muerta', 'estuviera muerto', 'sentido a la vida', 'quisiera no despertar', 'no quiero volver a despertar', 'ya no quiero estar aqui', 'nadie lo va a extranar', 'nadie la va a extranar', 'nadie me va a extranar', 'quisiera estar muerto', 'quisiera estar muerta', 'quiere estar muerto', 'quiere estar muerta'],
     },
     message: {
       en: 'You deserve immediate support. In the US call or text 988.',
@@ -139,10 +139,14 @@ const RULES = [
 // The words come after OWNERS, FILLERS and articles are dropped.
 const PAIRS = {
   'stiff-neck': [
+    ['no puede|no puedo', 'barbilla a pecho|barbilla al pecho|barbilla en pecho|menton a pecho|menton al pecho', 1],
+    ['grita|llora|quejo', 'muevo cuello|mover cuello|mueven cuello|doblo cuello|mueve cuello', 3],
     ['cant', 'chin on chest|chin to chest', 2],
     ['scream*|cries|crying', 'bend neck|move neck', 3],
   ],
   'chest-pain': [
+    ['frota pecho|agarra pecho|toca pecho', 'sudando|suda', 4],
+    ['peso', 'encima de pecho|encima del pecho|sobre pecho|en pecho', 0],
     ['rubbing chest|holding chest|clutching chest', 'sweating|sweaty', 5],
     ['chest', 'throbbing|throbs|pounding', 1],
     ['chest', 'funny|heavy|weird', 2],
@@ -154,6 +158,9 @@ const PAIRS = {
     ['band', 'chest', 2],
   ],
   breathing: [
+    ['atragantando|atraganto|ahogando|ahogo', 'comida|carne|pan|hueso|dulce|uva', 2],
+    ['decir|hablar', 'palabra vez|palabra por palabra', 2],
+    ['jadeando|jadea', 'labios|aire', 4],
     ['say|speak|talk', 'one word at time', 1],
     ['ribs|chest', 'sucking in|pulling in|caving in', 1],
     ['hunden|hunde', 'costillas|costilla|pecho', 2],
@@ -166,6 +173,11 @@ const PAIRS = {
     ['puedo|puede', 'jalar|aire', 0],
   ],
   stroke: [
+    ['no puede|no puedo', 'sonreir parejo|sonreir derecho|sonreir bien|sonreir con', 1],
+    ['hablando|habla', 'no tiene sentido|sin sentido', 2],
+    ['no puede sostener|no puedo sostener|no puede agarrar|no puedo agarrar', 'repente', 4],
+    ['no encuentra|no le salen', 'palabras', 0],
+    ['lado de cara|mitad de cara', 'colgando|colgado|colgada|caido|caida', 1],
     ['talking|speaking|speech|words', 'nonsense', 5],
     ['cant hold cup|cant hold fork|cant hold spoon|cant hold pen|cant hold phone|cant hold glass|cant grip', 'all of sudden', 6],
     ['cant find|cant get', 'words|words out|right words', 0],
@@ -190,9 +202,11 @@ const PAIRS = {
     ['mover', 'mitad', 1],
   ],
   'self-harm': [
+    ['se esta cortando|se corta', 'brazos|munecas|venas|proposito', 1],
     ['want|wanna|gonna|might', 'kms', 1],
   ],
   'severe-headache': [
+    ['dolor de cabeza mas fuerte|dolor de cabeza mas intenso', 'que ha tenido|que he tenido|de vida', 1],
     ['most painful', 'headache', 0],
     ['exploto|estallo', 'dolor de cabeza|dolor cabeza', 2],
     ['head pain|headache', 'lightning', 5],
@@ -204,6 +218,7 @@ const PAIRS = {
     ['cabeza', 'repente', 4],
   ],
   'severe-bleeding': [
+    ['sangrando|sangre|sangra', 'empapa venda|empapa vendas|empapa toalla|empapo venda|empapo vendas|empapo toalla|empapo toallas', 3],
     ['blood', 'soaking through towel|soaking through bandage|soaking through bandages|soaked through towel|soaked through bandage|soaked through bandages', 1],
     ['sangra|sangrando|sangre', 'chorros|chorro|borbotones', 2],
     ['no para|no deja', 'sale sangre|salir sangre|salirle sangre|salirme sangre|echar sangre', 2],
@@ -218,12 +233,18 @@ const PAIRS = {
     ['cut|corto', 'artery|arteria', 1],
   ],
   'loss-of-consciousness': [
+    ['sacudirse|sacudidas|sacudiendo|temblar', 'flojito|flojita|flojo|floja|no responde|no contesta', 5],
+    ['ojos', 'para atras|volteados', 1],
+    ['desplomo|desmayado|desmayada', 'silla|piso|suelo|cocina|bano|cama|calle|no contesta', 3],
+    ['no puedo despertar|no logro despertar|no podemos despertar', 'mama|papa|madre|padre|esposo|esposa|marido|mujer|hijo|hija|nino|nina|abuelo|abuela|bebe|hermano|hermana|amigo|amiga|novio|novia', 0],
+    ['lo|la', 'puedo despertar|logro despertar|podemos despertar', 0],
     ['shaking', 'limp', 6],
     ['slumped', 'wont answer|not answering|wont respond|not responding|wont wake', 6],
     ['temblando|tiembla|sacude|sacudiendo', 'no contesta|no responde|no reacciona', 4],
     ['lost|losing|perdio|perdi', 'consciousness|conciencia|conocimiento', 1],
   ],
   anaphylaxis: [
+    ['cacahuate*|mani|nueces|nuez|mariscos|camaron*|picadura|abeja|avispa', 'hinchando cara|hincho cara|hinchada cara|hinchar cara', 5],
     ['throat', 'like it is closing|like its closing|like it closing', 2],
     ['peanut*|nuts|shellfish|shrimp|sting|stung', 'face is puffing|face is swelling|face is swollen|face puffed|face swelled|face swelling|face swollen', 4],
     ['lips|tongue', 'huge|ballooned', 1],
@@ -235,11 +256,15 @@ const PAIRS = {
     ['stung', 'swell*|swollen', 5],
   ],
   'blood-cough-vomit': [
+    ['devolvio|devolvi|arrojo|arroje', 'sangre', 2],
+    ['saca|saco|sale', 'sangre cuando tose|sangre al toser|sangre cuando toso', 0],
     ['threw|vomit*', 'bloody', 3],
     ['cough*|vomit*|throw*|threw|spit*|puk*|tos*|escup*|echo', 'blood|sangre', 3],
     ['blood|sangre', 'cough*|vomit*|threw|toser|tos', 2],
   ],
   'poisoning-overdose': [
+    ['mezclo pastillas|mezcle pastillas|mezclo medicinas|mezcle medicinas', 'alcohol', 2],
+    ['trago|tomo', 'varias pastillas|muchas pastillas|pastillas de mas|varias medicinas|medicinas de otro', 1],
     ['got into', 'medicine cabinet|pills|medicine|medications|cleaning supplies|bleach', 1],
     ['bebio|bebi|trago|trague', 'liquido para limpiar|liquido de limpiar|liquido de limpieza|producto de limpieza', 1],
     ['metio|meti|tomo|consumio', 'demasiada droga|mucha droga|demasiadas drogas|muchas drogas', 1],
