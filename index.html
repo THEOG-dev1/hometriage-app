@@ -889,16 +889,18 @@ async function say(html,opts,stale){
 async function classifyWithLLM(text){
   const prompt=`You are a medical TRIAGE INTAKE classifier. You do NOT diagnose and you do NOT pick treatments.
 Read the patient's free-text description and respond with ONLY a JSON object, no prose, no code fences:
-{"emergency": boolean, "emergencyReason": string, "category": string, "restated": string}
+{"emergency": boolean, "selfHarm": boolean, "emergencyReason": string, "category": string, "restated": string}
 Rules:
 - Set "emergency" true if the text suggests ANY potentially life-threatening red flag: chest pain or pressure; stroke signs; severe trouble breathing; anaphylaxis or throat/lip/tongue swelling; uncontrolled bleeding; coughing or vomiting blood; sudden worst-ever headache; stiff neck with fever; seizure, fainting, or unresponsiveness; or any thoughts of self-harm. When in doubt about danger, set it true.
+- Set "selfHarm" true, and "emergency" true, for any thoughts of suicide or self-harm, however indirect.
 - "category" MUST be exactly one of: ${CATEGORY_KEYS.join(', ')}. If nothing fits, use "unknown".
 - "restated" is a short, neutral one-line restatement of the complaint (no diagnosis).
 - Write "restated" and "emergencyReason" in ${LANG==='es'?'Spanish':'English'}.
 Bias toward caution. Output JSON only.
 
 Patient description: """${text}"""`;
-  let raw=await aiComplete(prompt);
+  // If the AI takes longer than 15 seconds, the caller uses keywords instead.
+  let raw=await Promise.race([aiComplete(prompt),delay(15000).then(()=>{throw new Error('AI took too long');})]);
   raw=(raw||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
   const m=raw.match(/\{[\s\S]*\}/);if(m)raw=m[0];
   return JSON.parse(raw);
@@ -940,18 +942,14 @@ async function handleIntake(text){
     const t=showTyping();
     try{
       const r=await classifyWithLLM(text);t.remove();
-      if(old()&&!(r.emergency&&state===s&&s.phase!=='done'))return;
-      if(r.emergency){const why=r.emergencyReason||T('erAI');return showEmergency(esc(why),!!detectRedFlag(why)?.selfHarm);}
+      if(old()&&!((r.emergency||r.selfHarm===true)&&state===s&&s.phase!=='done'))return;
+      if(r.emergency||r.selfHarm===true){const why=r.emergencyReason||T('erAI');return showEmergency(esc(why),r.selfHarm===true||!!detectRedFlag(why)?.selfHarm);}
       if(r.restated)await say(T('intro')+`: <i>${esc(r.restated)}</i>`);
       if(old())return;
       if(r.category&&CLUSTERS[r.category])return pickCluster(r.category);
-    }catch(e){
-      t.remove();if(old())return;
-      const d=detectCluster(text);if(d.key&&d.hits>0)return pickCluster(d.key);
-    }
-  } else {
-    const d=detectCluster(text);if(d.key&&d.hits>0)return pickCluster(d.key);
+    }catch(e){t.remove();if(old())return;}
   }
+  const d=detectCluster(text);if(d.key&&d.hits>0)return pickCluster(d.key);
   state.phase="clarify";
   await say(T('pickPrompt'),[
     {label:T('qsResp'),onClick:()=>pickCluster('respiratory')},
