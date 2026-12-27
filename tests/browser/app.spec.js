@@ -1,0 +1,169 @@
+const { test, expect } = require('@playwright/test');
+const { readFileSync } = require('node:fs');
+
+const axe = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+
+let pageErrors;
+test.beforeEach(({ page }) => {
+  pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+});
+test.afterEach(() => expect(pageErrors).toEqual([]));
+
+const open = async (page) => {
+  await page.goto('/');
+  await expect(option(page, 'Mental health')).toBeVisible();
+};
+const option = (page, name) => page.locator('.opt:enabled', { hasText: name }).last();
+const type = async (page, text) => {
+  await page.fill('#input', text);
+  await page.tap('#sendBtn');
+};
+// Answers the question on screen, then waits until the app has moved on.
+const answer = async (page, name) => {
+  const before = await page.locator('.opt').count();
+  await option(page, name).tap();
+  await expect.poll(async () => (await page.locator('.opt').count()) > before
+    || (await page.locator('.card').count()) > 0).toBe(true);
+};
+const stream = (page) => page.locator('#stream');
+const widthFits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+test('the 911 button and the page fit on a phone', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('.call911')).toBeInViewport({ ratio: 1 });
+  expect(await widthFits(page)).toBe(true);
+});
+
+for (const text of ['my chest hurts', 'I can’t breathe', 'no puedo respirar']) {
+  test(`"${text}" opens the 911 screen`, async ({ page }) => {
+    await open(page);
+    await type(page, text);
+    await expect(page.locator('.card')).toContainText(/call 911 now/i);
+    await expect(page.locator('.opt:enabled')).toHaveCount(0);
+  });
+}
+
+test('thoughts of self-harm show 988 as well', async ({ page }) => {
+  await open(page);
+  await answer(page, 'Mental health');
+  await option(page, /^Yes$/).tap();
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
+  await expect(page.locator('.card a[href="tel:988"]')).toBeVisible();
+  await expect(page.locator('.card a[href^="sms:988"]')).toBeVisible();
+});
+
+test('an emergency typed in the middle of the questions stops them', async ({ page }) => {
+  await open(page);
+  await type(page, 'I feel dizzy');
+  await expect(option(page, /^No$/)).toBeVisible();
+  await type(page, 'I can’t breathe');
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
+  await expect(page.locator('.opt:enabled')).toHaveCount(0);
+});
+
+test('a mild cough ends in self-care, with a summary to share', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  await expect(option(page, /^No$/)).toBeVisible();
+  for (let i = 0; i < 3; i++) await answer(page, /^No$/);
+  await option(page, 'No, or').tap();
+  await expect(page.locator('.card').first()).toContainText(/self-care/i);
+  await page.getByRole('button', { name: /summary/i }).last().tap();
+  await page.fill('#sumNotes', 'Started Monday <b>x</b>');
+  await expect(page.locator('#sumView')).toContainText('I have a cough');
+  await expect(page.locator('#sumView b')).toHaveCount(0);
+});
+
+test('a double tap answers only one question', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  await option(page, /^No$/).evaluate((button) => { button.click(); button.click(); });
+  await expect(option(page, /^No$/)).toBeVisible();
+  expect(await page.evaluate('state.qIndex')).toBe(1);
+});
+
+test('Spanish leaves no English behind', async ({ page }) => {
+  await open(page);
+  await page.tap('#setBtn');
+  await page.selectOption('#langSel', 'es');
+  await page.tap('#setSave');
+  await expect(option(page, 'Salud mental')).toBeVisible();
+  await type(page, 'tengo tos');
+  await expect(option(page, /^No$/)).toBeVisible();
+  for (let i = 0; i < 3; i++) await answer(page, /^No$/);
+  await option(page, 'No, o').tap();
+  await expect(page.locator('.card').first()).toBeVisible();
+  await expect(stream(page)).not.toContainText(/\b(the|your|with|and)\b/i);
+});
+
+test('display choices are remembered, and the largest text still fits', async ({ page }) => {
+  await open(page);
+  await page.tap('#setBtn');
+  await page.selectOption('#sizeSel', '1.5');
+  await page.check('#darkChk');
+  await page.tap('#setSave');
+  await page.reload();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  expect(await page.evaluate('SIZE + DARK')).toBe('1.5true');
+  expect(await widthFits(page)).toBe(true);
+  await expect(page.locator('.call911')).toBeInViewport({ ratio: 1 });
+});
+
+test('what the AI writes is shown as text, never as HTML', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.claude = { complete: async () => '{"emergency":false,"emergencyReason":"","category":"skin","restated":"odd <img src=x>"}' };
+  });
+  await open(page);
+  await type(page, 'weird feeling');
+  await expect(stream(page)).toContainText('<img src=x>');
+  await expect(page.locator('#stream img')).toHaveCount(0);
+});
+
+test('works without a connection after the first visit', async ({ page, context }) => {
+  await open(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await page.reload();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#offline')).toBeVisible();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await type(page, 'I can’t breathe');
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
+});
+
+test('the keyboard stays inside an open dialog and returns when it closes', async ({ page }) => {
+  await open(page);
+  await page.focus('#setBtn');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#setModal')).toBeVisible();
+  for (let i = 0; i < 25; i++) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement === document.body
+      || !!document.activeElement.closest('#setModal'))).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#setBtn')).toBeFocused();
+});
+
+for (const dark of [false, true]) {
+  test(`no known accessibility problems, ${dark ? 'dark' : 'light'}`, async ({ page }) => {
+    await page.addInitScript((d) => localStorage.setItem('hometriage-display',
+      JSON.stringify({ lang: 'en', size: '1', dark: d })), dark);
+    const audit = async (screen) => {
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+      const problems = await page.evaluate(() => window.axe.run().then((r) => r.violations.map((v) => `${v.id}: ${v.nodes[0].target}`)));
+      expect(problems, screen).toEqual([]);
+    };
+    await open(page);
+    await page.evaluate(axe);
+    await audit('start');
+    await page.tap('#setBtn');
+    await audit('settings');
+    await page.keyboard.press('Escape');
+    await type(page, 'chest pain');
+    await expect(page.locator('.card')).toBeVisible();
+    await audit('911');
+  });
+}
