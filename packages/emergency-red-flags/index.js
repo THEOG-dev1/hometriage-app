@@ -172,6 +172,8 @@ const MISSPELLINGS = {
   swollen: ['swolen', 'swollin'],
   swelling: ['sweling', 'swellin'],
   throat: ['thoat', 'troat'],
+  'chest pain': ['chestpain', 'chestpains'],
+  'heart attack': ['heartattack'],
 };
 const SPELLING = new Map(
   Object.entries(MISSPELLINGS).flatMap(([word, wrong]) => wrong.map((w) => [w, word])),
@@ -179,12 +181,15 @@ const SPELLING = new Map(
 
 function normalize(text) {
   return String(text ?? '')
-    .normalize('NFD')
+    .replace(/['\u2018\u2019\u02bc\u00b4\u2032\uff07`]/g, '') // iPhones type a curly apostrophe
+    .replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '') // invisible characters
+    .normalize('NFKD') // also turns full-width letters into plain ones
     .replace(/[\u0300-\u036f]/g, '') // accents
     .toLowerCase()
     .replace(/œ/g, 'oe')
-    .replace(/['\u2018\u2019\u02bc\u00b4`]/g, '') // iPhones type a curly apostrophe
     .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b(can|couldn|won) t\b/g, '$1t') // "can t breathe"
+    .replace(/\bmy self\b/g, 'myself')
     .trim()
     .split(' ')
     .map((word) => SPELLING.get(word) ?? word)
@@ -201,7 +206,12 @@ const COMPILED = RULES.map((rule) => ({
  * `lang` sets only the language of the messages.
  */
 function checkEmergency(text, { lang = 'en' } = {}) {
-  const input = normalize(text);
+  let input = normalize(text);
+  // "chessst" is read as both "chesst" and "chest".
+  const stretched = /([a-z])\1{2,}/g;
+  if (stretched.test(input)) {
+    input = [input, normalize(input.replace(stretched, '$1$1')), normalize(input.replace(stretched, '$1'))].join(' | ');
+  }
   const matches = [];
   for (const { rule, phrases } of COMPILED) {
     const phrase = phrases.find((p) => input.includes(p));
