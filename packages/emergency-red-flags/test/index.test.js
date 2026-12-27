@@ -163,6 +163,21 @@ test('a long list of emergencies in everyday words triggers', () => {
   assert.deepEqual(missed, []);
 });
 
+test('swapped or missing letters in telling words still trigger', () => {
+  for (const text of [
+    'chset pian', 'trouble brething', 'my thraot is closing', 'blooding coughing up bolod', 'im having a haert attack',
+    'slured speech', 'she took too many pilsl', 'vomting blood', 'my tounge is sweling', 'worst hedache of my life',
+    'dolro de pecho', 'no puedo respriar', 'quiero matrame', 'escupo sanrge',
+  ]) assert.equal(checkEmergency(text).emergency, true, text);
+});
+
+test('real words that look like slips do not trigger', () => {
+  for (const text of [
+    'I am selling my chest of drawers', 'stoke the fire', 'he overdoes it at the gym', 'tengo las patillas largas',
+    'the baby is hincada on my tongue', 'the heat hurts my head',
+  ]) assert.equal(checkEmergency(text).emergency, false, text);
+});
+
 test('the list of known gaps is up to date', () => {
   const fixed = STILL_MISSED.filter((text) => checkEmergency(text).emergency);
   assert.deepEqual(fixed, [], 'move these to EMERGENCY_SENTENCES');
