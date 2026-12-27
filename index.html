@@ -1560,17 +1560,34 @@ function readNext(){
 }
 function play(r){
   const voice=window.speechSynthesis;
+  loudSession(true);
   const u=r.u=new SpeechSynthesisUtterance(r.text); // kept on r, or Safari can lose its events
   u.lang=r.lang;u.rate=.95;
-  u.onstart=()=>{if(r.u!==u||r!==reading)return;clearTimeout(readTimer);heard=true;voiceNote(false);};
-  u.onend=u.onerror=()=>{if(r.u===u&&r===reading)readNext();};
-  readTimer=setTimeout(()=>{ // it never started: try once more, then say so
-    if(!canRead){hush();return;}
-    r.u=null;stopVoice();
-    if(r.tries++){reading=null;toRead=[];voiceNote(true);}
-    else readTimer=setTimeout(()=>play(r),250);
-  },2500);
+  const ours=()=>r.u===u&&r===reading;
+  u.onstart=()=>{if(!ours())return;clearTimeout(readTimer);heard=true;voiceNote(false);};
+  u.onend=()=>{if(ours())readNext();};
+  // A cancel ends speech with an error too. Any other error before anything was heard counts as a voice that didn't start.
+  u.onerror=e=>{if(!ours())return;if(heard||/interrupted|canceled/.test(e?.error))readNext();else{clearTimeout(readTimer);retry(r);}};
+  // A phone that is still loading its voice says it is speaking: give it time instead of cutting it off.
+  const asked=performance.now();
+  const check=()=>{
+    if((voice.speaking||voice.pending)&&performance.now()-asked<8000)readTimer=setTimeout(check,500);
+    else retry(r);
+  };
+  readTimer=setTimeout(check,2500);
   try{voice.speak(u);if(voice.paused)voice.resume();}catch(e){}
+}
+/* It never started: try once more, then say so. */
+function retry(r){
+  if(!canRead){hush();return;}
+  r.u=null;stopVoice();
+  if(r.tries++){reading=null;toRead=[];voiceNote(true);}
+  else readTimer=setTimeout(()=>play(r),250);
+}
+/* iPhones play speech silently while Silent Mode is on, unless the page asks to be heard like a music or video app.
+   The microphone needs the default back, and so does everything else once read aloud is off. */
+function loudSession(on){
+  try{const s=navigator.audioSession,type=on?'playback':'auto';if(s&&s.type!==type)s.type=type;}catch(e){}
 }
 function stopVoice(){try{window.speechSynthesis.cancel();}catch(e){}hushedAt=performance.now();}
 function hush(){
@@ -2044,7 +2061,7 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
   recog.onerror=ev=>{stop();if(!['no-speech','aborted'].includes(ev.error))say(T('micFail'));};
   micBtn.onclick=()=>{
     if(on){recog.stop();return;}
-    hush();before=input.value.trim();recog.lang=LOCALE[LANG];
+    hush();loudSession(false);before=input.value.trim();recog.lang=LOCALE[LANG];
     try{recog.start();on=true;micBtn.classList.add('rec');input.placeholder=T('listening');}catch(e){stop();}
   };
 })();
@@ -2099,7 +2116,7 @@ aloudBtn.onclick=()=>{
   if(!waiting)READ_ALOUD=!READ_ALOUD;
   canRead=true;
   hush();voiceNote(false);applyDisplay();savePrefs();
-  if(!READ_ALOUD)return;
+  if(!READ_ALOUD){loudSession(false);return;}
   if(!window.speechSynthesis){voiceNote(true);return;}
   speak(T('aloudOn'));readLast(); // iPhones only allow speech that starts from a tap
 };
@@ -2177,6 +2194,7 @@ document.getElementById('setSave').onclick=()=>{
   DARK=document.getElementById('darkChk').checked;
   SIZE=document.getElementById('sizeSel').value;
   hush();voiceNote(false);applyDisplay();savePrefs();
+  if(!READ_ALOUD)loudSession(false);
   if(aloudNow){speak(T('aloudOn'));if(!changed)readLast();}
   CONTACT.name=document.getElementById('cName').value.trim();
   CONTACT.phone=phone;
