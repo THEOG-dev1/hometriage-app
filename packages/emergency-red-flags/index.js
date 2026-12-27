@@ -68,7 +68,7 @@ const RULES = [
   {
     id: 'self-harm',
     phrases: {
-      en: ['suicidal', 'suicide', 'kill myself', 'kill himself', 'kill herself', 'kill themselves', 'kill themself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die', 'want to be dead', 'dont want to be alive', 'dont want to live', 'to end it all', 'gonna end it all', 'better off dead', 'want to end it', 'ending it all', 'dont want to be here anymore', 'wish i was dead', 'wish i were dead', 'better off without me', 'cut myself on purpose', 'no reason to live', 'cant go on anymore', 'cant go on living', 'isnt worth living', 'is not worth living', 'not worth living', 'wants to die', 'wanting to die', 'unalive', 'offing myself', 'to off myself', 'gonna off myself', 'dont wanna live', 'dont wanna be alive', 'dont wanna be here anymore', 'wish i wasnt alive', 'miss me if i died', 'miss me if i was gone', 'been cutting myself', 'done with life', 'end it tonight', 'end it today', 'use it on myself', 'want it to be over', 'shoot myself', 'hang myself', 'jump off a bridge', 'dont want to wake up tomorrow', 'dont want to wake up anymore', 'no point in living', 'no point living'],
+      en: ['suicidal', 'suicide', 'kill myself', 'kill himself', 'kill herself', 'kill themselves', 'kill themself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die', 'want to be dead', 'dont want to be alive', 'dont want to live', 'to end it all', 'gonna end it all', 'better off dead', 'want to end it', 'ending it all', 'dont want to be here anymore', 'wish i was dead', 'wish i were dead', 'better off without me', 'cut myself on purpose', 'no reason to live', 'cant go on anymore', 'cant go on living', 'isnt worth living', 'is not worth living', 'not worth living', 'wants to die', 'wanting to die', 'unalive', 'offing myself', 'to off myself', 'gonna off myself', 'dont wanna live', 'dont wanna be alive', 'dont wanna be here anymore', 'wish i wasnt alive', 'miss me if i died', 'miss me if i was gone', 'been cutting myself', 'done with life', 'end it tonight', 'end it today', 'use it on myself', 'want it to be over', 'shoot myself', 'hang myself', 'jump off a bridge', 'dont want to wake up tomorrow', 'dont want to wake up anymore', 'no point in living', 'no point living', 'is cutting herself', 'is cutting himself', 'nobody will miss me', 'nobody will miss him', 'nobody will miss her', 'no one will miss me', 'nobody would miss me', 'no one would miss me', 'wishes he were dead', 'wishes she were dead', 'wishes he was dead', 'wishes she was dead'],
       es: ['suicid', 'se quiere morir', 'quiere morirse', 'quiere hacerse dano', 'quiero lastimarme', 'mejor estaria muerto', 'mejor estaria muerta', 'matarme', 'me quiero matar', 'me voy a matar', 'no quiero vivir', 'no quiero seguir viviendo', 'quitarme la vida', 'quitarse la vida', 'quiere matarse', 'se quiere matar', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir', 'acabar con todo', 'quitar la vida', 'no aguanto vivir', 'corto las venas', 'cortarme las venas', 'cortarse las venas', 'me corto a proposito', 'estuviera muerta', 'estuviera muerto', 'sentido a la vida', 'quisiera no despertar', 'no quiero volver a despertar', 'ya no quiero estar aqui'],
     },
     message: {
@@ -79,7 +79,7 @@ const RULES = [
   {
     id: 'loss-of-consciousness',
     phrases: {
-      en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion', 'blacked out', 'collapsed', 'he is not responding', 'she is not responding', 'baby is not responding', 'out cold', 'shaking uncontrollably', 'not waking up', 'isnt waking up', 'body was jerking', 'body is jerking', 'no pulse', 'find a pulse', 'keep passing out', 'keeps passing out', 'foaming at the mouth', 'twitching and wont respond', 'just went limp', 'suddenly went limp', 'having a fit and shaking', 'eyes rolled back', 'he is jerking', 'she is jerking'],
+      en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion', 'blacked out', 'collapsed', 'he is not responding', 'she is not responding', 'baby is not responding', 'out cold', 'shaking uncontrollably', 'not waking up', 'isnt waking up', 'body was jerking', 'body is jerking', 'no pulse', 'find a pulse', 'keep passing out', 'keeps passing out', 'foaming at the mouth', 'twitching and wont respond', 'just went limp', 'suddenly went limp', 'having a fit and shaking', 'eyes rolled back', 'he is jerking', 'she is jerking', 'barely responsive', 'hardly responsive', 'barely responding'],
       es: ['inconsciente', 'se desmayo', 'me desmaye', 'perdi el conocimiento', 'perdio el conocimiento', 'no responde', 'no se despierta', 'no reacciona', 'ataque epileptico', 'convulsion', 'no se mueve ni responde', 'no tiene pulso', 'sin pulso', 'se desvanecio', 'me desvaneci', 'ataque de epilepsia', 'espuma por la boca'],
     },
     message: {
@@ -149,7 +149,12 @@ const RULES = [
 // | separates choices, * matches any ending, and # is a number of 10 or more.
 // The words come after OWNERS, FILLERS and articles are dropped.
 const PAIRS = {
+  'stiff-neck': [
+    ['cant', 'chin on chest|chin to chest', 2],
+    ['scream*|cries|crying', 'bend neck|move neck', 3],
+  ],
   'chest-pain': [
+    ['rubbing chest|holding chest|clutching chest', 'sweating|sweaty', 5],
     ['chest', 'throbbing|throbs|pounding', 1],
     ['chest', 'funny|heavy|weird', 2],
     ['cierra|arde|agarro', 'pecho', 1],
@@ -160,6 +165,8 @@ const PAIRS = {
     ['band', 'chest', 2],
   ],
   breathing: [
+    ['say|speak|talk', 'one word at time', 1],
+    ['ribs|chest', 'sucking in|pulling in|caving in', 1],
     ['hunden|hunde', 'costillas|costilla|pecho', 2],
     ['lungs', 'closing|collapsing|filling', 4],
     ['he|she|baby|they|mom|dad', 'turning purple|turning blue|turned purple|turned blue|going purple|going blue', 1],
@@ -170,6 +177,10 @@ const PAIRS = {
     ['puedo|puede', 'jalar|aire', 0],
   ],
   stroke: [
+    ['talking|speaking|speech|words', 'nonsense', 5],
+    ['cant hold cup|cant hold fork|cant hold spoon|cant hold pen|cant hold phone|cant hold glass|cant grip', 'all of sudden', 6],
+    ['cant find|cant get', 'words|words out|right words', 0],
+    ['side of face|half of face', 'hanging|droopy|falling|fallen|sliding', 1],
     ['repente', 'no puede mover|no puedo mover|no puede levantar|no puedo levantar', 2],
     ['no puede', 'levantar brazo izquierdo|levantar brazo derecho|mover brazo izquierdo|mover brazo derecho|mover pierna izquierda|mover pierna derecha', 1],
     ['trabo|traba|enreda|enredo', 'lengua', 1],
@@ -193,6 +204,7 @@ const PAIRS = {
     ['want|wanna|gonna|might', 'kms', 1],
   ],
   'severe-headache': [
+    ['most painful', 'headache', 0],
     ['exploto|estallo', 'dolor de cabeza|dolor cabeza', 2],
     ['head pain|headache', 'lightning', 5],
     ['headache', 'out of nowhere', 1],
@@ -203,6 +215,7 @@ const PAIRS = {
     ['cabeza', 'repente', 4],
   ],
   'severe-bleeding': [
+    ['blood', 'soaking through towel|soaking through bandage|soaking through bandages|soaked through towel|soaked through bandage|soaked through bandages', 1],
     ['sangra|sangrando|sangre', 'chorros|chorro|borbotones', 2],
     ['no para|no deja', 'sale sangre|salir sangre|salirle sangre|salirme sangre|echar sangre', 2],
     ['wont|cant', 'quit bleeding|stop bleeding', 0],
@@ -216,10 +229,14 @@ const PAIRS = {
     ['cut|corto', 'artery|arteria', 1],
   ],
   'loss-of-consciousness': [
+    ['shaking', 'limp', 6],
+    ['slumped', 'wont answer|not answering|wont respond|not responding|wont wake', 6],
     ['temblando|tiembla|sacude|sacudiendo', 'no contesta|no responde|no reacciona', 4],
     ['lost|losing|perdio|perdi', 'consciousness|conciencia|conocimiento', 1],
   ],
   anaphylaxis: [
+    ['throat', 'like it is closing|like its closing|like it closing', 2],
+    ['peanut*|nuts|shellfish|shrimp|sting|stung', 'face is puffing|face is swelling|face is swollen|face puffed|face swelled|face swelling|face swollen', 4],
     ['lips|tongue', 'huge|ballooned', 1],
     ['tongue|throat|lips', 'itchy and swelling|itchy and swollen|tight and swelling|tight and swollen', 2],
     ['pico|picaron|picadura', 'hincho cara|hincho lengua|hincho boca|hincho garganta|hinchada cara|hinchada lengua|hinchada boca|hinchada garganta', 6],
@@ -239,6 +256,7 @@ const PAIRS = {
     ['bone', 'sticking|poking', 1],
   ],
   'poisoning-overdose': [
+    ['got into', 'medicine cabinet|pills|medicine|medications|cleaning supplies|bleach', 1],
     ['bebio|bebi|trago|trague', 'liquido para limpiar|liquido de limpiar|liquido de limpieza|producto de limpieza', 1],
     ['metio|meti|tomo|consumio', 'demasiada droga|mucha droga|demasiadas drogas|muchas drogas', 1],
     ['too much|too many', 'oxy*|insulin|percocet|vicodin|xanax|sleeping pills', 0],
