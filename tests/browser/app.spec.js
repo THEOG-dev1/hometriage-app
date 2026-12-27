@@ -438,6 +438,23 @@ test('988 is shown when the AI notices self-harm that no keyword matched', async
   await expect(page.locator('.card a[href="tel:988"]')).toBeVisible();
 });
 
+test('the AI also reads what is typed in the middle of the questions', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.claude = { complete: async (prompt) => (prompt.includes('all going dark')
+      ? '{"emergency":true,"emergencyReason":"This needs help now.","category":"unknown"}'
+      : '{"emergency":false,"category":"respiratory","restated":""}') };
+  });
+  await open(page);
+  await type(page, 'I have a cough');
+  await expect(option(page, /^No$/)).toBeVisible();
+  await type(page, 'since Monday');
+  await expect(stream(page)).toContainText('Please use the buttons above');
+  await expect(page.locator('.card')).toHaveCount(0);
+  await type(page, 'now it is all going dark');
+  await expect(page.locator('.card')).toContainText('This needs help now.');
+  await expect(page.locator('.opt:enabled')).toHaveCount(0);
+});
+
 for (const [problem, reply] of [['has no category', '{"emergency":false,"category":"unknown","restated":""}'], ['is not JSON', 'Sorry, I can’t help.']]) {
   test(`keywords take over when the AI's reply ${problem}`, async ({ page }) => {
     await withAI(page, reply);
