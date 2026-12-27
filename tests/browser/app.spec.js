@@ -207,7 +207,7 @@ const iphoneVoice = (aloud) => {
   let current = null;
   window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   const voice = {
-    speaking: false, pending: false, paused: false, resume() {},
+    speaking: false, pending: false, paused: false, resume() {}, getVoices: () => [{ lang: 'en-US', localService: true }],
     speak(u) {
       if (window.event?.isTrusted && /touchend|click|keydown/.test(window.event.type)) allowed = true;
       if (!allowed || window.muted || performance.now() - cancelled < 200) return;
@@ -217,7 +217,7 @@ const iphoneVoice = (aloud) => {
         if (current !== u) return;
         window.spoken.push(u.text);
         u.onstart?.();
-        setTimeout(() => { if (current === u) { voice.speaking = false; current = null; u.onend?.(); } }, 20);
+        setTimeout(() => { if (current === u) { voice.speaking = false; current = null; u.onend?.({ type: 'end' }); } }, window.quick ? 5 : 220);
       }, window.slowStart);
     },
     cancel() { cancelled = performance.now(); voice.speaking = false; current = null; },
@@ -320,24 +320,6 @@ test('the 911 button stays on screen when the keyboard covers part of the page',
   expect(await height()).toBe(full);
   await page.evaluate(() => window.keyboard(innerHeight));
   expect(await height()).toBe(full);
-});
-
-test('an unused app that was open for a day loads the newest version, but never drops a visit', async ({ page }) => {
-  await open(page);
-  const comeBack = () => page.evaluate(() => {
-    window.sameLoad = true;
-    const now = Date.now();
-    Date.now = () => now + 25 * 3600 * 1000;
-    document.dispatchEvent(new Event('visibilitychange'));
-  });
-  await type(page, 'I have a cough');
-  await comeBack();
-  await expect(stream(page)).toContainText('Sounds like');
-  expect(await page.evaluate(() => window.sameLoad)).toBe(true);
-  await page.evaluate(() => start());
-  await expect(option(page, 'Mental health')).toBeVisible();
-  await Promise.all([page.waitForEvent('load'), comeBack()]);
-  expect(await page.evaluate(() => window.sameLoad)).toBeUndefined();
 });
 
 test('a trusted contact without a usable phone number is not saved silently', async ({ page }) => {
@@ -733,6 +715,54 @@ test('what the AI writes is shown as text, never as HTML', async ({ page }) => {
   await type(page, 'weird feeling');
   await expect(stream(page)).toContainText('<img src=x>');
   await expect(page.locator('#stream img')).toHaveCount(0);
+});
+
+test('a voice that ends at once counts as silent, and Settings shows it', async ({ page }) => {
+  await page.addInitScript(iphoneVoice, false);
+  await open(page);
+  await page.evaluate(() => { window.quick = true; });
+  await page.tap('#aloudBtn');
+  await expect(page.locator('#voiceNote')).toContainText('Silent Mode');
+  await page.tap('#setBtn');
+  await expect(page.locator('#version')).toHaveText(/^Version \d+\.\d+\.\d{4} · 🔊 ✗ 1$/);
+});
+
+test('an open app loads a newer version when someone comes back, but never during a visit', async ({ page }) => {
+  const state = { published: Date.parse('2026-12-27T10:00:00Z') };
+  const server = start(0, state);
+  await once(server, 'listening');
+  const back = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  try {
+    await page.goto(`http://localhost:${server.address().port}/`);
+    await expect(option(page, 'Mental health')).toBeVisible();
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    await page.evaluate(() => { window.old = true; });
+    await back();
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.old)).toBe(true); // same version
+
+    state.published += 60000;
+    await page.fill('#input', 'I have a');
+    await back();
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.old)).toBe(true); // someone is typing
+
+    await page.fill('#input', '');
+    await type(page, 'I have a cough');
+    await back();
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.old)).toBe(true); // a visit has started
+
+    await page.evaluate(() => start());
+    await expect(option(page, 'Mental health')).toBeVisible();
+    await back();
+    await expect.poll(() => page.evaluate(() => window.old).catch(() => true)).toBeUndefined();
+    await expect(option(page, 'Mental health')).toBeVisible();
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
 });
 
 test('works without a connection after the first visit', async ({ page }) => {

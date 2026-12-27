@@ -270,6 +270,8 @@ if(self===top&&/^https?:$/.test(location.protocol)){
     <details><summary id="lblMission">Our mission</summary><p id="missionText"></p></details>
     <details><summary id="lblPrivacy">Privacy &amp; safety</summary><p id="privacyText"></p></details>
 
+    <p class="mhint" id="version"></p>
+
     <div class="modal-actions">
       <button id="setClose">Close</button>
       <button class="primary" id="setSave">Save</button>
@@ -1435,7 +1437,7 @@ const STR={
     sumTitle:"Summary for your doctor",sumHint:"Show this to a clinic, or send it. Nothing is sent unless you share it.",close:"Close",copy:"Copy",copied:"Copied",sendFail:"That didn't work here. You can take a screenshot, or show this screen at the clinic.",
     smsEr:"I may need help right away. Please call me.",smsHelp:"I'm not feeling well. Can you help me get care?",sumCheck:"HomeTriage check",sumTime:"Date and time",sumWords:"In their own words",sumLevel:"HomeTriage suggested",sumArea:"Topic",sumYes:"Answered yes",sumUnsure:"Not sure",sumNo:"Answered no",sumAbout:"About them",sumNotes:"Notes",
     notesLabel:"Anything to add?",notesPh:"When it started, medicines, allergies…",print:"Print",share:"Share",emergencySign:"Emergency warning sign",
-    size:"Text size",sizeNormal:"Normal",sizeLarge:"Large",sizeXL:"Extra large",dark:"Dark mode",aloudOn:"Read aloud is on.",aloudFail:"The voice didn't start. Turn the volume up and Silent Mode off, then tap 🔊 twice. Closing and reopening the app can also help.",
+    size:"Text size",sizeNormal:"Normal",sizeLarge:"Large",sizeXL:"Extra large",dark:"Dark mode",version:"Version",aloudOn:"Read aloud is on.",aloudFail:"The voice didn't start. Turn the volume up and Silent Mode off, then tap 🔊 twice. Closing and reopening the app can also help.",
     mic:"Speak your symptoms",listening:"Listening…",micFail:"The microphone didn't work here. You can use the microphone on your keyboard instead.",send:"Send",
     offline:"You're offline. The questions still work, but maps need internet.",
     install:"Use it without a signal",installText:"On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Add to Home screen or Install. Open it once while online, and the questions will then work without internet. AI reading and maps still need internet.",
@@ -1477,7 +1479,7 @@ const STR={
     sumTitle:"Resumen para su médico",sumHint:"Muéstrelo en la clínica o envíelo. No se envía nada a menos que usted lo comparta.",close:"Cerrar",copy:"Copiar",copied:"Copiado",sendFail:"Eso no funcionó aquí. Puede tomar una captura de pantalla o mostrar esta pantalla en la clínica.",
     smsEr:"Puede que necesite ayuda de inmediato. Por favor, llámame.",smsHelp:"No me siento bien. ¿Me ayudas a conseguir atención médica?",sumCheck:"Consulta de HomeTriage",sumTime:"Fecha y hora",sumWords:"En sus propias palabras",sumLevel:"HomeTriage sugirió",sumArea:"Tema",sumYes:"Respondió que sí",sumUnsure:"No sabe",sumNo:"Respondió que no",sumAbout:"Sobre la persona",sumNotes:"Notas",
     notesLabel:"¿Algo que agregar?",notesPh:"Cuándo empezó, medicinas, alergias…",print:"Imprimir",share:"Compartir",emergencySign:"Señal de emergencia",
-    size:"Tamaño del texto",sizeNormal:"Normal",sizeLarge:"Grande",sizeXL:"Muy grande",dark:"Modo oscuro",aloudOn:"La lectura en voz alta está activada.",aloudFail:"La voz no empezó. Suba el volumen, desactive el modo Silencio y toque 🔊 dos veces. Cerrar y volver a abrir la aplicación también puede ayudar.",
+    size:"Tamaño del texto",sizeNormal:"Normal",sizeLarge:"Grande",sizeXL:"Muy grande",dark:"Modo oscuro",version:"Versión",aloudOn:"La lectura en voz alta está activada.",aloudFail:"La voz no empezó. Suba el volumen, desactive el modo Silencio y toque 🔊 dos veces. Cerrar y volver a abrir la aplicación también puede ayudar.",
     mic:"Diga sus síntomas",listening:"Escuchando…",micFail:"El micrófono no funcionó aquí. Puede usar el micrófono de su teclado.",send:"Enviar",
     offline:"No tiene conexión. Las preguntas funcionan, pero los mapas necesitan internet.",
     install:"Úselo sin conexión",installText:"En iPhone, abra esta página en Safari, toque Compartir y luego Agregar a pantalla de inicio. En Android, abra el menú del navegador y toque Agregar a pantalla de inicio o Instalar. Ábrala una vez con conexión y las preguntas funcionarán después sin internet. La lectura con IA y los mapas siguen necesitando internet.",
@@ -1516,7 +1518,7 @@ const STR={
     sumTitle:"Résumé pour votre médecin",sumHint:"Montrez-le à la clinique ou envoyez-le. Rien n'est envoyé sans votre accord.",close:"Fermer",copy:"Copier",copied:"Copié",
     sendFail:"Cela n’a pas fonctionné ici. Vous pouvez faire une capture d’écran ou montrer cet écran à la clinique.",abroad:"Si le 911 ne fonctionne pas là où vous êtes, appelez le numéro d’urgence local.",alsoNote:"Ce résultat ne porte que sur les questions auxquelles vous avez répondu. Vous avez aussi parlé d'autre chose. Voulez-vous le vérifier aussi ?",alsoCheck:"Vérifier :",you:"Vous",switched:"Je suis passé au français. Vous pouvez changer la langue dans les Réglages (⚙).",smsEr:"J'ai peut-être besoin d'aide tout de suite. Appelle-moi, s'il te plaît.",smsHelp:"Je ne me sens pas bien. Peux-tu m'aider à me faire soigner ?",sumCheck:"Bilan HomeTriage",sumTime:"Date et heure",sumWords:"Avec ses propres mots",sumLevel:"HomeTriage a suggéré",sumArea:"Sujet",sumYes:"A répondu oui",sumUnsure:"Ne sait pas",sumNo:"A répondu non",sumAbout:"À propos de la personne",sumNotes:"Notes",
     notesLabel:"Quelque chose à ajouter ?",notesPh:"Début des symptômes, médicaments, allergies…",print:"Imprimer",share:"Partager",emergencySign:"Signe d'urgence",
-    size:"Taille du texte",sizeNormal:"Normale",sizeLarge:"Grande",sizeXL:"Très grande",dark:"Mode sombre",aloudOn:"La lecture à voix haute est activée.",aloudFail:"La voix n'a pas démarré. Montez le son, désactivez le mode Silence, puis touchez 🔊 deux fois. Fermer et rouvrir l'application peut aussi aider.",
+    size:"Taille du texte",sizeNormal:"Normale",sizeLarge:"Grande",sizeXL:"Très grande",dark:"Mode sombre",version:"Version",aloudOn:"La lecture à voix haute est activée.",aloudFail:"La voix n'a pas démarré. Montez le son, désactivez le mode Silence, puis touchez 🔊 deux fois. Fermer et rouvrir l'application peut aussi aider.",
     mic:"Dites vos symptômes",listening:"J'écoute…",micFail:"Le micro n'a pas fonctionné ici. Vous pouvez utiliser le micro de votre clavier.",send:"Envoyer",
     offline:"Vous êtes hors ligne. Les questions fonctionnent, mais les cartes ont besoin d'internet.",
     install:"Utiliser sans connexion",installText:"Sur iPhone, ouvrez cette page dans Safari, touchez Partager, puis Sur l'écran d'accueil. Sur Android, ouvrez le menu du navigateur et touchez Ajouter à l'écran d'accueil ou Installer. Ouvrez-la une fois en ligne, et les questions fonctionneront ensuite sans internet. La lecture par IA et les cartes ont toujours besoin d'internet.",
@@ -1550,7 +1552,7 @@ function speak(html,opts){
 }
 /* iPhones drop speech without any error in two cases: when the first speech on a page doesn't start from a tap,
    and when speech starts right after a cancel. So only cancel what is playing, then wait a moment. */
-let toRead=[],reading=null,readTimer=0,hushedAt=-1e9,heard=false;
+let toRead=[],reading=null,readTimer=0,hushedAt=-1e9,heard=false,voiceWorks=null;
 function readNext(){
   clearTimeout(readTimer);
   reading=toRead.shift()||null;
@@ -1563,26 +1565,34 @@ function play(r){
   loudSession(true);
   const u=r.u=new SpeechSynthesisUtterance(r.text); // kept on r, or Safari can lose its events
   u.lang=r.lang;u.rate=.95;
-  const ours=()=>r.u===u&&r===reading;
-  u.onstart=()=>{if(!ours())return;clearTimeout(readTimer);heard=true;voiceNote(false);};
-  u.onend=()=>{if(ours())readNext();};
-  // A cancel ends speech with an error too. Any other error before anything was heard counts as a voice that didn't start.
-  u.onerror=e=>{if(!ours())return;if(heard||/interrupted|canceled/.test(e?.error))readNext();else{clearTimeout(readTimer);retry(r);}};
+  if(r.tries)u.voice=otherVoice(r.lang); // the phone's usual voice may be missing or broken
+  let began=0;
+  const failed=()=>{ // try once more, then say so
+    clearTimeout(readTimer);
+    if(!canRead){hush();return;}
+    r.u=null;stopVoice();
+    if(r.tries++){reading=null;toRead=[];voiceWorks=false;voiceNote(true);}
+    else readTimer=setTimeout(()=>play(r),250);
+  };
+  u.onstart=()=>{if(r.u!==u||r!==reading)return;clearTimeout(readTimer);began=performance.now();};
+  u.onend=u.onerror=e=>{
+    if(r.u!==u||r!==reading)return;
+    // Nothing worth saying takes under a fifth of a second, so that was silence.
+    if(e?.type==='error'||!began||performance.now()-began<200&&r.text.length>9){failed();return;}
+    heard=voiceWorks=true;voiceNote(false);readNext();
+  };
   // A phone that is still loading its voice says it is speaking: give it time instead of cutting it off.
   const asked=performance.now();
   const check=()=>{
     if((voice.speaking||voice.pending)&&performance.now()-asked<8000)readTimer=setTimeout(check,500);
-    else retry(r);
+    else failed();
   };
   readTimer=setTimeout(check,2500);
   try{voice.speak(u);if(voice.paused)voice.resume();}catch(e){}
 }
-/* It never started: try once more, then say so. */
-function retry(r){
-  if(!canRead){hush();return;}
-  r.u=null;stopVoice();
-  if(r.tries++){reading=null;toRead=[];voiceNote(true);}
-  else readTimer=setTimeout(()=>play(r),250);
+function otherVoice(lang){
+  const all=window.speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2)===lang.slice(0,2));
+  return all.find(v=>!v.default&&v.localService)||all[0]||null;
 }
 /* iPhones play speech silently while Silent Mode is on, unless the page asks to be heard like a music or video app.
    The microphone needs the default back, and so does everything else once read aloud is off. */
@@ -2178,7 +2188,15 @@ function openSettings(){
   document.getElementById('cPhone').value=CONTACT.phone;
   document.getElementById('ageIn').value=PROFILE.age==null?'':PROFILE.age;
   document.querySelectorAll('#condBox input').forEach(i=>{i.checked=PROFILE.conditions.includes(i.value);});
+  // Helps when someone reports a problem: which version they have, and if the voice worked (with how many voices).
+  document.getElementById('version').textContent=T('version')+' '+versionName()+' \u00b7 🔊 '
+    +(voiceWorks==null?'–':voiceWorks?'✓':'✗')+' '+(window.speechSynthesis?.getVoices().length??'✗');
   openDialog(setModal);
+}
+/* When this copy was published, such as 12.27.0930. */
+function versionName(){
+  const d=new Date(document.lastModified),two=n=>String(n).padStart(2,'0');
+  return [d.getMonth()+1,d.getDate(),two(d.getHours())+two(d.getMinutes())].join('.');
 }
 document.getElementById('setBtn').onclick=openSettings;
 document.getElementById('setClose').onclick=()=>closeDialog(setModal);
@@ -2254,16 +2272,27 @@ function fitKeyboard(){
 seen?.addEventListener('resize',fitKeyboard);
 function showOffline(){document.getElementById('offline').classList.toggle('on',navigator.onLine===false);}
 addEventListener('online',showOffline);addEventListener('offline',showOffline);showOffline();
-// Only the website has sw.js. Inside Claude, the app is a single file.
-/* An app on the Home Screen can stay open for weeks without loading fixes. When someone comes back to it
-   after a day, and nothing is typed, answered or filled in, load the newest version. */
-const openedAt=Date.now();
-document.addEventListener('visibilitychange',()=>{
-  const unused=state.phase==='intake'&&!state.words.length&&!input.value&&!document.querySelector('.modal-bg.open')
+/* An app on the Home Screen can stay open for weeks without loading fixes, and a slow connection opens the
+   saved copy. So look for a newer version when it opens and when someone comes back to it, and load that if
+   nothing is typed, answered or filled in. */
+const website=!aiEnabled()&&/^https?:$/.test(location.protocol);
+function unused(){
+  return state.phase==='intake'&&!state.words.length&&!input.value&&!document.querySelector('.modal-bg.open')
     &&!CONTACT.phone&&!CONTACT.name&&PROFILE.age==null&&!PROFILE.conditions.length;
-  if(!document.hidden&&unused&&navigator.onLine!==false&&!aiEnabled()&&Date.now()-openedAt>864e5)location.reload();
-});
-if('serviceWorker' in navigator&&!aiEnabled()&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+function loadNewest(){
+  const worker=navigator.serviceWorker?.controller; // asks for us, because this page isn't allowed to connect anywhere
+  if(!website||!worker||document.hidden||navigator.onLine===false||!unused())return;
+  const {port1,port2}=new MessageChannel();
+  port1.onmessage=e=>{
+    if(Date.parse(e.data)>Date.parse(document.lastModified)+1000&&!document.hidden&&unused())location.reload();
+  };
+  worker.postMessage('newest',[port2]);
+}
+document.addEventListener('visibilitychange',loadNewest);
+if(performance.getEntriesByType('navigation')[0]?.type!=='reload')loadNewest(); // never reload twice in a row
+// Only the website has sw.js. Inside Claude, the app is a single file.
+if('serviceWorker' in navigator&&website)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
