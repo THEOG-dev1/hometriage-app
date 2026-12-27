@@ -66,7 +66,7 @@ for (const text of ['my chest hurts', 'I can’t breathe', 'no puedo respirar'])
   test(`"${text}" opens the 911 screen`, async ({ page }) => {
     await open(page);
     await type(page, text);
-    await expect(page.locator('.card')).toContainText(/call 911 now/i);
+    await expect(page.locator('.card')).toContainText(/call 911 now|llame al 911 ahora/i);
     await expect(page.locator('.opt:enabled')).toHaveCount(0);
   });
 }
@@ -823,4 +823,19 @@ test('an answer that starts with yes counts, and its details reach the summary',
   await page.getByRole('button', { name: 'Summary for my doctor' }).tap();
   await expect(page.locator('#sumView')).toContainText('Yes, since Monday');
   await expect(page.locator('#sumView')).toContainText('Answered yes');
+});
+
+test('the app answers in the language someone types', async ({ page }) => {
+  await open(page);
+  await type(page, 'tengo tos desde ayer');
+  await expect(page.getByText('Cambié a español.')).toBeVisible();
+  await expect(option(page, 'No sé')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await page.reload();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await type(page, 'mi mama no puede respirar');
+  await expect(page.locator('.card.red')).toContainText('Toque para llamar al 911');
+  await expect(page.getByText('Cambié a español.')).toHaveCount(0);
+  await type(page, 'I have a cough since Monday');
+  await expect(page.getByText("I've switched to English.")).toBeVisible();
 });
