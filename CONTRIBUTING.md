@@ -52,7 +52,7 @@ For anything a person can see or tap, run the browser tests too:
 ```sh
 cd tests/browser
 npm ci
-npx playwright install chromium
+npx playwright install chromium webkit
 npm test
 ```
 
