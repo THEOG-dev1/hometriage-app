@@ -237,6 +237,25 @@ test('a trusted contact without a usable phone number is not saved silently', as
   await expect(page.locator('.card a[href="tel:+15550101234"]')).toContainText('Call my contact');
 });
 
+test('an earlier summary keeps the health details it was made with', async ({ page }) => {
+  await open(page);
+  const setAge = async (age) => { await page.tap('#setBtn'); await page.fill('#ageIn', age); await page.tap('#setSave'); };
+  await setAge('41');
+  await type(page, 'chest pain');
+  await expect(page.locator('.card')).toHaveCount(1);
+  await type(page, 'seizure');
+  await expect(page.locator('.card')).toHaveCount(2);
+  await setAge('72');
+  const summary = async (i) => {
+    await page.locator('.card').nth(i).getByRole('button', { name: /summary/i }).tap();
+    const text = await page.locator('#sumView').innerText();
+    await page.tap('#sumClose');
+    return text;
+  };
+  expect(await summary(0)).toContain('Age: 41');
+  expect(await summary(1)).toContain('Age: 72');
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
