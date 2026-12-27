@@ -67,7 +67,8 @@ The same tests run on every pull request.
 3. Add a sentence that should trigger to `test/emergencies.js`. If your phrase could match an
    everyday complaint, add that complaint to `test/everyday.js`. The tests check that everything
    in the first list is flagged and nothing in the second.
-4. If the same thing can be said in many ways, add a word pair to `PAIRS` instead.
+4. If the same thing can be said in many ways, add a word pair to `PAIRS` instead. The comment
+   above it explains the format.
 5. Run the commands above.
 
 By contributing, you agree that your work is shared under the [MIT license](LICENSE).
