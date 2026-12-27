@@ -539,4 +539,137 @@ un torticolis
 j'ai mangé et pris mes médicaments
 je prends mes cachets en même temps
 il a le visage gonflé de sommeil
+j'ai la grippe
+j'ai le nez qui coule
+j'ai vomi une fois ce matin
+je meurs de faim
+je suis mort de fatigue
+ce boulot me tue
+mes pieds me tuent
+j'ai mes règles abondantes
+je saigne depuis 5 jours, mes règles
+j'ai des bleus facilement
+j'ai la poitrine encombrée
+crampe à la jambe
+mon jean me serre le ventre
+mes chaussures me serrent
+pression dans les oreilles en avion
+j'arrête pas d'éternuer
+je tousse toute la nuit
+j'ai du mal à m'endormir
+j'ai du mal à avaler, gorge irritée
+je ne sens plus les odeurs
+j'ai perdu le goût
+j'ai le visage rouge à cause du soleil
+la gencive endormie après le dentiste
+j'ai des fourmis dans la main
+je me suis foulé le poignet
+je me suis cogné l'orteil
+je me suis brûlé un peu avec le fer
+ongle incarné
+j'ai un ganglion
+j'ai les gencives gonflées
+j'ai les pieds gonflés après l'avion
+j'ai un bouton de fièvre sur la lèvre
+je me suis mordu la langue
+j'ai un aphte sur la langue
+je prends des médicaments pour la tension
+j'ai oublié de prendre mon cachet
+je n'ai plus de médicaments
+je déprime depuis ma rupture
+je stresse pour un examen
+je pleure beaucoup
+je suis débordé
+j'ai la gueule de bois
+j'ai trop bu hier soir
+je ronfle
+je suis constipé
+j'ai des hémorroïdes
+infection urinaire
+sueurs nocturnes
+j'ai maigri
+je perds mes cheveux
+une araignée m'a piqué, ça gratte
+le chat m'a griffé
+toux sèche depuis deux semaines
+mon genou lâche
+je me suis froissé un muscle au sport
+je n'ai plus de voix
+je manque d'énergie
+j'ai mal au dos quand je respire fort après le sport
+ma fille est tombée de vélo et s'est éraflée
+je me suis cogné la tête, juste une bosse
+je saigne un peu quand je me brosse les dents
+j'ai le ventre gonflé
+j'ai une dent sensible au froid
+mort de rire mais mal au ventre
+j'ai coupé mon doigt avec du papier
+tengo gripa y mocos
+me duele la panza después de comer
+vomité una vez en la mañana
+me muero de hambre
+me muero de sueño
+esta tarea me está matando
+me matan los pies
+tengo la regla muy abundante
+llevo 5 días con la regla
+me salen moretones fácil
+tengo flema en el pecho
+se me acalambró la pierna
+el pantalón me aprieta la barriga
+me aprietan los zapatos
+presión en los oídos en el avión
+no paro de estornudar
+no paro de toser en la noche
+me cuesta tragar por la garganta irritada
+no huelo nada
+no me sabe la comida
+me salieron granitos en la cara
+tengo la cara roja por el sol
+la encía dormida por el dentista
+se me duerme la mano al dormir
+calambres en la noche
+me torcí la muñeca
+me cayó una caja en el pie
+me quemé un poco con la plancha
+uña enterrada
+un ganglio inflamado
+tengo las encías hinchadas
+pies hinchados después del vuelo
+tengo un fuego en el labio
+tengo una llaga en la lengua
+tomo pastillas para la presión
+tengo el azúcar un poco alta
+se me acabaron las pastillas
+se me olvidó tomar la pastilla
+tomé dos vitaminas
+ando depre desde que terminé con mi novio
+estoy nervioso por un examen
+lloro mucho últimamente
+estoy agobiado
+tengo resaca
+tomé mucho anoche
+ronco mucho
+tengo hemorroides
+infección de orina
+sudores en la noche
+bajé de peso
+se me cae el pelo
+me picó una araña y me da comezón
+me rasguñó el gato
+tos seca hace dos semanas
+se me dobla la rodilla
+me jalé un músculo del pecho en el gimnasio
+me falta el apetito
+me falta energía
+me quedé sin voz
+estoy sin ganas de nada
+el niño se cayó de la bici y se raspó
+me pegué en la cabeza con la puerta, solo un chichón
+me salió sangre de una espinilla
+sangro un poco cuando me lavo los dientes
+tengo el estómago hinchado
+siento la cara grasosa
+el lado derecho de la espalda me molesta
+me duele un diente cuando tomo frío
 `.trim().split(/\n+/);

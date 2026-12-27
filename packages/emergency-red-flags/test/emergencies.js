@@ -610,6 +610,8 @@ la pire migraine de ma vie
 elle a 40 de fièvre et la nuque raide
 sa nuque est raide
 il n'a plus de pouls
+douleur à la poitrine
+dolor de pecho
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
