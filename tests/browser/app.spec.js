@@ -329,6 +329,7 @@ test('printing shows the summary when it is open, and otherwise the conversation
 test('Back closes an open screen and keeps the visit', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await answer(page, /^No$/);
   await page.tap('#setBtn');
   await page.evaluate(() => history.back());
