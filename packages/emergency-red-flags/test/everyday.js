@@ -423,4 +423,38 @@ se me quebró un diente
 me siento triste
 sangre en la encía al cepillarme
 me saqué sangre para un examen
+j'ai un rhume
+j'ai le nez bouché
+mal au genou en courant
+mon doigt a gonflé après une piqûre de moustique
+j'ai mal au crâne après le travail
+petite migraine
+je saigne un peu du nez
+j'ai mal à la gorge
+j'ai mal au dos
+je suis fatigué
+j'ai la diarrhée
+j'ai trop mangé
+je me suis coupé en cuisinant
+j'ai des courbatures
+j'ai mal aux dents
+je dors mal
+j'ai pris un doliprane
+j'ai chaud et froid
+mon oreille est bouchée
+les yeux qui piquent
+j'ai des boutons
+je n'ai pas faim
+la nuque un peu fatiguée
+mon fils tousse
+je me sens triste
+j'ai un bleu sur la jambe
+j'ai une ampoule au pied
+j'ai mal au ventre avant mes règles
+j'ai soif tout le temps
+un torticolis
+ça me serre le ventre
+j'ai mangé et pris mes médicaments
+je prends mes cachets en même temps
+il a le visage gonflé de sommeil
 `.trim().split(/\n+/);
