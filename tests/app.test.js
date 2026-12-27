@@ -34,8 +34,16 @@ test('every language has the whole app, including the intro and privacy note', (
 
 test('every emergency question sends a yes to the emergency screen', () => {
   const marked = Object.values(CLUSTERS).flatMap((c) => c.follow.filter((f) => f.er));
-  assert.equal(marked.length, 10);
+  assert.equal(marked.length, 13);
   assert.equal(CLUSTERS.mentalHealth.follow[0].er, 'self-harm');
+});
+
+test('trouble breathing, a swelling throat and sudden vision loss open the 911 screen in every category', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const f of c.follow) {
+      if (/breath|throat|vision loss/i.test(f.q)) assert.ok(f.er, f.q);
+    }
+  }
 });
 
 const CASES = {
