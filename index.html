@@ -429,6 +429,17 @@ const RULES = [
       es: 'Una posible intoxicación o sobredosis necesita atención de emergencia de inmediato.',
     },
   },
+  {
+    id: 'major-injury',
+    phrases: {
+      en: ['gunshot', 'got shot by', 'been shot', 'was shot', 'shot me', 'stabbed', 'stab wound', 'electrocuted', 'electric shock', 'struck by lightning', 'smoke inhalation', 'inhaled smoke', 'breathed in smoke', 'almost drowned', 'nearly drowned', 'near drowning', 'hit by a car', 'hit by a truck', 'hit by a bus', 'bone is sticking out', 'bone sticking out', 'bone through the skin', 'broke my neck', 'broke my back', 'cut off my finger', 'cut my finger off'],
+      es: ['herida de bala', 'dispararon', 'balazo', 'apunalaron', 'apunalad', 'electrocut', 'descarga electrica', 'cayo un rayo', 'inhalo humo', 'inhale humo', 'casi se ahoga', 'me atropell', 'lo atropell', 'la atropell', 'hueso salido', 'se le sale el hueso', 'hueso expuesto', 'me corte el dedo por completo'],
+    },
+    message: {
+      en: 'An injury like this can be life-threatening, even if it does not look serious.',
+      es: 'Una lesión así puede poner en peligro la vida, aunque no parezca grave.',
+    },
+  },
 ];
 
 // Phrases cannot cover every way to say something, so these also match two words
@@ -578,6 +589,11 @@ const PAIRS = {
     ['threw|vomit*', 'bloody', 3],
     ['cough*|vomit*|throw*|threw|spit*|puk*|tos*|escup*|echo', 'blood|sangre', 3],
     ['blood|sangre', 'cough*|vomit*|threw|toser|tos', 2],
+  ],
+  'major-injury': [
+    ['fell|fall|crash|accident', 'cant feel legs|cant move legs|cant feel arms|cant move arms|cant move neck|cant feel anything', 6],
+    ['hit|banged', 'confused|passed|vomiting', 5],
+    ['bone', 'sticking|poking', 1],
   ],
   'poisoning-overdose': [
     ['tomo|tome|bebio|bebi|trago|trague', 'anticongelante|aguarras|thinner|gasolina|veneno|insecticida', 1],

@@ -255,6 +255,15 @@ no pulse
 bee sting and can't breathe
 puking blood
 bleeding a lot after giving birth
+he was shot in the leg
+my brother got stabbed
+he got electrocuted fixing a lamp
+she was hit by a car
+I was in a house fire and breathed in smoke
+fell off the roof and can't feel my legs
+he hit his head and seems confused
+the bone is sticking out of her arm
+my nephew nearly drowned in the pool
 out of breath just sitting
 my chest feels funny and heavy
 there's this awful pressure behind my breastbone
@@ -581,6 +590,11 @@ no tiene pulso
 se puso azul
 se está asfixiando
 se tragó una moneda y no puede respirar
+le dispararon
+lo apuñalaron
+lo atropelló un carro
+recibió una descarga eléctrica
+se le ve el hueso salido
 siento que se me cierra el pecho
 traigo un dolor bien fuerte en el pecho
 me arde el pecho y me duele el brazo

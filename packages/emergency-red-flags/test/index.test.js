@@ -16,6 +16,7 @@ const EMERGENCIES = {
   'blood-cough-vomit': ['coughing up blood', 'throwing up blood', 'estoy vomitando sangre', 'tos con sangre'],
   'stiff-neck': ['fever and a stiff neck', 'fiebre y cuello rígido'],
   'poisoning-overdose': ['I took too many pills', 'I think he overdosed', 'tomé demasiadas pastillas', 'sobredosis'],
+  'major-injury': ['he was stabbed', 'she got an electric shock', 'lo apuñalaron', 'inhaló humo'],
 };
 
 test('every rule has examples', () => {
