@@ -531,6 +531,7 @@ el dolor de cabeza más fuerte de mi vida
 me explota la cabeza de repente
 calentura y no puede mover el cuello
 fiebre alta con el cuello tieso
+dolor de pecho
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.

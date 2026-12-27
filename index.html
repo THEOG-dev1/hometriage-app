@@ -109,6 +109,7 @@ if(self===top&&/^https?:$/.test(location.protocol)){
     font-weight:800;font-size:calc(16px*var(--fs));padding:14px;border-radius:12px;margin-top:14px;box-shadow:0 6px 16px rgba(220,38,38,.32);transition:.15s}
   .callbtn:hover{background:#b91c1c;transform:translateY(-1px)}
   .actrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .also{margin:14px 2px 4px;font-weight:600}
   .actbtn{line-height:1.5;flex:1;min-width:130px;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;text-decoration:none;
     padding:11px;border-radius:11px;font-size:calc(13.5px*var(--fs));font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--accent)}
   .actbtn.blue{background:var(--fill);color:#fff;border-color:var(--accent)}
@@ -909,10 +910,14 @@ function mentions(padded,word){
   if(w.length>4)return padded.includes(' '+w);
   return new RegExp(' '+w+'(s|es|ed|y|ing|ness)? ').test(padded);
 }
+function clusterWords(k,text){
+  const t=' '+normalize(text)+' ';
+  return [...CLUSTERS[k].match,...MATCH_ES[k]].filter(w=>mentions(t,w));
+}
 function detectCluster(text){
-  const t=' '+normalize(text)+' ';let best=null,bh=0;
+  let best=null,bh=0;
   for(const k in CLUSTERS){
-    const h=[...CLUSTERS[k].match,...MATCH_ES[k]].filter(w=>mentions(t,w)).length;
+    const h=clusterWords(k,text).length;
     if(h>bh){bh=h;best=k;}
   }
   return {key:best,hits:bh};
@@ -946,6 +951,7 @@ const STR={
     babyNote:"<b>Not for children under 2.</b> HomeTriage isn't made for babies or toddlers yet. Call the child's doctor, or 911 in an emergency.",
     babyQ:"Is this about a child under 2?",
     pickPrompt:"Which of these is closest to what you're dealing with?",
+    alsoNote:"This result covers only the questions you answered. You also mentioned something else. Check that too?",alsoCheck:"Check:",
     yes:"Yes",no:"No",unsure:"Not sure",restart:"Start over",undo:"Change last answer",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYesSum:"Said yes to an ongoing health condition or pregnancy",condYes:"Yes, I have one",condNo:"No, or not sure",whyTitle:"Why this answer",whyYes:"You said yes to:",whyUnsure:"You weren't sure about:",whyHealth:"Your age or health conditions raise the level of care.",whyBase:"This kind of symptom is worth having checked, even without the warning signs asked about.",whyNone:"None of your answers pointed to something more urgent.",
     qsPain:"Physical pain or injury",qsMSK:"Muscle, joint or back",qsMind:"Mental health",
     qsResp:"Cough or cold",qsGI:"Stomach or nausea",qsElse:"Something else — I'll type it",
@@ -986,6 +992,7 @@ const STR={
     babyNote:"<b>No es para niños menores de 2 años.</b> HomeTriage todavía no está hecho para bebés ni niños pequeños. Llame al médico del niño, o al 911 en una emergencia.",
     babyQ:"¿Se trata de un niño menor de 2 años?",
     pickPrompt:"¿Cuál de estos se parece más a lo que tiene?",
+    alsoNote:"Este resultado solo cubre las preguntas que respondió. También mencionó otra cosa. ¿Quiere revisarla también?",alsoCheck:"Revisar:",
     yes:"Sí",no:"No",unsure:"No sé",restart:"Empezar de nuevo",undo:"Cambiar la última respuesta",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna enfermedad crónica, como un sistema inmunitario debilitado, una enfermedad del corazón o de los pulmones, o diabetes, o está embarazada? Esto puede cambiar qué tan urgente es.",condYesSum:"Respondió que sí a una enfermedad crónica o embarazo",condYes:"Sí, tengo una",condNo:"No, o no sé",whyTitle:"Por qué esta respuesta",whyYes:"Respondió que sí a:",whyUnsure:"Respondió que no sabía:",whyHealth:"Su edad o sus problemas de salud elevan el nivel de atención.",whyBase:"Este tipo de síntoma merece una revisión, aunque no tenga las señales de alerta de las preguntas.",whyNone:"Ninguna de sus respuestas indicó algo más urgente.",
     qsPain:"Dolor físico o lesión",qsMSK:"Músculo, articulación o espalda",qsMind:"Salud mental",
     qsResp:"Tos o resfriado",qsGI:"Estómago o náuseas",qsElse:"Otra cosa — la escribo",
@@ -1349,7 +1356,21 @@ async function showResult(){
     +'<h3>'+T('whyTitle')+'</h3><ul>'+reasons().map(x=>'<li>'+x+'</li>').join('')+'</ul>'
     +showCaregiver+findCare+summaryButtonHTML()
     +'<div class="why">'+T('resWhy')+'</div></div>';
-  if(await say(html))addRestart(true);
+  const also=alsoMentioned();
+  const note=also.length?'<p class="also">'+T('alsoNote')+'</p>':'';
+  if(await say(html+note,also.map(k=>({label:T('alsoCheck')+' '+tr(CLUSTERS[k].label),onClick:()=>checkAlso(k)}))))addRestart(true);
+}
+/* Other problems in the person's own words, which this check never asked about. At most two. */
+function alsoMentioned(){
+  const text=state.words.join(' '),done=[...(state.checked||[]),state.cluster];
+  const hits=k=>clusterWords(k,text).filter(w=>!(k==='injury'&&w.startsWith('burn'))).length; // "burning" is seldom a burn
+  return Object.keys(CLUSTERS).filter(k=>!done.includes(k)&&hits(k)&&!(k==='musculoskeletal'&&done.includes('injury')))
+    .sort((a,b)=>hits(b)-hits(a)).slice(0,2);
+}
+function checkAlso(key){
+  const words=[...state.words],checked=[...(state.checked||[]),state.cluster];
+  newVisit();Object.assign(state,{words,checked,babyAsked:true});
+  clearRestart();pickCluster(key);
 }
 function clearRestart(){stream.querySelectorAll('.restart').forEach(b=>b.remove());}
 function addRestart(canUndo){
