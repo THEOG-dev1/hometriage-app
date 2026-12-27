@@ -53,6 +53,18 @@ for (const [key, texts] of Object.entries(CASES)) {
   }
 }
 
+test('everyday French reaches the right questions', () => {
+  for (const [text, key] of [
+    ['je suis constipé', 'gi'], ["brûlures d'estomac", 'gi'], ['une crampe au mollet', 'musculoskeletal'],
+    ["j'ai mal au bras", 'musculoskeletal'], ['mal au pied', 'musculoskeletal'], ["piqûre d'abeille sur le bras", 'skin'],
+    ['un bleu sur la jambe', 'skin'], ['coup de soleil', 'skin'], ['infection urinaire', 'urinary'], ['un aphte', 'dental'],
+    ['rhume des foins', 'allergy'], ['je me suis coupé le doigt', 'injury'], ['je me suis tordu la cheville', 'injury'],
+    ["j'ai perdu ma voix", 'respiratory'], ['bonjour', null], ['merci beaucoup', null],
+  ]) {
+    assert.equal(detectCluster(text).key, key, text);
+  }
+});
+
 test('short words do not match inside longer ones', () => {
   assert.equal(detectCluster('I had this last year').key, null);
   assert.equal(detectCluster('my heart feels odd').key, null);
