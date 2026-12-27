@@ -829,6 +829,7 @@ test('the app answers in the language someone types', async ({ page }) => {
   await open(page);
   await type(page, 'tengo tos desde ayer');
   await expect(page.getByText('Cambié a español.')).toBeVisible();
+  await answer(page, /^Adulto$/);
   await expect(option(page, 'No sé')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await page.reload();
