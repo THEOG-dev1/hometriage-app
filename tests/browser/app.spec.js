@@ -1,5 +1,7 @@
 const { test, expect } = require('@playwright/test');
+const { once } = require('node:events');
 const { readFileSync } = require('node:fs');
+const { start } = require('./serve.js');
 
 const axe = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -132,6 +134,26 @@ test('works without a connection after the first visit', async ({ page, context 
   await type(page, 'I can’t breathe');
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
 });
+
+for (const problem of ['stalled', 'broken']) {
+  test(`opens the saved copy when the connection is ${problem}`, async ({ page }) => {
+    const state = {};
+    const server = start(0, state);
+    await once(server, 'listening');
+    const url = `http://localhost:${server.address().port}/`;
+    try {
+      await page.goto(url);
+      await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+      await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+      state[problem] = true;
+      await page.goto(url, { waitUntil: 'commit', timeout: 10000 });
+      await expect(option(page, 'Mental health')).toBeVisible({ timeout: 10000 });
+    } finally {
+      server.closeAllConnections();
+      server.close();
+    }
+  });
+}
 
 test('the keyboard stays inside an open dialog and returns when it closes', async ({ page }) => {
   await open(page);
