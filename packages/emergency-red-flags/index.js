@@ -229,40 +229,40 @@ const PAIRS = {
 };
 const PAIRS_FR = {
   'chest-pain': [
-    ['douleur* pression serr* brulure* oppress* tient ecras*', 'poitrine', 3],
-    ['poitrine', 'serr* mal brule douloureuse', 2],
+    ['douleur*|pression|serr*|brulure*|oppress*|tient|ecras*', 'poitrine', 3],
+    ['poitrine', 'serr*|mal|brule|douloureuse', 2],
   ],
   breathing: [
-    ['mal difficulte* peine', 'respir* souffle', 2],
-    ['respir*', 'mal difficile difficilement bruyamment', 2],
+    ['mal|difficulte*|peine', 'respir*|souffle', 2],
+    ['respir*', 'mal|difficile|difficilement|bruyamment', 2],
   ],
   stroke: [
-    ['visage bouche', 'tombe* travers tordu* paralys*', 2],
-    ['bras jambe corps', 'paralys* mou molle', 1],
-    ['parle', 'ivre bizarrement', 4],
+    ['visage|bouche', 'tombe*|travers|tordu*|paralys*', 2],
+    ['bras|jambe|corps', 'paralys*|mou|molle', 1],
+    ['parle', 'ivre|bizarrement', 4],
   ],
   'severe-headache': [
-    ['tete', 'dun coup soudain* brutal*', 5],
+    ['tete', 'dun|coup|soudain*|brutal*', 5],
   ],
   'severe-bleeding': [
     ['sang', 'partout', 1],
-    ['saign*', 'beaucoup enormement partout abondamment', 1],
+    ['saign*', 'beaucoup|enormement|partout|abondamment', 1],
   ],
   'loss-of-consciousness': [
-    ['perdu perd', 'conscience connaissance', 0],
-    ['reveille', 'plus pas', 0],
+    ['perdu|perd', 'conscience|connaissance', 0],
+    ['reveille', 'plus|pas', 0],
   ],
   anaphylaxis: [
-    ['levres langue', 'gonfl*', 4],
+    ['levres|langue', 'gonfl*', 4],
     ['gorge', 'gonfler', 4],
   ],
   'blood-cough-vomit': [
-    ['crach* touss* vomi*', 'sang', 3],
-    ['sang', 'tousse* vomi*', 2],
+    ['crach*|touss*|vomi*', 'sang', 3],
+    ['sang', 'tousse*|vomi*', 2],
   ],
   'poisoning-overdose': [
-    ['bu avale avaler boit', 'poison javel detergent menager essence antigel lessive', 2],
-    ['trop boite plein', 'medicaments comprimes cachets somniferes pilules', 2],
+    ['bu|avale|avaler|boit', 'poison|javel|detergent|menager|essence|antigel|lessive', 2],
+    ['trop|boite|plein', 'medicaments|comprimes|cachets|somniferes|pilules', 2],
   ],
 };
 // "Chest cold" and "blood pressure" are not the chest or blood meant above.
