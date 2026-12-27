@@ -197,6 +197,38 @@ test('a trusted contact added from the 911 screen gets a call button at once', a
   await expect(page.locator('.card a[href="tel:5550101234"]')).toBeFocused();
 });
 
+const withAI = (page, reply) => page.addInitScript((r) => {
+  window.claude = { complete: () => (r === null ? new Promise(() => {}) : Promise.resolve(r)) };
+}, reply);
+
+test('988 is shown when the AI notices self-harm that no keyword matched', async ({ page }) => {
+  await withAI(page, '{"emergency":true,"selfHarm":true,"emergencyReason":"You may be in crisis.","category":"mentalHealth","restated":""}');
+  await open(page);
+  await type(page, 'everyone would manage fine without me');
+  await expect(page.locator('.card a[href="tel:988"]')).toBeVisible();
+});
+
+for (const [problem, reply] of [['has no category', '{"emergency":false,"category":"unknown","restated":""}'], ['is not JSON', 'Sorry, I can’t help.']]) {
+  test(`keywords take over when the AI's reply ${problem}`, async ({ page }) => {
+    await withAI(page, reply);
+    await open(page);
+    await type(page, 'I have a cough');
+    await expect(option(page, /^No$/)).toBeVisible();
+    expect(await page.evaluate('state.cluster')).toBe('respiratory');
+  });
+}
+
+test('keywords take over when the AI never answers', async ({ page }) => {
+  await page.clock.install();
+  await withAI(page, null);
+  await page.goto('/');
+  await page.clock.runFor(3000);
+  await type(page, 'I have a cough');
+  await page.clock.runFor(16000);
+  await page.clock.runFor(3000);
+  await expect(option(page, /^No$/)).toBeVisible();
+});
+
 test('Spanish leaves no English behind', async ({ page }) => {
   await open(page);
   await page.tap('#setBtn');
