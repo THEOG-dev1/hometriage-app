@@ -195,28 +195,89 @@ test('adding an age after the result updates it', async ({ page }) => {
   await expect(page.locator('.restart')).toHaveCount(2);
 });
 
+/* Stands in for an iPhone's voice: silent until speech starts from a tap, and silent right after a cancel. */
+const iphoneVoice = (aloud) => {
+  localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'en', size: '1', aloud }));
+  window.spoken = [];
+  window.muted = false;
+  let allowed = false;
+  let cancelled = -1e9;
+  let current = null;
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  const voice = {
+    speaking: false, pending: false, paused: false, resume() {},
+    speak(u) {
+      if (window.event?.isTrusted && /touchend|click|keydown/.test(window.event.type)) allowed = true;
+      if (!allowed || window.muted || performance.now() - cancelled < 200) return;
+      current = u;
+      voice.speaking = true;
+      setTimeout(() => {
+        if (current !== u) return;
+        window.spoken.push(u.text);
+        u.onstart?.();
+        setTimeout(() => { if (current === u) { voice.speaking = false; current = null; u.onend?.(); } }, 20);
+      }, 10);
+    },
+    cancel() { cancelled = performance.now(); voice.speaking = false; current = null; },
+  };
+  Object.defineProperty(window, 'speechSynthesis', { value: voice });
+};
+const spoken = (page) => page.evaluate(() => window.spoken.join('\n'));
+
 test('read aloud says the message and its choices, but not Yes and No', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'en', size: '1', aloud: true }));
-    window.spoken = [];
-    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
-    Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => window.spoken.push(u.text), cancel() {} } });
-  });
+  await page.addInitScript(iphoneVoice, false);
   await open(page);
-  const spoken = () => page.evaluate(() => window.spoken.join('\n'));
-  await expect.poll(spoken).toContain('Mental health. Cough or cold.');
+  await page.tap('#aloudBtn');
+  await expect.poll(() => spoken(page)).toContain('Read aloud is on.');
   await type(page, 'asdf');
-  await expect.poll(spoken).toContain('Headache. Skin, rash, wound.');
+  await expect.poll(() => spoken(page)).toContain('Headache. Skin, rash, wound.');
   await type(page, 'I have a cough');
   await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
-  expect(await spoken()).toMatch(/3 days\?$/);
+  await expect.poll(() => spoken(page)).toMatch(/3 days\?$/);
   await page.tap('#aloudBtn');
+  await expect(page.locator('#aloudBtn')).toHaveAttribute('aria-pressed', 'false');
   await page.evaluate(() => { window.spoken = []; });
   await page.tap('#aloudBtn');
-  expect(await spoken()).toMatch(/3 days\?$/); // turning it on reads the question that is waiting
+  await expect.poll(() => spoken(page)).toMatch(/^Read aloud is on\.\n[^]*3 days\?$/); // then the question that is waiting
   await type(page, 'chest pain');
-  await expect.poll(spoken).toContain('911');
+  await expect.poll(() => spoken(page)).toContain('911');
+});
+
+test('read aloud left on from last time starts with the first tap', async ({ page }) => {
+  await page.addInitScript(iphoneVoice, true);
+  await open(page);
+  expect(await spoken(page)).toBe('');
+  await page.tap('#aloudBtn'); // nothing has been read yet, so this must not turn it off
+  await expect(page.locator('#aloudBtn')).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => spoken(page)).toContain('not a diagnosis');
+
+  await page.reload();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await option(page, 'Cough or cold').tap();
+  await expect.poll(() => spoken(page)).toContain('Who is this for?');
+});
+
+test('read aloud turned on in Settings starts right away', async ({ page }) => {
+  await page.addInitScript(iphoneVoice, false);
+  await open(page);
+  await page.tap('#setBtn');
+  await page.locator('#aloudChk').check({ force: true });
+  await page.tap('#setSave');
+  await expect.poll(() => spoken(page)).toContain('Read aloud is on.');
+});
+
+test('when the voice never starts, the app says what to try', async ({ page }) => {
+  await page.addInitScript(iphoneVoice, false);
+  await open(page);
+  await page.evaluate(() => { window.muted = true; });
+  await page.tap('#aloudBtn');
+  await expect(page.locator('#voiceNote')).toContainText('Silent Mode', { timeout: 8000 });
+  await page.evaluate(() => { window.muted = false; });
+  await page.tap('#aloudBtn');
+  await expect(page.locator('#voiceNote')).toBeHidden();
+  await page.tap('#aloudBtn');
+  await expect.poll(() => spoken(page)).toContain('Read aloud is on.');
 });
 
 test('the 911 button stays on screen when the keyboard covers part of the page', async ({ page }) => {

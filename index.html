@@ -173,8 +173,8 @@ if(self===top&&/^https?:$/.test(location.protocol)){
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   #sumMsg{margin:10px 0 0;color:var(--amber);font-size:calc(14px*var(--fs))}
   #sumMsg:empty{display:none}
-  #offline{display:none;background:var(--amberBg);border-bottom:1px solid var(--amberLn);padding:8px 14px;text-align:center;font-size:calc(13px*var(--fs))}
-  #offline.on{display:block}
+  #offline,#voiceNote{display:none;background:var(--amberBg);border-bottom:1px solid var(--amberLn);padding:8px 14px;text-align:center;font-size:calc(13px*var(--fs))}
+  #offline.on,#voiceNote.on{display:block}
   /* High contrast modes drop backgrounds, so filled buttons need an edge. */
   @media(forced-colors:active){.callbtn,.call911,#sendBtn,.modal-actions .primary{border:3px solid}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -186,7 +186,7 @@ if(self===top&&/^https?:$/.test(location.protocol)){
     .msg{max-width:none;margin-bottom:10px;break-inside:avoid}
     .bot .bubble,.me .bubble,.card,.opt{background:#fff;color:#000;box-shadow:none}
     .card .why,.card ul{color:#000}
-    header,.composer,.av,.restart,.opt.quiet,.actrow,#offline,#setModal,#sumModal .noprint{display:none!important}
+    header,.composer,.av,.restart,.opt.quiet,.actrow,#offline,#voiceNote,#setModal,#sumModal .noprint{display:none!important}
     body:has(#sumModal.open) main{display:none}
     #sumModal.open{position:static;display:block;padding:0;background:none}
     #sumModal .modal{width:auto;max-height:none;overflow:visible;border:none;box-shadow:none;padding:0;background:#fff;color:#000}
@@ -209,6 +209,7 @@ if(self===top&&/^https?:$/.test(location.protocol)){
   <a class="call911" href="tel:911" title="Call emergency services">📞 911</a>
 </header>
 <div id="offline" role="status"></div>
+<div id="voiceNote" role="status"></div>
 
 <main>
   <div class="chat">
@@ -1434,7 +1435,7 @@ const STR={
     sumTitle:"Summary for your doctor",sumHint:"Show this to a clinic, or send it. Nothing is sent unless you share it.",close:"Close",copy:"Copy",copied:"Copied",sendFail:"That didn't work here. You can take a screenshot, or show this screen at the clinic.",
     smsEr:"I may need help right away. Please call me.",smsHelp:"I'm not feeling well. Can you help me get care?",sumCheck:"HomeTriage check",sumTime:"Date and time",sumWords:"In their own words",sumLevel:"HomeTriage suggested",sumArea:"Topic",sumYes:"Answered yes",sumUnsure:"Not sure",sumNo:"Answered no",sumAbout:"About them",sumNotes:"Notes",
     notesLabel:"Anything to add?",notesPh:"When it started, medicines, allergies…",print:"Print",share:"Share",emergencySign:"Emergency warning sign",
-    size:"Text size",sizeNormal:"Normal",sizeLarge:"Large",sizeXL:"Extra large",dark:"Dark mode",aloudOn:"Read aloud is on.",
+    size:"Text size",sizeNormal:"Normal",sizeLarge:"Large",sizeXL:"Extra large",dark:"Dark mode",aloudOn:"Read aloud is on.",aloudFail:"The voice didn't start. Turn the volume up and Silent Mode off, then tap 🔊 twice. Closing and reopening the app can also help.",
     mic:"Speak your symptoms",listening:"Listening…",micFail:"The microphone didn't work here. You can use the microphone on your keyboard instead.",send:"Send",
     offline:"You're offline. The questions still work, but maps need internet.",
     install:"Use it without a signal",installText:"On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Add to Home screen or Install. Open it once while online, and the questions will then work without internet. AI reading and maps still need internet.",
@@ -1476,7 +1477,7 @@ const STR={
     sumTitle:"Resumen para su médico",sumHint:"Muéstrelo en la clínica o envíelo. No se envía nada a menos que usted lo comparta.",close:"Cerrar",copy:"Copiar",copied:"Copiado",sendFail:"Eso no funcionó aquí. Puede tomar una captura de pantalla o mostrar esta pantalla en la clínica.",
     smsEr:"Puede que necesite ayuda de inmediato. Por favor, llámame.",smsHelp:"No me siento bien. ¿Me ayudas a conseguir atención médica?",sumCheck:"Consulta de HomeTriage",sumTime:"Fecha y hora",sumWords:"En sus propias palabras",sumLevel:"HomeTriage sugirió",sumArea:"Tema",sumYes:"Respondió que sí",sumUnsure:"No sabe",sumNo:"Respondió que no",sumAbout:"Sobre la persona",sumNotes:"Notas",
     notesLabel:"¿Algo que agregar?",notesPh:"Cuándo empezó, medicinas, alergias…",print:"Imprimir",share:"Compartir",emergencySign:"Señal de emergencia",
-    size:"Tamaño del texto",sizeNormal:"Normal",sizeLarge:"Grande",sizeXL:"Muy grande",dark:"Modo oscuro",aloudOn:"La lectura en voz alta está activada.",
+    size:"Tamaño del texto",sizeNormal:"Normal",sizeLarge:"Grande",sizeXL:"Muy grande",dark:"Modo oscuro",aloudOn:"La lectura en voz alta está activada.",aloudFail:"La voz no empezó. Suba el volumen, desactive el modo Silencio y toque 🔊 dos veces. Cerrar y volver a abrir la aplicación también puede ayudar.",
     mic:"Diga sus síntomas",listening:"Escuchando…",micFail:"El micrófono no funcionó aquí. Puede usar el micrófono de su teclado.",send:"Enviar",
     offline:"No tiene conexión. Las preguntas funcionan, pero los mapas necesitan internet.",
     install:"Úselo sin conexión",installText:"En iPhone, abra esta página en Safari, toque Compartir y luego Agregar a pantalla de inicio. En Android, abra el menú del navegador y toque Agregar a pantalla de inicio o Instalar. Ábrala una vez con conexión y las preguntas funcionarán después sin internet. La lectura con IA y los mapas siguen necesitando internet.",
@@ -1515,7 +1516,7 @@ const STR={
     sumTitle:"Résumé pour votre médecin",sumHint:"Montrez-le à la clinique ou envoyez-le. Rien n'est envoyé sans votre accord.",close:"Fermer",copy:"Copier",copied:"Copié",
     sendFail:"Cela n’a pas fonctionné ici. Vous pouvez faire une capture d’écran ou montrer cet écran à la clinique.",abroad:"Si le 911 ne fonctionne pas là où vous êtes, appelez le numéro d’urgence local.",alsoNote:"Ce résultat ne porte que sur les questions auxquelles vous avez répondu. Vous avez aussi parlé d'autre chose. Voulez-vous le vérifier aussi ?",alsoCheck:"Vérifier :",you:"Vous",switched:"Je suis passé au français. Vous pouvez changer la langue dans les Réglages (⚙).",smsEr:"J'ai peut-être besoin d'aide tout de suite. Appelle-moi, s'il te plaît.",smsHelp:"Je ne me sens pas bien. Peux-tu m'aider à me faire soigner ?",sumCheck:"Bilan HomeTriage",sumTime:"Date et heure",sumWords:"Avec ses propres mots",sumLevel:"HomeTriage a suggéré",sumArea:"Sujet",sumYes:"A répondu oui",sumUnsure:"Ne sait pas",sumNo:"A répondu non",sumAbout:"À propos de la personne",sumNotes:"Notes",
     notesLabel:"Quelque chose à ajouter ?",notesPh:"Début des symptômes, médicaments, allergies…",print:"Imprimer",share:"Partager",emergencySign:"Signe d'urgence",
-    size:"Taille du texte",sizeNormal:"Normale",sizeLarge:"Grande",sizeXL:"Très grande",dark:"Mode sombre",aloudOn:"La lecture à voix haute est activée.",
+    size:"Taille du texte",sizeNormal:"Normale",sizeLarge:"Grande",sizeXL:"Très grande",dark:"Mode sombre",aloudOn:"La lecture à voix haute est activée.",aloudFail:"La voix n'a pas démarré. Montez le son, désactivez le mode Silence, puis touchez 🔊 deux fois. Fermer et rouvrir l'application peut aussi aider.",
     mic:"Dites vos symptômes",listening:"J'écoute…",micFail:"Le micro n'a pas fonctionné ici. Vous pouvez utiliser le micro de votre clavier.",send:"Envoyer",
     offline:"Vous êtes hors ligne. Les questions fonctionnent, mais les cartes ont besoin d'internet.",
     install:"Utiliser sans connexion",installText:"Sur iPhone, ouvrez cette page dans Safari, touchez Partager, puis Sur l'écran d'accueil. Sur Android, ouvrez le menu du navigateur et touchez Ajouter à l'écran d'accueil ou Installer. Ouvrez-la une fois en ligne, et les questions fonctionneront ensuite sans internet. La lecture par IA et les cartes ont toujours besoin d'internet.",
@@ -1544,13 +1545,59 @@ function speak(html,opts){
   const choices=(opts||[]).filter(o=>!o.says&&!o.quiet).map(o=>o.label.replace(/ \/ /g,', ')+'.');
   const parts=[text,...choices].filter(Boolean);
   if(!parts.length)return;
-  try{
-    const u=new SpeechSynthesisUtterance(parts.join(' '));
-    u.lang=LOCALE[LANG];u.rate=.95;
-    window.speechSynthesis.speak(u); // waits for the message before it
-  }catch(e){}
+  toRead.push({text:parts.join(' '),lang:LOCALE[LANG],tries:0});
+  if(!reading)readNext();
 }
-function hush(){try{window.speechSynthesis?.cancel();}catch(e){}}
+/* iPhones drop speech without any error in two cases: when the first speech on a page doesn't start from a tap,
+   and when speech starts right after a cancel. So only cancel what is playing, then wait a moment. */
+let toRead=[],reading=null,readTimer=0,hushedAt=-1e9,heard=false;
+function readNext(){
+  clearTimeout(readTimer);
+  reading=toRead.shift()||null;
+  if(!reading)return;
+  const r=reading,wait=hushedAt+250-performance.now();
+  if(wait>0)readTimer=setTimeout(()=>play(r),wait);else play(r);
+}
+function play(r){
+  const voice=window.speechSynthesis;
+  const u=r.u=new SpeechSynthesisUtterance(r.text); // kept on r, or Safari can lose its events
+  u.lang=r.lang;u.rate=.95;
+  u.onstart=()=>{if(r.u!==u||r!==reading)return;clearTimeout(readTimer);heard=true;voiceNote(false);};
+  u.onend=u.onerror=()=>{if(r.u===u&&r===reading)readNext();};
+  readTimer=setTimeout(()=>{ // it never started: try once more, then say so
+    if(!canRead){hush();return;}
+    r.u=null;stopVoice();
+    if(r.tries++){reading=null;toRead=[];voiceNote(true);}
+    else readTimer=setTimeout(()=>play(r),250);
+  },2500);
+  try{voice.speak(u);if(voice.paused)voice.resume();}catch(e){}
+}
+function stopVoice(){try{window.speechSynthesis.cancel();}catch(e){}hushedAt=performance.now();}
+function hush(){
+  const voice=window.speechSynthesis;
+  clearTimeout(readTimer);toRead=[];reading=null;
+  if(voice&&(voice.speaking||voice.pending))stopVoice();
+}
+function voiceNote(on){
+  const e=document.getElementById('voiceNote');
+  e.textContent=on?T('aloudFail'):'';e.classList.toggle('on',on);
+}
+/* Reads everything the app has said since the person's last answer. */
+function readLast(){
+  const all=[...stream.querySelectorAll('.msg')],mine=all.findLastIndex(m=>m.classList.contains('me'));
+  for(const m of all.slice(mine+1)){
+    const opts=[...m.querySelectorAll('.opt:enabled')].map(b=>({label:b.textContent,says:b.dataset.says,quiet:b.classList.contains('quiet')}));
+    speak(m.querySelector('.bubble').innerHTML,opts);
+  }
+}
+/* Read aloud was already on when the page opened: the first tap or key press is what lets an iPhone speak. */
+let canRead=false;
+function firstTouch(e){
+  if(canRead||e.target.closest?.('#aloudBtn'))return;
+  canRead=true;
+  if(READ_ALOUD&&!heard){hush();readLast();}
+}
+for(const type of ['touchend','click','keydown'])addEventListener(type,firstTouch,true);
 function bubbleUser(text){
   const m=document.createElement('div');m.className='msg me';
   m.innerHTML='<div class="av" role="img">🧑</div><div class="bubble"></div>';
@@ -2004,7 +2051,7 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
 
 /* ---------------------- dialogs ---------------------- */
 let cameFrom=null;
-function behindDialog(off){document.querySelectorAll('header,main,#offline').forEach(e=>{e.inert=off;});}
+function behindDialog(off){document.querySelectorAll('header,main,#offline,#voiceNote').forEach(e=>{e.inert=off;});}
 /* The phone's Back button or swipe closes an open screen, instead of leaving and losing the visit. */
 let ownBack=0;
 addEventListener('popstate',()=>{
@@ -2047,11 +2094,14 @@ function applyDisplay(){
   aloudBtn.setAttribute('aria-pressed',READ_ALOUD);
 }
 aloudBtn.onclick=()=>{
-  READ_ALOUD=!READ_ALOUD;hush();applyDisplay();savePrefs();
+  // On since the last visit but still silent: this tap is to hear it, not to turn it off.
+  const waiting=READ_ALOUD&&!heard&&!canRead;
+  if(!waiting)READ_ALOUD=!READ_ALOUD;
+  canRead=true;
+  hush();voiceNote(false);applyDisplay();savePrefs();
   if(!READ_ALOUD)return;
-  speak(T('aloudOn')); // iPhones only allow speech that starts from a tap
-  const last=[...stream.querySelectorAll('.msg.bot .bubble')].pop(); // then whatever is waiting for them
-  if(last)speak(last.innerHTML,[...last.querySelectorAll('.opt:enabled')].map(b=>({label:b.textContent,says:b.dataset.says,quiet:b.classList.contains('quiet')})));
+  if(!window.speechSynthesis){voiceNote(true);return;}
+  speak(T('aloudOn'));readLast(); // iPhones only allow speech that starts from a tap
 };
 
 /* ---------------------- settings ---------------------- */
@@ -2122,10 +2172,12 @@ document.getElementById('setSave').onclick=()=>{
   if(badPhone){phoneIn.focus();return;} // otherwise the call button would be missing when it is needed
   const changed=LANG!==document.getElementById('langSel').value;
   LANG=document.getElementById('langSel').value;
+  const aloudNow=!READ_ALOUD&&document.getElementById('aloudChk').checked;
   READ_ALOUD=document.getElementById('aloudChk').checked;
   DARK=document.getElementById('darkChk').checked;
   SIZE=document.getElementById('sizeSel').value;
-  hush();applyDisplay();savePrefs();
+  hush();voiceNote(false);applyDisplay();savePrefs();
+  if(aloudNow){speak(T('aloudOn'));if(!changed)readLast();}
   CONTACT.name=document.getElementById('cName').value.trim();
   CONTACT.phone=phone;
   const health=JSON.stringify(PROFILE);
