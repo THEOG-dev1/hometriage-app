@@ -95,6 +95,7 @@
   .card .reason{margin:6px 0 0;font-size:calc(13.8px*var(--fs));line-height:1.55}
   .card ul{margin:6px 0 0;padding-left:18px;font-size:calc(13.8px*var(--fs));line-height:1.6;color:var(--txt)}
   .card .why{font-size:calc(12.5px*var(--fs));color:var(--mut);margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
+  .abroad{font-size:calc(13px*var(--fs));color:var(--mut);margin:10px 0;text-align:center}
   .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:#dc2626;color:#fff;text-align:center;text-decoration:none;
     font-weight:800;font-size:calc(16px*var(--fs));padding:14px;border-radius:12px;margin-top:14px;box-shadow:0 6px 16px rgba(220,38,38,.32);transition:.15s}
   .callbtn:hover{background:#b91c1c;transform:translateY(-1px)}
@@ -1042,6 +1043,7 @@ const STR={
     askMedsChild:"Ask a doctor or pharmacist before giving a child any medicine.",askMedsPreg:"Ask a doctor or pharmacist before taking any medicine.",
     watchIntro:"Get medical help sooner if you notice:",againTitle:"Check again",againSelf:"Check again in 24 hours, or right away if anything changes.",againSoon:"If you haven't been seen in 12 hours, check again. Check right away if anything changes.",remind:"Add a reminder",remindTitle:"HomeTriage: check again",
     erYes:"You said yes to a warning sign that needs emergency care.",erAI:"Your description matched a potentially serious pattern.",
+    abroad:"If 911 doesn't work where you are, call your local emergency number.",
     erWhy:"This matched one of the app's emergency rules. You always tap the button yourself; the app never calls on its own.",
     resWhy:"This is guidance on how soon to get care, not a diagnosis.",
     call988:"Call 988 (crisis line)",text988:"Text 988",useButtons:"Got it. Please use the buttons above to answer.",
@@ -1082,6 +1084,7 @@ const STR={
     askMedsChild:"Pregunte a un médico o farmacéutico antes de darle cualquier medicina a un niño.",askMedsPreg:"Pregunte a un médico o farmacéutico antes de tomar cualquier medicina.",
     watchIntro:"Busque atención médica antes si nota:",againTitle:"Vuelva a revisar",againSelf:"Vuelva a revisar en 24 horas, o de inmediato si algo cambia.",againSoon:"Si no lo han atendido en 12 horas, vuelva a revisar. Hágalo de inmediato si algo cambia.",remind:"Agregar un recordatorio",remindTitle:"HomeTriage: volver a revisar",
     erYes:"Respondió que sí a una señal de alerta que necesita atención de emergencia.",erAI:"Su descripción coincide con algo que puede ser serio.",
+    abroad:"Si el 911 no funciona donde está, llame al número de emergencias local.",
     erWhy:"Esto coincide con una de las reglas de emergencia de la aplicación. Usted siempre toca el botón; la aplicación nunca llama por su cuenta.",
     resWhy:"Esto es una orientación sobre qué tan pronto buscar atención, no un diagnóstico.",
     call988:"Llamar al 988 (línea de crisis)",text988:"Mensaje al 988",useButtons:"Entendido. Use los botones de arriba para responder.",
@@ -1125,7 +1128,7 @@ const STR={
     resWhy:"Ceci vous aide à savoir quand consulter ; ce n'est pas un diagnostic.",
     call988:"Appeler le 988 (ligne de crise)",text988:"Texto au 988",useButtons:"Compris. Utilisez les boutons ci-dessus pour répondre.",
     sumTitle:"Résumé pour votre médecin",sumHint:"Montrez-le à la clinique ou envoyez-le. Rien n'est envoyé sans votre accord.",close:"Fermer",copy:"Copier",copied:"Copié",
-    sendFail:"Cela n’a pas fonctionné ici. Vous pouvez faire une capture d’écran ou montrer cet écran à la clinique.",smsEr:"J'ai peut-être besoin d'aide tout de suite. Appelle-moi, s'il te plaît.",smsHelp:"Je ne me sens pas bien. Peux-tu m'aider à me faire soigner ?",sumCheck:"Bilan HomeTriage",sumTime:"Date et heure",sumWords:"Avec ses propres mots",sumLevel:"HomeTriage a suggéré",sumArea:"Sujet",sumYes:"A répondu oui",sumUnsure:"Ne sait pas",sumNo:"A répondu non",sumAbout:"À propos de la personne",sumNotes:"Notes",
+    sendFail:"Cela n’a pas fonctionné ici. Vous pouvez faire une capture d’écran ou montrer cet écran à la clinique.",abroad:"Si le 911 ne fonctionne pas là où vous êtes, appelez le numéro d’urgence local.",smsEr:"J'ai peut-être besoin d'aide tout de suite. Appelle-moi, s'il te plaît.",smsHelp:"Je ne me sens pas bien. Peux-tu m'aider à me faire soigner ?",sumCheck:"Bilan HomeTriage",sumTime:"Date et heure",sumWords:"Avec ses propres mots",sumLevel:"HomeTriage a suggéré",sumArea:"Sujet",sumYes:"A répondu oui",sumUnsure:"Ne sait pas",sumNo:"A répondu non",sumAbout:"À propos de la personne",sumNotes:"Notes",
     notesLabel:"Quelque chose à ajouter ?",notesPh:"Début des symptômes, médicaments, allergies…",print:"Imprimer",share:"Partager",emergencySign:"Signe d'urgence",
     size:"Taille du texte",sizeNormal:"Normale",sizeLarge:"Grande",sizeXL:"Très grande",dark:"Mode sombre",aloudOn:"La lecture à voix haute est activée.",
     mic:"Dites vos symptômes",listening:"J'écoute…",micFail:"Le micro n'a pas fonctionné ici. Vous pouvez utiliser le micro de votre clavier.",send:"Envoyer",
@@ -1420,7 +1423,7 @@ async function showEmergency(why,selfHarm){
   moves++;state.phase="done";state.result='er911';lockOptions();clearRestart();
   input.blur(); // Closes the phone's keyboard, so the call button is on screen.
   const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span>'
-    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')
+    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')+'<p class="abroad">'+T('abroad')+'</p>'
     +'<h2>'+T('headEr')+'</h2><p class="reason">'+why+'</p>'
     +caregiverHTML()+findCareHTML('er')+summaryButtonHTML()
     +'<div class="why">'+T('erWhy')+'</div></div>';

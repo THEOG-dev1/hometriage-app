@@ -128,6 +128,7 @@ test('an emergency after a result cannot be undone with the old button', async (
   await expect(page.locator('.restart')).toHaveCount(2);
   await type(page, 'chest pain');
   await expect(page.locator('.card a.callbtn[href="tel:911"]')).toBeVisible();
+  await expect(page.locator('.card .abroad')).toContainText('local emergency number');
   await expect(page.locator('.restart')).toHaveCount(1);
   await expect(page.locator('.restart')).toContainText('Start over');
 });
