@@ -642,6 +642,46 @@ mi papa esta tirado en el piso y no responde
 se metio demasiada droga
 creo que le esta dando un derrame
 le esta dando un infarto
+Mi padre dice que tiene un peso encima del pecho
+Mi esposa tiene el pecho apretado y el dolor le llega a la mandíbula
+Se frota el pecho y está sudando frío
+Papá está jadeando y tiene los labios grises
+Mi hija solo puede decir una palabra a la vez de lo agitada que está
+Mamá amaneció con un lado de la cara colgando
+El abuelo de repente no encuentra las palabras
+Mi marido no puede sostener el vaso de repente
+Está hablando pero no tiene sentido lo que dice
+Mi madre no puede sonreír parejo
+Dice que es el dolor de cabeza más fuerte que ha tenido
+La cortada de la pierna sigue sangrando y empapa las vendas
+Mi hermana me dijo que tiene un plan para quitarse la vida
+Mi hija se está cortando los brazos
+Mi amigo se despidió por mensaje y dice que nadie lo va a extrañar
+Mi hijo dice que quisiera estar muerto
+Encontré a mi compañero desmayado y no lo puedo despertar
+La abuela casi no reacciona
+Se desplomó en la silla y no contesta
+Mi niña tiene un ataque y se le fueron los ojos para atrás
+Se cayó y empezó a sacudirse y ahora está flojito
+Mi hijo comió cacahuates y se le está hinchando la cara
+Después de la picadura siente que se le cierra la garganta
+Tiene la lengua tan hinchada que no puede hablar
+Mi esposo saca sangre cuando tose
+Papá devolvió algo con sangre
+Mi hija tiene fiebre alta y grita cuando le muevo el cuello
+Mi hijo tiene fiebre y no puede pegar la barbilla al pecho
+Mi niño agarró las medicinas y se tragó varias pastillas
+Mi hermano se tomó todo el frasco de Tylenol
+Mi hijo tomó cloro por accidente
+Mi novia mezcló pastillas con alcohol y no despierta
+Está inconsciente pero respira
+Papá se desplomó en la cocina
+Mi esposo dejó de respirar y está morado
+Se está atragantando con comida
+Se le atoró un hueso en la garganta y no puede respirar
+Mi papá se puso pálido y se agarra el pecho
+No logro despertar a mi mamá
+Mi hijo quiere hacerse daño
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
