@@ -99,6 +99,19 @@ test('a mild cough ends in self-care, with a summary to share', async ({ page })
   await expect(page.locator('#sumView b')).toHaveCount(0);
 });
 
+test('the result says which answers led to it', async ({ page }) => {
+  await page.goto('/');
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await type(page, 'I have a cough');
+  await answer(page, /^Yes$/);
+  await answer(page, /^No$/);
+  await answer(page, /^Not sure$/);
+  const card = page.locator('.card');
+  await expect(card).toContainText('You said yes to: Do you have a fever over 103°F');
+  await expect(card).toContainText("You weren't sure about: Do you have a condition like asthma");
+  await expect(card).not.toContainText('short of breath even at rest');
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
