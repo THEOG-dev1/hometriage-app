@@ -367,7 +367,7 @@ const RULES = [
     id: 'self-harm',
     phrases: {
       en: ['suicidal', 'suicide', 'kill myself', 'kill himself', 'kill herself', 'kill themselves', 'kill themself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die', 'want to be dead', 'dont want to be alive', 'dont want to live', 'to end it all', 'gonna end it all', 'better off dead', 'want to end it', 'ending it all', 'dont want to be here anymore', 'wish i was dead', 'wish i were dead', 'better off without me', 'cut myself on purpose', 'no reason to live', 'cant go on anymore', 'cant go on living', 'isnt worth living', 'is not worth living', 'not worth living', 'wants to die', 'wanting to die', 'unalive', 'offing myself', 'to off myself', 'gonna off myself', 'dont wanna live', 'dont wanna be alive', 'dont wanna be here anymore', 'wish i wasnt alive', 'miss me if i died', 'miss me if i was gone', 'been cutting myself', 'done with life', 'end it tonight', 'end it today', 'use it on myself', 'want it to be over', 'shoot myself', 'hang myself', 'jump off a bridge', 'dont want to wake up tomorrow', 'dont want to wake up anymore', 'no point in living', 'no point living'],
-      es: ['suicid', 'se quiere morir', 'quiere morirse', 'quiere hacerse dano', 'quiero lastimarme', 'mejor estaria muerto', 'mejor estaria muerta', 'matarme', 'me quiero matar', 'me voy a matar', 'no quiero vivir', 'no quiero seguir viviendo', 'quitarme la vida', 'quitarse la vida', 'quiere matarse', 'se quiere matar', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir', 'acabar con todo', 'quitar la vida', 'no aguanto vivir', 'corto las venas', 'cortarme las venas', 'cortarse las venas', 'me corto a proposito', 'estuviera muerta', 'estuviera muerto', 'sentido a la vida', 'quisiera no despertar', 'no quiero volver a despertar'],
+      es: ['suicid', 'se quiere morir', 'quiere morirse', 'quiere hacerse dano', 'quiero lastimarme', 'mejor estaria muerto', 'mejor estaria muerta', 'matarme', 'me quiero matar', 'me voy a matar', 'no quiero vivir', 'no quiero seguir viviendo', 'quitarme la vida', 'quitarse la vida', 'quiere matarse', 'se quiere matar', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir', 'acabar con todo', 'quitar la vida', 'no aguanto vivir', 'corto las venas', 'cortarme las venas', 'cortarse las venas', 'me corto a proposito', 'estuviera muerta', 'estuviera muerto', 'sentido a la vida', 'quisiera no despertar', 'no quiero volver a despertar', 'ya no quiero estar aqui'],
     },
     message: {
       en: 'You deserve immediate support. In the US call or text 988.',
@@ -411,7 +411,7 @@ const RULES = [
     id: 'stiff-neck',
     phrases: {
       en: ['stiff neck', 'neck stiffness', 'neck is stiff', 'neck stiff', 'neck wont bend', 'cant bend neck', 'touch his chin to his chest', 'touch her chin to her chest', 'touch my chin to my chest'],
-      es: ['cuello rigido', 'rigidez en el cuello', 'rigidez de cuello', 'cuello tieso', 'cuello duro', 'puede doblar el cuello', 'puede mover el cuello', 'puedo mover el cuello'],
+      es: ['cuello rigido', 'rigidez en el cuello', 'rigidez de cuello', 'cuello tieso', 'cuello duro', 'puede doblar el cuello', 'puede mover el cuello', 'puedo mover el cuello', 'nuca tiesa', 'nuca rigida', 'nuca dura'],
     },
     message: {
       en: 'Fever with a stiff neck can signal meningitis.',
@@ -458,6 +458,7 @@ const PAIRS = {
     ['band', 'chest', 2],
   ],
   breathing: [
+    ['hunden|hunde', 'costillas|costilla|pecho', 2],
     ['lungs', 'closing|collapsing|filling', 4],
     ['he|she|baby|they|mom|dad', 'turning purple|turning blue|turned purple|turned blue|going purple|going blue', 1],
     ['respira*', 'dificultad|trabajo', 2],
@@ -467,6 +468,9 @@ const PAIRS = {
     ['puedo|puede', 'jalar|aire', 0],
   ],
   stroke: [
+    ['repente', 'no puede mover|no puedo mover|no puede levantar|no puedo levantar', 2],
+    ['no puede', 'levantar brazo izquierdo|levantar brazo derecho|mover brazo izquierdo|mover brazo derecho|mover pierna izquierda|mover pierna derecha', 1],
+    ['trabo|traba|enreda|enredo', 'lengua', 1],
     ['he|she|mom|dad|grandma|grandpa|mother|father|husband|wife', 'isnt making sense|isnt making any sense|not making sense|not making any sense', 1],
     ['cant|wont|unable', 'move one arm|move one side|move one leg|lift one arm', 1],
     ['face|smile', 'lopsided|uneven', 2],
@@ -487,6 +491,7 @@ const PAIRS = {
     ['want|wanna|gonna|might', 'kms', 1],
   ],
   'severe-headache': [
+    ['exploto|estallo', 'dolor de cabeza|dolor cabeza', 2],
     ['head pain|headache', 'lightning', 5],
     ['headache', 'out of nowhere', 1],
     ['cabeza', 'fuerte de mi vida|fuerte de vida', 1],
@@ -496,6 +501,8 @@ const PAIRS = {
     ['cabeza', 'repente', 4],
   ],
   'severe-bleeding': [
+    ['sangra|sangrando|sangre', 'chorros|chorro|borbotones', 2],
+    ['no para|no deja', 'sale sangre|salir sangre|salirle sangre|salirme sangre|echar sangre', 2],
     ['wont|cant', 'quit bleeding|stop bleeding', 0],
     ['sliced|slit', 'wrist*|artery', 1],
     ['bleeding', 'is bad|bad', 0],
@@ -507,6 +514,7 @@ const PAIRS = {
     ['cut|corto', 'artery|arteria', 1],
   ],
   'loss-of-consciousness': [
+    ['temblando|tiembla|sacude|sacudiendo', 'no contesta|no responde|no reacciona', 4],
     ['lost|losing|perdio|perdi', 'consciousness|conciencia|conocimiento', 1],
   ],
   anaphylaxis: [
@@ -529,6 +537,8 @@ const PAIRS = {
     ['bone', 'sticking|poking', 1],
   ],
   'poisoning-overdose': [
+    ['bebio|bebi|trago|trague', 'liquido para limpiar|liquido de limpiar|liquido de limpieza|producto de limpieza', 1],
+    ['metio|meti|tomo|consumio', 'demasiada droga|mucha droga|demasiadas drogas|muchas drogas', 1],
     ['too much|too many', 'oxy*|insulin|percocet|vicodin|xanax|sleeping pills', 0],
     ['bleach', 'ammonia', 2],
     ['all', 'pills at once', 2],
