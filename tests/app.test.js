@@ -65,3 +65,10 @@ test('every file saved for offline use exists', () => {
   const { icons } = JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
   for (const { src } of icons) assert.ok(existsSync(join(root, src)), src);
 });
+
+test('Spanish keeps the emergency room and urgent care apart', () => {
+  // "Urgencias" can mean either one, so the app never uses it alone.
+  for (const text of [...Object.values(STR.es), ...Object.values(ES)]) {
+    assert.doesNotMatch(text, /\burgencias\b/i, text);
+  }
+});
