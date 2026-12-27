@@ -47,6 +47,19 @@ for (const text of ['my chest hurts', 'I can’t breathe', 'no puedo respirar'])
   });
 }
 
+for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 380 }, { width: 844, height: 390 }]) {
+  test(`both 911 buttons are on screen at ${viewport.width}x${viewport.height} with the largest text`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'en', size: '1.5' })));
+    await open(page);
+    expect(await widthFits(page)).toBe(true);
+    await expect(page.locator('.call911')).toBeInViewport({ ratio: 1 });
+    await type(page, 'chest pain');
+    await expect(page.locator('.card .callbtn')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#input')).not.toBeFocused();
+  });
+}
+
 test('thoughts of self-harm show 988 as well', async ({ page }) => {
   await open(page);
   await answer(page, 'Mental health');
