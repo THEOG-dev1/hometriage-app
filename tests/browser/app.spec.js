@@ -557,3 +557,13 @@ test('"je n’arrive pas à respirer" opens the 911 screen in French', async ({ 
   await type(page, 'je n’arrive pas à respirer');
   await expect(page.locator('.card a.callbtn[href="tel:911"]')).toBeInViewport({ ratio: 1 });
 });
+
+test('the package demo shows the result as someone types', async ({ page }) => {
+  await page.goto('/packages/emergency-red-flags/demo.html');
+  const result = page.locator('#result');
+  await expect(result).toContainText('"breathing"');
+  await page.fill('#text', 'I have a mild cough');
+  await expect(result).toContainText('"emergency": false');
+  await page.evaluate(axe);
+  expect(await page.evaluate(() => window.axe.run().then((r) => r.violations.map((v) => v.id)))).toEqual([]);
+});
