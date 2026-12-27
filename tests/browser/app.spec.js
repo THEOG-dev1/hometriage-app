@@ -23,6 +23,7 @@ const type = async (page, text) => {
 };
 // Answers the question on screen, then waits until the app has moved on.
 const answer = async (page, name) => {
+  await expect(option(page, name)).toBeVisible();
   const before = await page.locator('.opt').count();
   await option(page, name).tap();
   await expect.poll(async () => (await page.locator('.opt').count()) > before
@@ -455,6 +456,73 @@ test('a second problem in the description gets its own check', async ({ page }) 
   }
   await expect(page.locator('.card')).toHaveCount(2);
   await expect(option(page, 'Check:')).toHaveCount(0);
+});
+
+test('every category button starts its own questions', async ({ page }) => {
+  await open(page);
+  const start = { 'Physical pain or injury': 'injury', 'Muscle, joint or back': 'musculoskeletal', 'Mental health': 'mentalHealth', 'Cough or cold': 'respiratory', 'Stomach or nausea': 'gi' };
+  const more = { Headache: 'head', 'Skin / rash / wound': 'skin', 'Eyes / vision': 'eye', 'Ear / hearing': 'ear', 'Tooth / mouth': 'dental', Allergies: 'allergy', 'Dizziness / faint': 'dizziness', 'Urinary / burning': 'urinary', 'Just feel unwell': 'general' };
+  // Taps every button that is on screen, one after the other, each time as a new visit.
+  const tapAll = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.opt:enabled')]
+    .map((button) => {
+      window.eval('newVisit()');
+      button.disabled = false;
+      button.click();
+      return [button.textContent, window.eval('state.cluster')];
+    }).filter(([, cluster]) => cluster)));
+  expect(await tapAll()).toEqual(start);
+  await page.reload();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await type(page, 'something odd');
+  await expect(option(page, 'Just feel unwell')).toBeVisible();
+  expect(await tapAll()).toEqual({ ...start, ...more });
+});
+
+test('a health condition makes a result more urgent, and the summary lists it', async ({ page }) => {
+  await open(page);
+  await page.tap('#setBtn');
+  await page.fill('#ageIn', '70');
+  await page.check('#condBox input[value="heart"]');
+  await page.tap('#setSave');
+  await type(page, 'I feel dizzy');
+  for (let i = 0; i < 4 && !(await page.locator('.card').count()); i++) await answer(page, /^No$/);
+  await expect(page.locator('.card')).toContainText('Seek urgent care today');
+  await expect(page.locator('.card')).toContainText('Your age or health conditions');
+  await page.getByRole('button', { name: 'Summary for my doctor' }).tap();
+  await expect(page.locator('#sumView')).toContainText('Age: 70');
+  await expect(page.locator('#sumView')).toContainText('Heart condition');
+});
+
+test('voice typing adds to what is written, and nothing is sent until the person sends it', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.SpeechRecognition = class {
+      start() { window.mic = this; }
+      stop() { this.onend(); }
+    };
+  });
+  await open(page);
+  await page.fill('#input', 'Since Monday');
+  await page.tap('#micBtn');
+  await expect(page.locator('#micBtn')).toHaveClass(/rec/);
+  await page.evaluate(() => window.mic.onresult({ results: [[{ transcript: 'I have a ' }], [{ transcript: 'cough' }]] }));
+  await expect(page.locator('#input')).toHaveValue('Since Monday I have a cough');
+  await page.tap('#micBtn');
+  await expect(page.locator('#micBtn')).not.toHaveClass(/rec/);
+  await expect(page.locator('.msg.me')).toHaveCount(0);
+  await page.evaluate(() => window.mic.onerror({ error: 'not-allowed' }));
+  await expect(page.locator('.msg.bot').last()).toContainText(/microphone/i);
+});
+
+test('Enter sends, and Shift+Enter starts a new line', async ({ page }) => {
+  await open(page);
+  await page.focus('#input');
+  await page.keyboard.type('I have');
+  await page.keyboard.press('Shift+Enter');
+  await page.keyboard.type('a cough');
+  await expect(page.locator('.msg.me')).toHaveCount(0);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.msg.me')).toHaveCount(1);
+  await expect(option(page, /^No$/)).toBeVisible();
 });
 
 test('the AI also reads what is typed in the middle of the questions', async ({ page }) => {
