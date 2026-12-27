@@ -483,3 +483,13 @@ for (const dark of [false, true]) {
     await audit('911');
   });
 }
+
+test('the package demo shows the result as someone types', async ({ page }) => {
+  await page.goto('/packages/emergency-red-flags/demo.html');
+  const result = page.locator('#result');
+  await expect(result).toContainText('"breathing"');
+  await page.fill('#text', 'I have a mild cough');
+  await expect(result).toContainText('"emergency": false');
+  await page.evaluate(axe);
+  expect(await page.evaluate(() => window.axe.run().then((r) => r.violations.map((v) => v.id)))).toEqual([]);
+});
