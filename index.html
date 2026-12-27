@@ -197,7 +197,7 @@ if(self===top&&/^https?:$/.test(location.protocol)){
 </head>
 <body>
 <header>
-  <div class="logo">✚</div>
+  <div class="logo" aria-hidden="true">✚</div>
   <div>
     <h1>HomeTriage</h1>
     <p id="tagline">Know how soon to get care</p>
@@ -1219,7 +1219,7 @@ fr:`HomeTriage n'est pas un service soumis à la loi HIPAA, ni un dispositif mé
 
 /* ---------------------- tiny i18n for the app frame ---------------------- */
 const STR={
-  en:{tagline:"Know how soon to get care",keyword:"keyword mode",ai:"AI reading on",
+  en:{you:"You",tagline:"Know how soon to get care",keyword:"keyword mode",ai:"AI reading on",
     settings:"Settings",setHint:"Language, text size, read aloud and dark mode are remembered on this device. Everything else is cleared when you close the app.",
     language:"Language",aloud:"Read aloud",contact:"Trusted contact",
     contactHint:"Save someone you trust. On urgent results you can call or text them in one tap.",
@@ -1261,7 +1261,7 @@ const STR={
     qsCare:"Find care near me",carePrompt:"What are you looking for? Maps will open and may ask for your location. If this is an emergency, call 911.",findPharm:"Nearest pharmacy",sumNote:"Note: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a doctor or nurse.",
     phoneErr:"Enter a phone number with at least 7 digits, or clear both boxes.",callContact:"Call my contact",phName:"e.g. Mom, Grandpa, Janet",phPhone:"e.g. 5551234567",phAge:"e.g. 41",
     c_immune:"Weakened immune system",c_lung:"Asthma / COPD",c_heart:"Heart condition",c_diabetes:"Diabetes",c_pregnant:"Pregnant"},
-  es:{tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
+  es:{you:"Usted",tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
     settings:"Ajustes",setHint:"El idioma, el tamaño del texto, la lectura en voz alta y el modo oscuro se recuerdan en este dispositivo. Todo lo demás se borra cuando cierra la aplicación.",
     language:"Idioma",aloud:"Leer en voz alta",contact:"Contacto de confianza",
     contactHint:"Guarde a alguien de confianza. En resultados urgentes puede llamar o enviar un mensaje con un toque.",
@@ -1333,7 +1333,7 @@ const STR={
     resWhy:"Ceci vous aide à savoir quand consulter ; ce n'est pas un diagnostic.",
     call988:"Appeler le 988 (ligne de crise)",text988:"Texto au 988",useButtons:"Je n'ai pas pu lire cela comme une réponse. Utilisez les boutons ci-dessus. Si c'est peut-être une urgence, appelez le 911 maintenant.",
     sumTitle:"Résumé pour votre médecin",sumHint:"Montrez-le à la clinique ou envoyez-le. Rien n'est envoyé sans votre accord.",close:"Fermer",copy:"Copier",copied:"Copié",
-    sendFail:"Cela n’a pas fonctionné ici. Vous pouvez faire une capture d’écran ou montrer cet écran à la clinique.",abroad:"Si le 911 ne fonctionne pas là où vous êtes, appelez le numéro d’urgence local.",alsoNote:"Ce résultat ne porte que sur les questions auxquelles vous avez répondu. Vous avez aussi parlé d'autre chose. Voulez-vous le vérifier aussi ?",alsoCheck:"Vérifier :",smsEr:"J'ai peut-être besoin d'aide tout de suite. Appelle-moi, s'il te plaît.",smsHelp:"Je ne me sens pas bien. Peux-tu m'aider à me faire soigner ?",sumCheck:"Bilan HomeTriage",sumTime:"Date et heure",sumWords:"Avec ses propres mots",sumLevel:"HomeTriage a suggéré",sumArea:"Sujet",sumYes:"A répondu oui",sumUnsure:"Ne sait pas",sumNo:"A répondu non",sumAbout:"À propos de la personne",sumNotes:"Notes",
+    sendFail:"Cela n’a pas fonctionné ici. Vous pouvez faire une capture d’écran ou montrer cet écran à la clinique.",abroad:"Si le 911 ne fonctionne pas là où vous êtes, appelez le numéro d’urgence local.",alsoNote:"Ce résultat ne porte que sur les questions auxquelles vous avez répondu. Vous avez aussi parlé d'autre chose. Voulez-vous le vérifier aussi ?",alsoCheck:"Vérifier :",you:"Vous",smsEr:"J'ai peut-être besoin d'aide tout de suite. Appelle-moi, s'il te plaît.",smsHelp:"Je ne me sens pas bien. Peux-tu m'aider à me faire soigner ?",sumCheck:"Bilan HomeTriage",sumTime:"Date et heure",sumWords:"Avec ses propres mots",sumLevel:"HomeTriage a suggéré",sumArea:"Sujet",sumYes:"A répondu oui",sumUnsure:"Ne sait pas",sumNo:"A répondu non",sumAbout:"À propos de la personne",sumNotes:"Notes",
     notesLabel:"Quelque chose à ajouter ?",notesPh:"Début des symptômes, médicaments, allergies…",print:"Imprimer",share:"Partager",emergencySign:"Signe d'urgence",
     size:"Taille du texte",sizeNormal:"Normale",sizeLarge:"Grande",sizeXL:"Très grande",dark:"Mode sombre",aloudOn:"La lecture à voix haute est activée.",
     mic:"Dites vos symptômes",listening:"J'écoute…",micFail:"Le micro n'a pas fonctionné ici. Vous pouvez utiliser le micro de votre clavier.",send:"Envoyer",
@@ -1373,15 +1373,16 @@ function speak(html,opts){
 function hush(){try{window.speechSynthesis?.cancel();}catch(e){}}
 function bubbleUser(text){
   const m=document.createElement('div');m.className='msg me';
-  m.innerHTML='<div class="av">🧑</div><div class="bubble"></div>';
+  m.innerHTML='<div class="av" role="img">🧑</div><div class="bubble"></div>';
+  m.querySelector('.av').ariaLabel=T('you');
   m.querySelector('.bubble').textContent=text;stream.appendChild(m);scroll();
 }
 function bubbleBot(html,opts){
   const m=document.createElement('div');m.className='msg bot';
-  m.innerHTML='<div class="av">✚</div><div class="bubble"></div>';
+  m.innerHTML='<div class="av" role="img" aria-label="HomeTriage">✚</div><div class="bubble"></div>';
   m.querySelector('.bubble').innerHTML=html;
   if(opts&&opts.length){
-    const wrap=document.createElement('div');wrap.className='opts';
+    const wrap=document.createElement('div');wrap.className='opts';wrap.setAttribute('role','group');
     opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o.quiet?' quiet':'');b.textContent=o.label;b.dataset.says=o.says||'';
       b.pick=typed=>{hush();if(!o.keepOpen){moves++;lockOptions();b.classList.add('picked');}o.onClick(typed);};
       b.onclick=()=>b.pick(false);wrap.appendChild(b);});
@@ -1390,14 +1391,21 @@ function bubbleBot(html,opts){
   stream.appendChild(m);scroll();
   // Show a result, and any message taller than the screen, from its top.
   if(m.querySelector('.card')||m.offsetHeight>stream.clientHeight)m.scrollIntoView({block:'start'});
-  speak(html,opts);return m;
+  keepPlace(m);speak(html,opts);return m;
+}
+/* The tapped button is switched off, which would send a screen reader or keyboard back to the top of the page.
+   Go to the new answers or result instead, but not onto a button, so a second press can't choose something. */
+function keepPlace(m){
+  const next=m.querySelector('.card .tier, .opts');
+  if(!moves||!next||document.activeElement!==document.body)return;
+  next.tabIndex=-1;next.focus({preventScroll:true});
 }
 /* An answered question can't be answered twice. */
 function lockOptions(){stream.querySelectorAll('.opt').forEach(b=>{b.disabled=true;});}
 function esc(s){const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML.replace(/"/g,'&quot;');}
 function showTyping(){
   const m=document.createElement('div');m.className='msg bot';
-  m.innerHTML='<div class="av">✚</div><div class="bubble"><span class="typing"><span></span><span></span><span></span></span></div>';
+  m.innerHTML='<div class="av" aria-hidden="true">✚</div><div class="bubble"><span class="typing"><span></span><span></span><span></span></span></div>';
   stream.appendChild(m);scroll();return m;
 }
 
@@ -1641,7 +1649,7 @@ function findCareHTML(mode){
 
 function showEmergency(why,selfHarm){
   moves++;state.phase="done";state.result='er911';lockOptions();clearRestart();
-  input.blur(); // Closes the phone's keyboard, so the call button is on screen.
+  document.activeElement?.blur(); // Closes the phone's keyboard, so the call button is on screen.
   const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span>'
     +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')+'<p class="abroad">'+T('abroad')+'</p>'
     +'<h2>'+T('headEr')+'</h2><p class="reason">'+why+'</p>'
