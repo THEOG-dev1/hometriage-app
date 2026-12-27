@@ -937,10 +937,11 @@ function refreshBadge(){
 /* Cluster text in the chosen language. */
 function tr(text){return LANG==='es'?(ES[text]||text):text;}
 /* say(): typing indicator -> delay -> render */
-async function say(html,opts){
+async function say(html,opts,stale){
   const s=state,t=showTyping();
   await delay(420+Math.random()*200);
   t.remove();
+  if(stale&&stale())return;
   if(opts&&(state!==s||s.phase==='done'))return; // an emergency or a new check came up while this question was loading
   return bubbleBot(html,opts);
 }
@@ -968,8 +969,8 @@ async function start(){
   const s=state=freshState();stream.innerHTML='';
   hush();
   const busy=()=>state!==s||s.words.length>0; // they are already typing, so the greeting gets out of the way
-  await say(T('greeting'));if(busy())return;
-  await say(T('disclaimer'));if(busy())return;
+  await say(T('greeting'),null,busy);if(busy())return;
+  await say(T('disclaimer'),null,busy);if(busy())return;
   bubbleBot("", quickStarts());
   stream.scrollTop=0; // keep the greeting in view
 }
