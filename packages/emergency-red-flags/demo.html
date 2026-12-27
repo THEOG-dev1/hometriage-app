@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try emergency-red-flags</title>
+<meta name="description" content="Type a message and see what the emergency-red-flags package returns.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  label { display: block; font-weight: 600; margin: 20px 0 6px; }
+  textarea, select { font: inherit; box-sizing: border-box; padding: 10px; border: 1px solid GrayText; border-radius: 8px; }
+  textarea { width: 100%; min-height: 84px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; padding: 14px; border: 1px solid GrayText; border-radius: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Try emergency-red-flags</h1>
+  <p>For developers testing the package. <strong>If this may be a real emergency, call 911.</strong> Nothing you type leaves this page.</p>
+  <label for="text">Message</label>
+  <textarea id="text">my chest hurts and I can’t breathe</textarea>
+  <label for="lang">Language of the messages</label>
+  <select id="lang"><option value="en">English</option><option value="es">Español</option></select>
+  <p id="resultLabel" style="font-weight:600;margin-bottom:6px">Result of <code>checkEmergency(text, { lang })</code></p>
+  <pre id="result" role="status" aria-labelledby="resultLabel"></pre>
+  <p><code>emergency: false</code> never means safe. It only means that no listed phrase was found.</p>
+  <p><a href="https://github.com/THEOG-dev1/hometriage-app/tree/main/packages/emergency-red-flags">How to use it</a></p>
+</main>
+<script type="module">
+  import { checkEmergency } from './index.js';
+  const [text, lang, result] = ['text', 'lang', 'result'].map((id) => document.getElementById(id));
+  const show = () => { result.textContent = JSON.stringify(checkEmergency(text.value, { lang: lang.value }), null, 2); };
+  text.addEventListener('input', show);
+  lang.addEventListener('change', show);
+  show();
+</script>
+</body>
+</html>
