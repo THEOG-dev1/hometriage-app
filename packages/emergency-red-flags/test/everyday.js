@@ -266,6 +266,88 @@ my side is weak from planks
 I took my pills at once with water
 my ankle is turning blue
 headache and my nose started running out of nowhere
+I have a cold and a runny nose
+my kid has pink eye
+I ate something bad and have the runs
+my stomach is upset after dinner
+I threw up once this morning
+throwing up from a stomach bug
+my heart was broken last month
+this homework is killing me
+my back is killing me
+I could kill for a coffee
+my period is heavy this month
+I've been bleeding for 5 days, my period
+spotting between periods
+I bruise easily
+my chest is congested
+tight hamstring
+my jeans are too tight around my stomach
+I have a tight neck
+pressure in my ears on the plane
+sinus pressure and headache
+worst cold ever
+worst sore throat ever
+the worst part is the itching
+I can't stop sneezing
+I can't stop coughing at night
+hard to swallow because of a sore throat
+it's hard to sleep
+I can't smell anything
+can't taste food
+my face is breaking out
+my face is red from the sun
+numb gums after the dentist
+my hand tingles after sleeping on it
+my leg cramps at night
+I sprained my wrist
+I dropped a box on my foot
+I stubbed my toe
+I burned my hand on the stove a little
+razor burn
+swollen lymph node
+my gums are swollen
+swollen feet after a flight
+puffy eyes
+my lip has a cold sore
+canker sore on my tongue
+I take blood pressure medicine
+my blood sugar is a bit high
+I need a refill of my pills
+I forgot to take my pills
+I took my vitamins twice
+can I take two allergy pills
+I'm depressed since my breakup
+I feel anxious about a test
+I cry a lot lately
+I feel hopeless about my job
+I'm overwhelmed
+my dad had a stroke years ago and I have a headache
+asthma acting up a little
+I'm out of shape and get winded on stairs
+I snore a lot
+I have a hangover
+I drank too much last night
+my ear is bleeding a little after a q-tip
+hemorrhoids
+UTI symptoms
+yeast infection
+hot flashes
+night sweats
+I lost weight
+I gained weight
+my hair is falling out
+poison ivy rash
+I touched poison ivy
+spider bite that itches
+cat scratch
+dog bite that is healing
+dry cough for two weeks
+I pulled a muscle in my chest at the gym
+I'm short of time so quick question about acne
+my baby sister has a rash
+I choked up during a movie
+choked on water earlier but fine now
 
 me duele la cabeza
 tengo catarro
