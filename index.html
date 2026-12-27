@@ -3,9 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="HomeTriage">
+<meta name="theme-color" content="#2563eb">
 <title>HomeTriage — by Can't Kill Spencer</title>
 <style>
   :root{
+    --fs:1;
     --bg:#eef3f9; --panel:#ffffff; --panel2:#f3f6fb; --line:#e2e8f2;
     --txt:#16243a; --mut:#64748b; --accent:#2563eb; --accentDk:#1d4ed8;
     --green:#15803d; --greenBg:#e9f7ee; --greenLn:#bfe6cd;
@@ -28,67 +34,67 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column}
-  header{padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:11px;box-shadow:0 1px 2px rgba(22,36,58,.04)}
+  header{--fs:1;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:11px;box-shadow:0 1px 2px rgba(22,36,58,.04)}
   .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#0ea5e9);
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.28)}
-  header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
-  header p{margin:1px 0 0;font-size:12px;color:var(--mut)}
-  .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(20px*var(--fs));color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.28)}
+  header h1{font-size:calc(17px*var(--fs));margin:0;font-weight:800;letter-spacing:-.2px}
+  header p{margin:1px 0 0;font-size:calc(12px*var(--fs));color:var(--mut)}
+  .badge{font-size:calc(11px*var(--fs));font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--line);
     color:var(--mut);background:var(--panel2);cursor:default;white-space:nowrap;margin-left:2px}
   .badge.ai{color:var(--green);border-color:var(--greenLn);background:var(--greenBg)}
   .grow{margin-left:auto}
   .hbtn{background:var(--panel2);border:1px solid var(--line);color:var(--mut);width:40px;height:40px;border-radius:11px;
-    cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none}
+    cursor:pointer;font-size:calc(17px*var(--fs));display:flex;align-items:center;justify-content:center;flex:none}
   .hbtn:hover{border-color:var(--accent);color:var(--accent)}
-  .call911{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;text-decoration:none;
-    font-weight:800;font-size:13px;padding:9px 14px;border-radius:11px;box-shadow:0 4px 12px rgba(220,38,38,.3);white-space:nowrap;transition:.15s}
+  .call911{display:inline-flex;align-items:center;gap:7px;background:#dc2626;color:#fff;text-decoration:none;
+    font-weight:800;font-size:calc(13px*var(--fs));padding:9px 14px;border-radius:11px;box-shadow:0 4px 12px rgba(220,38,38,.3);white-space:nowrap;transition:.15s}
   .call911:hover{background:#b91c1c;transform:translateY(-1px)}
   main{flex:1;display:flex;justify-content:center;overflow:hidden}
   .chat{width:100%;max-width:720px;display:flex;flex-direction:column;height:100%}
   .stream{flex:1;overflow-y:auto;padding:22px 18px 8px;display:flex;flex-direction:column;gap:14px}
   .msg{display:flex;gap:10px;max-width:92%}
-  .msg .av{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+  .msg .av{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:calc(15px*var(--fs));font-weight:700}
   .bot .av{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff}
   .me{align-self:flex-end;flex-direction:row-reverse}
   .me .av{background:var(--bubbleUser);color:var(--accent)}
-  .bubble{padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.55}
+  .bubble{padding:12px 15px;border-radius:16px;font-size:calc(14.5px*var(--fs));line-height:1.55}
   .bot .bubble{background:var(--panel);border:1px solid var(--line);border-top-left-radius:5px;box-shadow:var(--shadow)}
   .me .bubble{background:var(--bubbleUser);color:var(--bubbleUserTxt);border-top-right-radius:5px}
   .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .opt{background:var(--panel);border:1.5px solid var(--line);color:var(--accent);padding:8px 14px;border-radius:22px;
-    font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;text-align:left}
+    font-size:calc(13.5px*var(--fs));font-weight:600;cursor:pointer;transition:.15s;text-align:left}
   .opt:hover{border-color:var(--accent);background:var(--bubbleUser)}
   .composer{border-top:1px solid var(--line);padding:12px 14px;background:var(--panel);display:flex;gap:8px;align-items:flex-end}
   .composer textarea{flex:1;resize:none;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);
-    border-radius:13px;padding:11px 13px;font-size:14.5px;font-family:inherit;max-height:120px;line-height:1.4}
+    border-radius:13px;padding:9px 13px;font-size:calc(16px*min(var(--fs),1.2));font-family:inherit;max-height:120px;line-height:1.4}
   .composer textarea::placeholder{color:var(--mut)}
   .composer textarea:focus{outline:none;border-color:var(--accent);background:var(--panel)}
   .iconbtn{background:var(--panel2);border:1.5px solid var(--line);color:var(--mut);width:44px;height:44px;border-radius:12px;
-    cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+    cursor:pointer;font-size:calc(18px*var(--fs));display:flex;align-items:center;justify-content:center;flex:none}
   .iconbtn:hover{border-color:var(--accent);color:var(--accent)}
   .iconbtn.rec{background:var(--red);color:#fff;border-color:var(--red);animation:pulse 1.1s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-  .send{background:var(--accent);border:none;color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:18px;flex:none;box-shadow:0 4px 10px rgba(37,99,235,.25)}
+  .send{background:var(--accent);border:none;color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:calc(18px*var(--fs));flex:none;box-shadow:0 4px 10px rgba(37,99,235,.25)}
   .send:hover{background:var(--accentDk)}
   .card{border-radius:16px;padding:18px;border:1px solid var(--line);margin-top:2px;box-shadow:var(--shadow);background:var(--panel)}
   .card.red{background:var(--panel);border:3px solid var(--red)}
   .card.amber{background:var(--panel);border:3px solid var(--amber)}
   .card.green{background:var(--panel);border:3px solid var(--green)}
-  .tier{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.2px;text-transform:uppercase}
+  .tier{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:calc(14px*var(--fs));letter-spacing:.2px;text-transform:uppercase}
   .red .tier{color:var(--red)}.amber .tier{color:var(--amber)}.green .tier{color:var(--green)}
-  .card h3{margin:13px 0 4px;font-size:15px}
-  .card ul{margin:6px 0 0;padding-left:18px;font-size:13.8px;line-height:1.6;color:var(--txt)}
-  .card .why{font-size:12.5px;color:var(--mut);margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
-  .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--red);color:#fff;text-decoration:none;
-    font-weight:800;font-size:16px;padding:14px;border-radius:12px;margin-top:14px;box-shadow:0 6px 16px rgba(220,38,38,.32);transition:.15s}
+  .card h3{margin:13px 0 4px;font-size:calc(15px*var(--fs))}
+  .card ul{margin:6px 0 0;padding-left:18px;font-size:calc(13.8px*var(--fs));line-height:1.6;color:var(--txt)}
+  .card .why{font-size:calc(12.5px*var(--fs));color:var(--mut);margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
+  .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:#dc2626;color:#fff;text-align:center;text-decoration:none;
+    font-weight:800;font-size:calc(16px*var(--fs));padding:14px;border-radius:12px;margin-top:14px;box-shadow:0 6px 16px rgba(220,38,38,.32);transition:.15s}
   .callbtn:hover{background:#b91c1c;transform:translateY(-1px)}
   .actrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .actbtn{flex:1;min-width:130px;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;
-    padding:11px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--accent)}
+    padding:11px;border-radius:11px;font-size:calc(13.5px*var(--fs));font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--accent)}
   .actbtn.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
   .actbtn:hover{filter:brightness(.97)}
   .restart{margin:12px auto 18px;display:block;background:var(--panel);border:1.5px solid var(--line);color:var(--mut);
-    padding:9px 18px;border-radius:22px;cursor:pointer;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+    padding:9px 18px;border-radius:22px;cursor:pointer;font-size:calc(13px*var(--fs));font-weight:600;box-shadow:var(--shadow)}
   .restart:hover{color:var(--accent);border-color:var(--accent)}
   .typing span{display:inline-block;width:6px;height:6px;margin:0 1px;background:var(--mut);border-radius:50%;animation:b 1.2s infinite}
   .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
@@ -97,24 +103,30 @@
   .modal-bg{position:fixed;inset:0;background:rgba(8,15,28,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
   .modal-bg.open{display:flex}
   .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(480px,96vw);max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
-  .modal h2{margin:0 0 4px;font-size:18px}
-  .modal h4{margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
-  .mhint{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0 0 8px}
-  .modal label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 5px;font-weight:600}
-  .modal input,.modal select{width:100%;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .modal h2{margin:0 0 4px;font-size:calc(18px*var(--fs))}
+  .modal h4{margin:18px 0 8px;font-size:calc(13px*var(--fs));text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+  .mhint{font-size:calc(12.5px*var(--fs));color:var(--mut);line-height:1.5;margin:0 0 8px}
+  .modal label{display:block;font-size:calc(12.5px*var(--fs));color:var(--mut);margin:8px 0 5px;font-weight:600}
+  .modal input,.modal select{width:100%;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:calc(16px*var(--fs));font-family:inherit}
   .modal input:focus,.modal select:focus{outline:none;border-color:var(--accent)}
   .chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .chk label{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1.5px solid var(--line);border-radius:20px;padding:7px 12px;font-size:13px;color:var(--txt);cursor:pointer;margin:0}
+  .chk label{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1.5px solid var(--line);border-radius:20px;padding:7px 12px;font-size:calc(13px*var(--fs));color:var(--txt);cursor:pointer;margin:0}
   .chk input{width:auto}
-  .toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:calc(13.5px*var(--fs))}
   .modal details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
-  .modal summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent)}
-  .modal details p{font-size:12.8px;color:var(--mut);line-height:1.6}
-  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
-  .modal-actions button{padding:10px 18px;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--mut)}
+  .modal summary{cursor:pointer;font-size:calc(13.5px*var(--fs));font-weight:600;color:var(--accent)}
+  .modal details p{font-size:calc(12.8px*var(--fs));color:var(--mut);line-height:1.6}
+  .modal-actions{flex-wrap:wrap;display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .modal-actions button{padding:10px 18px;border-radius:11px;font-size:calc(14px*var(--fs));font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--mut)}
   .primary{background:var(--accent);color:#fff;border:none}
   .primary:hover{background:var(--accentDk)}
-  #summaryText{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre-wrap;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:11px;color:var(--txt)}
+#sumView{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;font-size:calc(14px*var(--fs));line-height:1.5}
+  #sumView h3{margin:12px 0 3px;font-size:calc(12.5px*var(--fs));text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+  #sumView h3:first-child{margin-top:0}
+  #sumView p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  #sumView ul{margin:0;padding-left:18px}
+  #sumView .level{font-weight:800;font-size:calc(16px*var(--fs))}
+  .modal textarea{width:100%;min-height:76px;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font:calc(16px*var(--fs))/1.4 inherit;font-family:inherit}
   ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
   .modal .toggle input{flex:none;width:22px;height:22px}
   .opt:disabled{opacity:.5;cursor:default}
@@ -126,6 +138,19 @@
     header .hbtn,header .call911{flex:none}
   }
   @supports(height:100dvh){body{height:100dvh}}
+  .opt,.actbtn,.restart,.modal-actions button{min-height:44px}
+  .hbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  #offline{display:none;background:var(--amberBg);border-bottom:1px solid var(--amberLn);padding:8px 14px;text-align:center;font-size:calc(13px*var(--fs))}
+  #offline.on{display:block}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media print{
+    body{height:auto;display:block;background:#fff}
+    header,main,#offline,#setModal,#sumModal .noprint{display:none!important}
+    #sumModal{position:static;display:block;padding:0;background:none}
+    #sumModal .modal{width:auto;max-height:none;overflow:visible;border:none;box-shadow:none;padding:0;background:#fff;color:#000}
+    #sumView{border:none;padding:0}
+  }
 </style>
 </head>
 <body>
@@ -137,48 +162,57 @@
   </div>
   <span class="badge" id="modeBadge" title="Reading mode">keyword mode</span>
   <span class="grow"></span>
-  <button class="hbtn" id="darkBtn" title="Light / dark">🌙</button>
-  <button class="hbtn" id="setBtn" title="Settings">⚙</button>
+  <button class="hbtn" id="aloudBtn" aria-pressed="false">🔊</button>
+  <button class="hbtn" id="setBtn" title="Settings" aria-label="Settings">⚙</button>
   <a class="call911" href="tel:911" title="Call emergency services">📞 911</a>
 </header>
+<div id="offline" role="status"></div>
 
 <main>
   <div class="chat">
-    <div class="stream" id="stream"></div>
+    <div class="stream" id="stream" role="log" aria-live="polite"></div>
     <div class="composer">
-      <button class="iconbtn" id="micBtn" title="Speak your symptoms" style="display:none">🎤</button>
+      <button class="iconbtn" id="micBtn" style="display:none">🎤</button>
       <textarea id="input" rows="1" placeholder="Describe how you're feeling…"></textarea>
-      <button class="send" id="sendBtn" title="Send">➤</button>
+      <button class="send" id="sendBtn">➤</button>
     </div>
   </div>
 </main>
 
 <!-- Settings modal -->
 <div class="modal-bg" id="setModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <h2 id="setTitle">Settings</h2>
-    <p class="mhint" id="setHint">HomeTriage doesn't save these details. They're cleared when you close the app.</p>
+    <p class="mhint" id="setHint"></p>
 
     <h4 id="lblLanguage">Language</h4>
-    <select id="langSel">
+    <select id="langSel" aria-labelledby="lblLanguage">
       <option value="en">English</option>
       <option value="es">Español</option>
     </select>
 
-    <div class="toggle"><span id="lblAloud">Read results aloud</span><input type="checkbox" id="aloudChk"></div>
+    <h4 id="lblSize">Text size</h4>
+    <select id="sizeSel" aria-labelledby="lblSize">
+      <option value="1" data-t="sizeNormal">Normal</option>
+      <option value="1.25" data-t="sizeLarge">Large</option>
+      <option value="1.5" data-t="sizeXL">Extra large</option>
+    </select>
+
+    <label class="toggle"><span id="lblAloud">Read aloud</span><input type="checkbox" id="aloudChk"></label>
+    <label class="toggle"><span id="lblDark">Dark mode</span><input type="checkbox" id="darkChk"></label>
 
     <h4 id="lblContact">Trusted contact</h4>
     <p class="mhint" id="contactHint">Save someone you trust. On urgent results you can call or text them in one tap.</p>
-    <label id="lblCName">Name</label>
+    <label id="lblCName" for="cName">Name</label>
     <input id="cName" placeholder="e.g. Mom, Grandpa, Janet">
-    <label id="lblCPhone">Phone number</label>
+    <label id="lblCPhone" for="cPhone">Phone number</label>
     <input id="cPhone" type="tel" inputmode="tel" placeholder="e.g. 5551234567">
 
     <h4 id="lblAbout">About you (optional)</h4>
     <p class="mhint" id="aboutHint">A couple of facts help tune how urgent things are. Optional.</p>
-    <label id="lblAge">Age</label>
+    <label id="lblAge" for="ageIn">Age</label>
     <input id="ageIn" type="number" min="0" max="120" placeholder="e.g. 41">
-    <label id="lblCond">Health conditions</label>
+    <label id="lblCond" for="condBox">Health conditions</label>
     <div class="chk" id="condBox">
       <label><input type="checkbox" value="immune"><span data-t="c_immune">Weakened immune system</span></label>
       <label><input type="checkbox" value="lung"><span data-t="c_lung">Asthma / COPD</span></label>
@@ -187,6 +221,7 @@
       <label><input type="checkbox" value="pregnant"><span data-t="c_pregnant">Pregnant</span></label>
     </div>
 
+    <details id="installBox"><summary id="lblInstall">Use it without a signal</summary><p id="installText"></p></details>
     <details><summary id="lblMission">Our mission</summary><p id="missionText"></p></details>
     <details><summary id="lblPrivacy">Privacy &amp; safety</summary><p id="privacyText"></p></details>
 
@@ -198,13 +233,19 @@
 
 <!-- Summary modal -->
 <div class="modal-bg" id="sumModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
     <h2 id="sumTitle">Summary for your doctor</h2>
-    <p class="mhint" id="sumHint">A recap of this check. Copy it, or text it to your trusted contact.</p>
-    <textarea id="summaryText" readonly></textarea>
-    <div class="modal-actions">
+    <div class="noprint">
+      <p class="mhint" id="sumHint"></p>
+      <label id="lblNotes" for="sumNotes">Anything to add?</label>
+      <textarea id="sumNotes" rows="3"></textarea>
+    </div>
+    <div id="sumView"></div>
+    <div class="modal-actions noprint">
       <button id="sumClose">Close</button>
-      <button class="primary" id="sumCopy">Copy</button>
+      <button id="sumPrint">Print</button>
+      <button id="sumCopy">Copy</button>
+      <button class="primary" id="sumShare">Share</button>
     </div>
   </div>
 </div>
@@ -638,7 +679,7 @@ function detectCluster(text){
 
 /* ---------------------- app state & settings ---------------------- */
 let state=null;
-function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,score:0,askedConditions:false,condBump:0};}
+function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,score:0,askedConditions:false,condBump:0,words:[],result:null,time:new Date()};}
 const CONTACT={name:"",phone:""};
 const PROFILE={age:null,conditions:[]};
 let LANG="en";
@@ -646,14 +687,14 @@ let READ_ALOUD=false;
 
 const MISSION={en:`Hi, I'm Otto Grimes. I built HomeTriage because I wanted to help people live better lives through frictionless triage. This got personal for me early. My father survived hospice when I was young, and my grandfather is a doctor at UCSF. Watching both sides taught me that the scariest part of being sick is often not knowing how serious it is or what to do next. HomeTriage does not diagnose you and it does not replace your doctor. It is a calm first read that helps you act sooner. My hope is simple: I want you to feel less afraid and more in control of your own health.`,
 es:`Hola, soy Otto Grimes. Creé HomeTriage porque quería ayudar a las personas a vivir mejor con una orientación sencilla. Esto se volvió personal para mí desde temprano. Mi padre sobrevivió a los cuidados paliativos cuando yo era joven, y mi abuelo es médico en UCSF. Ver ambos lados me enseñó que lo que más asusta de estar enfermo suele ser no saber qué tan grave es ni qué hacer después. HomeTriage no le da un diagnóstico ni reemplaza a su médico. Es una primera orientación tranquila que le ayuda a actuar antes. Mi esperanza es sencilla: quiero que sienta menos miedo y más control sobre su propia salud.`};
-const PRIVACY={en:`HomeTriage is not a HIPAA-covered service, and it is not a medical device. HomeTriage has no server of its own and does not save what you enter after you close it. In keyword mode, your answers are processed on your device. When the badge reads "AI reading on", the symptom description you type is sent to Claude to be read, and Claude's own privacy terms apply to that text. Your button answers and settings are not sent. Because it is a general wellness tool, the privacy protections of HIPAA do not apply here. Never enter information you would not be comfortable sharing, and always confirm anything here with a licensed clinician. In an emergency, call 911.`,
-es:`HomeTriage no es un servicio cubierto por HIPAA ni un dispositivo médico. HomeTriage no tiene un servidor propio y no guarda lo que usted escribe después de cerrarlo. En el modo de palabras clave, sus respuestas se procesan en su dispositivo. Cuando la etiqueta dice "lectura con IA activada", la descripción de síntomas que escribe se envía a Claude para que la lea, y a ese texto se le aplican las condiciones de privacidad de Claude. Las respuestas que da con botones y sus ajustes no se envían. Como es una herramienta de bienestar general, las protecciones de privacidad de HIPAA no se aplican aquí. No escriba información que no quiera compartir y confirme siempre todo con un médico. En una emergencia, llame al 911.`};
+const PRIVACY={en:`HomeTriage is not a HIPAA-covered service, and it is not a medical device. HomeTriage has no server of its own and does not save your symptoms, answers or health details after you close it. It remembers only your language, text size, read-aloud and dark mode choices, and keeps a copy of the app on your device so it works offline. In keyword mode, your answers are processed on your device. When the badge reads "AI reading on", the symptom description you type is sent to Claude to be read, and Claude's own privacy terms apply to that text. Your button answers and settings are not sent. If you use the microphone, your phone or browser may send the recording to its own provider to turn it into text. If you open a map, your maps service handles your search and location. Because it is a general wellness tool, the privacy protections of HIPAA do not apply here. Never enter information you would not be comfortable sharing, and always confirm anything here with a licensed clinician. In an emergency, call 911.`,
+es:`HomeTriage no es un servicio cubierto por HIPAA ni un dispositivo médico. HomeTriage no tiene un servidor propio y no guarda sus síntomas, respuestas ni datos de salud después de cerrarlo. Solo recuerda el idioma, el tamaño del texto, la lectura en voz alta y el modo oscuro, y guarda una copia de la aplicación en su dispositivo para que funcione sin conexión. En el modo de palabras clave, sus respuestas se procesan en su dispositivo. Cuando la etiqueta dice "lectura con IA activada", la descripción de síntomas que escribe se envía a Claude para que la lea, y a ese texto se le aplican las condiciones de privacidad de Claude. Las respuestas que da con botones y sus ajustes no se envían. Si usa el micrófono, su teléfono o navegador puede enviar la grabación a su propio proveedor para convertirla en texto. Si abre un mapa, su servicio de mapas maneja la búsqueda y la ubicación. Como es una herramienta de bienestar general, las protecciones de privacidad de HIPAA no se aplican aquí. No escriba información que no quiera compartir y confirme siempre todo con un médico. En una emergencia, llame al 911.`};
 
 /* ---------------------- tiny i18n for the app frame ---------------------- */
 const STR={
   en:{tagline:"Know how soon to get care",keyword:"keyword mode",ai:"AI reading on",
-    settings:"Settings",setHint:"HomeTriage doesn't save these details. They're cleared when you close the app.",
-    language:"Language",aloud:"Read results aloud",contact:"Trusted contact",
+    settings:"Settings",setHint:"Language, text size, read aloud and dark mode are remembered on this device. Everything else is cleared when you close the app.",
+    language:"Language",aloud:"Read aloud",contact:"Trusted contact",
     contactHint:"Save someone you trust. On urgent results you can call or text them in one tap.",
     name:"Name",phone:"Phone number",about:"About you (optional)",
     aboutHint:"A couple of facts help tune how urgent things are. Optional.",age:"Age",cond:"Health conditions",
@@ -661,7 +702,7 @@ const STR={
     greeting:"Hi, I'm your HomeTriage guide. Tell me how you're feeling in your own words, or tap a button below. I'll help you figure out how soon to get care.",
     disclaimer:"This is a calm first read, not a diagnosis, and not a replacement for your doctor. If this is an emergency, call 911.",
     pickPrompt:"Which of these is closest to what you're dealing with?",
-    yes:"Yes",no:"No",unsure:"Not sure",restart:"Start over",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
+    yes:"Yes",no:"No",unsure:"Not sure",restart:"Start over",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYesSum:"Said yes to an ongoing health condition or pregnancy",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
     qsPain:"Physical pain or injury",qsMSK:"Muscle, joint or back",qsMind:"Mental health",
     qsResp:"Cough or cold",qsGI:"Stomach or nausea",qsElse:"Something else — I'll type it",
     intro:"Sounds like",askIntro:"I'll ask a few quick questions to gauge how urgent this is.",
@@ -678,13 +719,19 @@ const STR={
     erWhy:"This matched one of the app's emergency rules. You always tap the button yourself; the app never calls on its own.",
     resWhy:"This is guidance on how soon to get care, not a diagnosis. Urgency score",
     call988:"Call 988 (crisis line)",text988:"Text 988",useButtons:"Got it. Please use the buttons above to answer.",
-    sumTitle:"Summary for your doctor",sumHint:"A recap of this check. Copy it, or text it to your trusted contact.",close:"Close",copy:"Copy",copied:"Copied",
-    sumCheck:"HomeTriage check",sumArea:"Area",sumResponses:"Responses",sumNote:"Note: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a clinician.",
+    sumTitle:"Summary for your doctor",sumHint:"Show this to a clinic, or send it. Nothing is sent unless you share it.",close:"Close",copy:"Copy",copied:"Copied",
+    sumCheck:"HomeTriage check",sumTime:"Date and time",sumWords:"In their own words",sumLevel:"HomeTriage suggested",sumArea:"Topic",sumYes:"Answered yes",sumUnsure:"Not sure",sumNo:"Answered no",sumAbout:"About them",sumNotes:"Notes",
+    notesLabel:"Anything to add?",notesPh:"When it started, medicines, allergies…",print:"Print",share:"Share",emergencySign:"Emergency warning sign",
+    size:"Text size",sizeNormal:"Normal",sizeLarge:"Large",sizeXL:"Extra large",dark:"Dark mode",aloudOn:"Read aloud is on.",
+    mic:"Speak your symptoms",listening:"Listening…",micFail:"The microphone didn't work here. You can use the microphone on your keyboard instead.",send:"Send",
+    offline:"You're offline. The questions still work, but maps need internet.",
+    install:"Use it without a signal",installText:"On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Add to Home screen or Install. Open it once while online, and the questions will then work without internet. AI reading and maps still need internet.",
+    qsCare:"Find care near me",carePrompt:"What are you looking for? Maps will open and may ask for your location. If this is an emergency, call 911.",findPharm:"Nearest pharmacy",sumNote:"Note: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a clinician.",
     phName:"e.g. Mom, Grandpa, Janet",phPhone:"e.g. 5551234567",phAge:"e.g. 41",
     c_immune:"Weakened immune system",c_lung:"Asthma / COPD",c_heart:"Heart condition",c_diabetes:"Diabetes",c_pregnant:"Pregnant"},
   es:{tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
-    settings:"Ajustes",setHint:"HomeTriage no guarda estos datos. Se borran cuando cierra la aplicación.",
-    language:"Idioma",aloud:"Leer resultados en voz alta",contact:"Contacto de confianza",
+    settings:"Ajustes",setHint:"El idioma, el tamaño del texto, la lectura en voz alta y el modo oscuro se recuerdan en este dispositivo. Todo lo demás se borra cuando cierra la aplicación.",
+    language:"Idioma",aloud:"Leer en voz alta",contact:"Contacto de confianza",
     contactHint:"Guarde a alguien de confianza. En resultados urgentes puede llamar o enviar un mensaje con un toque.",
     name:"Nombre",phone:"Número de teléfono",about:"Sobre usted (opcional)",
     aboutHint:"Un par de datos ayudan a ajustar la urgencia. Opcional.",age:"Edad",cond:"Condiciones de salud",
@@ -692,7 +739,7 @@ const STR={
     greeting:"Hola, soy su guía de HomeTriage. Cuénteme cómo se siente con sus propias palabras, o toque un botón abajo. Le ayudaré a saber qué tan pronto buscar atención.",
     disclaimer:"Esto es una primera orientación, no un diagnóstico, y no reemplaza a su médico. Si es una emergencia, llame al 911.",
     pickPrompt:"¿Cuál de estos se parece más a lo que tiene?",
-    yes:"Sí",no:"No",unsure:"No estoy seguro",restart:"Empezar de nuevo",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
+    yes:"Sí",no:"No",unsure:"No estoy seguro",restart:"Empezar de nuevo",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYesSum:"Respondió que sí a una condición de salud continua o embarazo",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
     qsPain:"Dolor físico o lesión",qsMSK:"Músculo, articulación o espalda",qsMind:"Salud mental",
     qsResp:"Tos o resfriado",qsGI:"Estómago o náuseas",qsElse:"Otra cosa — la escribo",
     intro:"Parece",askIntro:"Le haré unas preguntas rápidas para medir qué tan urgente es.",
@@ -709,8 +756,14 @@ const STR={
     erWhy:"Esto coincide con una de las reglas de emergencia de la aplicación. Usted siempre toca el botón; la aplicación nunca llama por su cuenta.",
     resWhy:"Esto es una orientación sobre qué tan pronto buscar atención, no un diagnóstico. Puntaje de urgencia",
     call988:"Llamar al 988 (línea de crisis)",text988:"Mensaje al 988",useButtons:"Entendido. Use los botones de arriba para responder.",
-    sumTitle:"Resumen para su médico",sumHint:"Un resumen de esta consulta. Cópielo o envíelo a su contacto de confianza.",close:"Cerrar",copy:"Copiar",copied:"Copiado",
-    sumCheck:"Consulta de HomeTriage",sumArea:"Tema",sumResponses:"Respuestas",sumNote:"Nota: HomeTriage orienta sobre la urgencia, no da un diagnóstico. Confirme con un médico.",
+    sumTitle:"Resumen para su médico",sumHint:"Muéstrelo en la clínica o envíelo. No se envía nada a menos que usted lo comparta.",close:"Cerrar",copy:"Copiar",copied:"Copiado",
+    sumCheck:"Consulta de HomeTriage",sumTime:"Fecha y hora",sumWords:"En sus propias palabras",sumLevel:"HomeTriage sugirió",sumArea:"Tema",sumYes:"Respondió que sí",sumUnsure:"No está seguro",sumNo:"Respondió que no",sumAbout:"Sobre la persona",sumNotes:"Notas",
+    notesLabel:"¿Algo que agregar?",notesPh:"Cuándo empezó, medicinas, alergias…",print:"Imprimir",share:"Compartir",emergencySign:"Señal de emergencia",
+    size:"Tamaño del texto",sizeNormal:"Normal",sizeLarge:"Grande",sizeXL:"Muy grande",dark:"Modo oscuro",aloudOn:"La lectura en voz alta está activada.",
+    mic:"Diga sus síntomas",listening:"Escuchando…",micFail:"El micrófono no funcionó aquí. Puede usar el micrófono de su teclado.",send:"Enviar",
+    offline:"No tiene conexión. Las preguntas funcionan, pero los mapas necesitan internet.",
+    install:"Úselo sin conexión",installText:"En iPhone, abra esta página en Safari, toque Compartir y luego Agregar a pantalla de inicio. En Android, abra el menú del navegador y toque Agregar a pantalla de inicio o Instalar. Ábrala una vez con conexión y las preguntas funcionarán después sin internet. La lectura con IA y los mapas siguen necesitando internet.",
+    qsCare:"Buscar atención cerca",carePrompt:"¿Qué busca? Se abrirá un mapa y puede pedirle su ubicación. Si es una emergencia, llame al 911.",findPharm:"Farmacia más cercana",sumNote:"Nota: HomeTriage orienta sobre la urgencia, no da un diagnóstico. Confirme con un médico.",
     phName:"p. ej. Mamá, Abuelo, Juana",phPhone:"p. ej. 5551234567",phAge:"p. ej. 41",
     c_immune:"Sistema inmunitario debilitado",c_lung:"Asma / EPOC",c_heart:"Enfermedad del corazón",c_diabetes:"Diabetes",c_pregnant:"Embarazo"}
 };
@@ -723,18 +776,22 @@ const sendBtn=document.getElementById('sendBtn');
 const micBtn=document.getElementById('micBtn');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function scroll(){stream.scrollTop=stream.scrollHeight;}
-function stripTags(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent||"";}
 
-function speak(htmlOrText){
-  if(!READ_ALOUD)return;
+
+function speak(html){
+  if(!READ_ALOUD||!window.speechSynthesis)return;
+  const d=document.createElement('div');d.innerHTML=html;
+  d.querySelectorAll('.actrow,.callbtn,.why').forEach(e=>e.remove()); // buttons are not read
+  d.querySelectorAll('p,li,h3,.tier').forEach(e=>e.append('. '));
+  const text=d.textContent.replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/([.?!:])\s*\./g,'$1').trim();
+  if(!text)return;
   try{
-    if(typeof window!=='undefined'&&window.speechSynthesis){
-      const u=new SpeechSynthesisUtterance(stripTags(htmlOrText));
-      u.lang=LANG==='es'?'es-ES':'en-US';
-      window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
-    }
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=LANG==='es'?'es-US':'en-US';u.rate=.95;
+    window.speechSynthesis.speak(u); // waits for the message before it
   }catch(e){}
 }
+function hush(){try{window.speechSynthesis?.cancel();}catch(e){}}
 function bubbleUser(text){
   const m=document.createElement('div');m.className='msg me';
   m.innerHTML='<div class="av">🧑</div><div class="bubble"></div>';
@@ -747,7 +804,7 @@ function bubbleBot(html,opts){
   if(opts&&opts.length){
     const wrap=document.createElement('div');wrap.className='opts';
     opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.label;
-      b.onclick=()=>{if(!o.keepOpen){lockOptions();b.classList.add('picked');}o.onClick();};wrap.appendChild(b);});
+      b.onclick=()=>{hush();if(!o.keepOpen){lockOptions();b.classList.add('picked');}o.onClick();};wrap.appendChild(b);});
     m.querySelector('.bubble').appendChild(wrap);
   }
   stream.appendChild(m);scroll();
@@ -811,10 +868,11 @@ Patient description: """${text}"""`;
 /* ---------------------- conversation flow ---------------------- */
 async function start(){
   state=freshState();stream.innerHTML='';
-  if(window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}}
+  hush();
   await say(T('greeting'));
   await say(T('disclaimer'));
   bubbleBot("", quickStarts());
+  stream.scrollTop=0; // keep the greeting in view
 }
 function quickStarts(){
   return [
@@ -823,6 +881,7 @@ function quickStarts(){
     {label:T('qsMind'),onClick:()=>pickCluster('mentalHealth')},
     {label:T('qsResp'),onClick:()=>pickCluster('respiratory')},
     {label:T('qsGI'),onClick:()=>pickCluster('gi')},
+    {label:T('qsCare'),keepOpen:true,onClick:()=>say(T('carePrompt')+findCareHTML('all'))},
     {label:T('qsElse'),keepOpen:true,onClick:()=>input.focus()}
   ];
 }
@@ -933,19 +992,27 @@ function caregiverHTML(){
   }
   return '<div class="actrow"><button class="actbtn" onclick="openSettings()">➕ '+T('addContact')+'</button></div>';
 }
-function summaryButtonHTML(){return '<div class="actrow"><button class="actbtn" onclick="openSummary()">📄 '+T('summaryBtn')+'</button></div>';}
+const CHECKS=[]; // finished checks on screen, so each button opens its own summary
+function summaryButtonHTML(){
+  CHECKS.push(state);
+  return '<div class="actrow"><button class="actbtn" onclick="openSummary('+(CHECKS.length-1)+')">📄 '+T('summaryBtn')+'</button></div>';
+}
+/* Opens the phone's own maps app. HomeTriage never reads the location. */
+function mapURL(q){
+  return (/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'https://maps.apple.com/?q=':'https://www.google.com/maps/search/?api=1&query=')+encodeURIComponent(q);
+}
 function findCareHTML(mode){
-  var er='<a class="actbtn" href="https://www.google.com/maps/search/emergency+room+near+me" target="_blank" rel="noopener">📍 '+T('findER')+'</a>';
-  var uc='<a class="actbtn" href="https://www.google.com/maps/search/urgent+care+near+me" target="_blank" rel="noopener">📍 '+T('findUrgent')+'</a>';
-  var inner=mode==='er'?er:mode==='uc'?uc:uc+er;
+  const link=(q,label)=>'<a class="actbtn" href="'+mapURL(q)+'" target="_blank" rel="noopener">📍 '+label+'</a>';
+  const er=link('emergency room',T('findER')),uc=link('urgent care',T('findUrgent'));
+  const inner=mode==='er'?er:mode==='uc'?uc:mode==='all'?uc+er+link('pharmacy',T('findPharm')):uc+er;
   return '<div class="actrow">'+inner+'</div>';
 }
 
 async function showEmergency(why,selfHarm){
-  state.phase="done";lockOptions();
+  state.phase="done";state.result='er911';lockOptions();
   const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span><h3>'+T('headEr')+'</h3>'
     +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+why+'</p>'
-    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')+caregiverHTML()+findCareHTML('er')
+    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')+caregiverHTML()+findCareHTML('er')+summaryButtonHTML()
     +'<div class="why">'+T('erWhy')+'</div></div>';
   await say(html);addRestart();
 }
@@ -954,6 +1021,7 @@ async function showResult(){
   const c=CLUSTERS[state.cluster];
   let score=state.score+profileBump(state.cluster)+(state.condBump||0);
   let tier=score>=3?3:score>=2?2:1;
+  state.result=tier===3?'seeUrgent':tier===2?'seeSoon':'selfcare';
   let cls,label,head,lead,list;
   if(tier===3){cls="red";label="⚠️ "+T('seeUrgent');head=T('headUrgent');lead=T('leadUrgent');list=c.soon;}
   else if(tier===2){cls="amber";label="🩺 "+T('seeSoon');head=T('headSoon');lead=T('leadSoon');list=c.soon;}
@@ -977,20 +1045,33 @@ function addRestart(){
 }
 
 /* ---------------------- visit summary ---------------------- */
-function buildSummary(){
-  const d=new Date().toLocaleString();
-  let s=T('sumCheck')+' — '+d+'\n';
-  if(state&&state.cluster)s+=T('sumArea')+': '+tr(CLUSTERS[state.cluster].label)+'\n';
-  if(PROFILE.age!=null)s+=T('age')+': '+PROFILE.age+'\n';
-  if(PROFILE.conditions.length)s+=T('cond')+': '+PROFILE.conditions.map(c=>T('c_'+c)).join(', ')+'\n';
-  if(state&&state.answers&&state.answers.length){
-    s+='\n'+T('sumResponses')+':\n';
-    state.answers.forEach(a=>{s+='- '+tr(a.q)+' '+(a.val===true?T('yes'):a.val===false?T('no'):T('unsure'))+'\n';});
-  }
-  s+='\n'+T('sumNote');
-  return s;
+function summarySections(st,notes){
+  const said=v=>st.answers.filter(a=>a.val===v).map(a=>tr(a.q));
+  const about=[PROFILE.age!=null?T('age')+': '+PROFILE.age:'',...PROFILE.conditions.map(c=>T('c_'+c)),st.condBump?T('condYesSum'):''].filter(Boolean);
+  return [
+    [T('sumTime'),st.time.toLocaleString(LANG==='es'?'es-US':'en-US',{dateStyle:'medium',timeStyle:'short'})],
+    [T('sumLevel'),st.result?T(st.result):'','level'],
+    [T('sumWords'),st.words.join('\n')],
+    [T('sumArea'),st.cluster?tr(CLUSTERS[st.cluster].label):''],
+    [T('sumYes'),said(true)],[T('sumUnsure'),said(null)],[T('sumNo'),said(false)],
+    [T('sumAbout'),about],[T('sumNotes'),(notes||'').trim()]
+  ].filter(x=>x[1].length);
 }
-function openSummary(){document.getElementById('summaryText').value=buildSummary();document.getElementById('sumModal').classList.add('open');}
+function buildSummary(st=state,notes=''){
+  return T('sumCheck')+'\n\n'+summarySections(st,notes).map(([h,v])=>h+':'+(Array.isArray(v)?'\n'+v.map(x=>'- '+x).join('\n'):' '+v)).join('\n\n')+'\n\n'+T('sumNote');
+}
+let openCheck=null;
+function renderSummary(){
+  document.getElementById('sumView').innerHTML=summarySections(openCheck,sumNotes.value).map(([h,v,cls])=>
+    '<h3>'+esc(h)+'</h3>'+(Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="'+(cls||'')+'">'+esc(v)+'</p>')).join('')
+    +'<h3></h3><p>'+esc(T('sumNote'))+'</p>';
+}
+const sumNotes=document.getElementById('sumNotes');
+sumNotes.oninput=()=>{openCheck.notes=sumNotes.value;renderSummary();};
+function openSummary(i){
+  openCheck=CHECKS[i];sumNotes.value=openCheck.notes||'';renderSummary();
+  document.getElementById('sumModal').classList.add('open');document.querySelector('#sumModal .modal').scrollTop=0;
+}
 
 /* ---------------------- input wiring ---------------------- */
 async function send(){
@@ -999,6 +1080,8 @@ async function send(){
   bubbleUser(text);
   if(!state||state.phase!=='follow')lockOptions();
   if(!state||state.phase==="done")state=freshState();
+  hush();
+  if(!['yes','no','si'].includes(normalize(text)))state.words.push(text);
   if(state.phase==="intake"||state.phase==="clarify"){handleIntake(text);}
   else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why,rf.selfHarm);return;}
     const a=normalize(text);
@@ -1010,26 +1093,48 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventD
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';});
 
 /* ---------------------- voice input ---------------------- */
-let recog=null;
 (function setupVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR)return;
   micBtn.style.display='flex';
-  recog=new SR();recog.interimResults=false;recog.maxAlternatives=1;
-  recog.onresult=ev=>{const t=ev.results[0][0].transcript;input.value=(input.value?input.value+' ':'')+t;input.focus();};
-  recog.onend=()=>micBtn.classList.remove('rec');
-  recog.onerror=()=>micBtn.classList.remove('rec');
+  const recog=new SR();recog.interimResults=true;
+  let before='',on=false;
+  const stop=()=>{on=false;micBtn.classList.remove('rec');input.placeholder=T('placeholder');};
+  recog.onresult=ev=>{
+    input.value=(before?before+' ':'')+[...ev.results].map(r=>r[0].transcript).join('');
+    input.dispatchEvent(new Event('input'));
+  };
+  recog.onend=stop;
+  recog.onerror=ev=>{stop();if(!['no-speech','aborted'].includes(ev.error))say(T('micFail'));};
   micBtn.onclick=()=>{
-    recog.lang=LANG==='es'?'es-ES':'en-US';
-    if(micBtn.classList.contains('rec')){try{recog.stop();}catch(e){}micBtn.classList.remove('rec');}
-    else{try{recog.start();micBtn.classList.add('rec');}catch(e){}}
+    if(on){recog.stop();return;}
+    hush();before=input.value.trim();recog.lang=LANG==='es'?'es-US':'en-US';
+    try{recog.start();on=true;micBtn.classList.add('rec');input.placeholder=T('listening');}catch(e){stop();}
   };
 })();
 
-/* ---------------------- dark mode ---------------------- */
-const darkBtn=document.getElementById('darkBtn');
-function applyTheme(dark){document.documentElement.setAttribute('data-theme',dark?'dark':'light');darkBtn.textContent=dark?'☀️':'🌙';}
-darkBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')!=='dark');
+/* ---------------------- display choices (the only thing remembered) ---------------------- */
+let DARK=false,SIZE='1';
+function loadPrefs(){
+  let p={};
+  try{p=JSON.parse(localStorage.getItem('hometriage-display'))||{};}catch(e){}
+  LANG=STR[p.lang]?p.lang:((navigator.language||'').startsWith('es')?'es':'en');
+  SIZE=['1','1.25','1.5'].includes(p.size)?p.size:'1';
+  READ_ALOUD=!!p.aloud;DARK=!!p.dark;
+}
+function savePrefs(){
+  try{localStorage.setItem('hometriage-display',JSON.stringify({lang:LANG,size:SIZE,aloud:READ_ALOUD,dark:DARK}));}catch(e){}
+}
+const aloudBtn=document.getElementById('aloudBtn');
+function applyDisplay(){
+  document.documentElement.setAttribute('data-theme',DARK?'dark':'light');
+  document.documentElement.style.setProperty('--fs',SIZE);
+  aloudBtn.setAttribute('aria-pressed',READ_ALOUD);
+}
+aloudBtn.onclick=()=>{
+  READ_ALOUD=!READ_ALOUD;hush();applyDisplay();savePrefs();
+  speak(T('aloudOn')); // iPhones only allow speech that starts from a tap
+};
 
 /* ---------------------- settings ---------------------- */
 const setModal=document.getElementById('setModal');
@@ -1039,6 +1144,17 @@ function applyFrameStrings(){
   document.getElementById('setHint').textContent=T('setHint');
   document.getElementById('lblLanguage').textContent=T('language');
   document.getElementById('lblAloud').textContent=T('aloud');
+  document.getElementById('lblSize').textContent=T('size');
+  document.getElementById('lblDark').textContent=T('dark');
+  document.getElementById('lblInstall').textContent=T('install');
+  document.getElementById('installText').textContent=T('installText');
+  document.getElementById('offline').textContent=T('offline');
+  document.getElementById('lblNotes').textContent=T('notesLabel');
+  document.getElementById('sumNotes').placeholder=T('notesPh');
+  document.getElementById('sumPrint').textContent=T('print');
+  document.getElementById('sumShare').textContent=T('share');
+  for(const [id,k] of [['aloudBtn','aloud'],['setBtn','settings'],['micBtn','mic'],['sendBtn','send']]){const e=document.getElementById(id);e.title=T(k);e.setAttribute('aria-label',T(k));}
+  input.setAttribute('aria-label',T('placeholder'));
   document.getElementById('lblContact').textContent=T('contact');
   document.getElementById('contactHint').textContent=T('contactHint');
   document.getElementById('lblCName').textContent=T('name');
@@ -1067,6 +1183,8 @@ function applyFrameStrings(){
 function openSettings(){
   document.getElementById('langSel').value=LANG;
   document.getElementById('aloudChk').checked=READ_ALOUD;
+  document.getElementById('darkChk').checked=DARK;
+  document.getElementById('sizeSel').value=SIZE;
   document.getElementById('cName').value=CONTACT.name;
   document.getElementById('cPhone').value=CONTACT.phone;
   document.getElementById('ageIn').value=PROFILE.age==null?'':PROFILE.age;
@@ -1078,6 +1196,9 @@ document.getElementById('setSave').onclick=()=>{
   const changed=LANG!==document.getElementById('langSel').value;
   LANG=document.getElementById('langSel').value;
   READ_ALOUD=document.getElementById('aloudChk').checked;
+  DARK=document.getElementById('darkChk').checked;
+  SIZE=document.getElementById('sizeSel').value;
+  hush();applyDisplay();savePrefs();
   CONTACT.name=document.getElementById('cName').value.trim();
   CONTACT.phone=document.getElementById('cPhone').value.replace(/[^0-9+]/g,'');
   const a=parseInt(document.getElementById('ageIn').value,10);PROFILE.age=isNaN(a)?null:a;
@@ -1091,13 +1212,31 @@ setModal.onclick=e=>{if(e.target===setModal)setModal.classList.remove('open');};
 /* summary modal */
 const sumModal=document.getElementById('sumModal');
 document.getElementById('sumClose').onclick=()=>sumModal.classList.remove('open');
-document.getElementById('sumCopy').onclick=()=>{const t=document.getElementById('summaryText');t.select();try{document.execCommand('copy');}catch(e){}document.getElementById('sumCopy').textContent=T('copied');setTimeout(()=>document.getElementById('sumCopy').textContent=T('copy'),1200);};
+const sumCopy=document.getElementById('sumCopy'),sumShare=document.getElementById('sumShare');
+sumCopy.onclick=async()=>{
+  const text=buildSummary(openCheck,sumNotes.value);
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){const t=document.createElement('textarea');t.value=text;document.querySelector('#sumModal .modal').append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)return;}
+  sumCopy.textContent=T('copied');setTimeout(()=>sumCopy.textContent=T('copy'),1200);
+};
+if(!navigator.share)sumShare.style.display='none';
+sumShare.onclick=()=>navigator.share({title:T('sumCheck'),text:buildSummary(openCheck,sumNotes.value)}).catch(()=>{});
+document.getElementById('sumPrint').onclick=()=>window.print();
 sumModal.onclick=e=>{if(e.target===sumModal)sumModal.classList.remove('open');};
 
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));});
+
 /* ---------------------- boot ---------------------- */
+loadPrefs();
 applyFrameStrings();
-applyTheme(false);
+applyDisplay();
 start();
+
+/* ---------------------- offline ---------------------- */
+function showOffline(){document.getElementById('offline').classList.toggle('on',navigator.onLine===false);}
+addEventListener('online',showOffline);addEventListener('offline',showOffline);showOffline();
+// Only the website has sw.js. Inside Claude, the app is a single file.
+if('serviceWorker' in navigator&&!aiEnabled()&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

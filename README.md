@@ -37,6 +37,7 @@ safer and more useful problem.
 ## What's in here
 
 - `index.html` — the whole app, one file.
+- `sw.js`, `manifest.webmanifest`, `icons/` — let the website version open offline from the Home Screen.
 - `packages/emergency-red-flags/` — the emergency check as a small package other developers can use.
 - `scripts/sync-app.mjs` — copies that check into `index.html`, so the app stays one file.
 - `LICENSE` — the MIT license this project is shared under.
