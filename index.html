@@ -905,15 +905,18 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function scroll(){stream.scrollTop=stream.scrollHeight;}
 
 
-function speak(html){
+/* Reads a message, then its choices. Yes, No and Not sure are left out because the question implies them. */
+function speak(html,opts){
   if(!READ_ALOUD||!window.speechSynthesis)return;
   const d=document.createElement('div');d.innerHTML=html;
-  d.querySelectorAll('.actrow,.callbtn,.why').forEach(e=>e.remove()); // buttons are not read
+  d.querySelectorAll('.actrow,.callbtn,.why,.opts').forEach(e=>e.remove()); // buttons are not read
   d.querySelectorAll('p,li,h2,h3,.tier').forEach(e=>e.append('. '));
   const text=d.textContent.replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/([.?!:])\s*\./g,'$1').trim();
-  if(!text)return;
+  const choices=(opts||[]).filter(o=>!o.says&&!o.quiet).map(o=>o.label.replace(/ \/ /g,', ')+'.');
+  const parts=[text,...choices].filter(Boolean);
+  if(!parts.length)return;
   try{
-    const u=new SpeechSynthesisUtterance(text);
+    const u=new SpeechSynthesisUtterance(parts.join(' '));
     u.lang=LANG==='es'?'es-US':'en-US';u.rate=.95;
     window.speechSynthesis.speak(u); // waits for the message before it
   }catch(e){}
@@ -937,7 +940,7 @@ function bubbleBot(html,opts){
   }
   stream.appendChild(m);scroll();
   if(m.querySelector('.card'))m.scrollIntoView({block:'start'}); // show a result from its top
-  speak(html);return m;
+  speak(html,opts);return m;
 }
 /* An answered question can't be answered twice. */
 function lockOptions(){stream.querySelectorAll('.opt').forEach(b=>{b.disabled=true;});}
@@ -1350,7 +1353,10 @@ function applyDisplay(){
 }
 aloudBtn.onclick=()=>{
   READ_ALOUD=!READ_ALOUD;hush();applyDisplay();savePrefs();
+  if(!READ_ALOUD)return;
   speak(T('aloudOn')); // iPhones only allow speech that starts from a tap
+  const last=[...stream.querySelectorAll('.msg.bot .bubble')].pop(); // then whatever is waiting for them
+  if(last)speak(last.innerHTML,[...last.querySelectorAll('.opt:enabled')].map(b=>({label:b.textContent,says:b.dataset.says,quiet:b.classList.contains('quiet')})));
 };
 
 /* ---------------------- settings ---------------------- */
