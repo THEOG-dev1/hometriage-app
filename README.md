@@ -2,7 +2,10 @@
 
 A home symptom checker that tells you **how soon to get care**, not what disease you have.
 You describe how you feel in plain language; it screens for emergencies first, asks a few
-follow-up questions, and returns one of three urgency levels with clear next steps.
+follow-up questions, and returns one of three urgency levels with clear next steps. In an
+emergency, it shows a button to call 911.
+
+![Three phone screens: a follow-up question, a self-care result, and the 911 screen](docs/screenshots.png)
 
 ## Try it
 
