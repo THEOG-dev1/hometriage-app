@@ -283,6 +283,8 @@ test('a trusted contact added from the 911 screen gets a call button at once', a
   await expect(page.locator('.card a[href="tel:5550101234"]')).toContainText('Sam <b>');
   await expect(page.locator('.card a[href^="sms:5550101234"]')).toHaveAttribute('href', /chest%20pain/);
   await expect(page.locator('.card a[href="tel:5550101234"]')).toBeFocused();
+  const text = decodeURIComponent(await page.locator('.card a[href^="sms:555"]').first().getAttribute('href'));
+  expect(text).toMatch(/body=I may need help right away\. Please call me\.\n\nHomeTriage check/);
 });
 
 const withAI = (page, reply) => page.addInitScript((r) => {

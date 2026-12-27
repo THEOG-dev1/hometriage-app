@@ -806,7 +806,7 @@ const STR={
     resWhy:"This is guidance on how soon to get care, not a diagnosis.",
     call988:"Call 988 (crisis line)",text988:"Text 988",useButtons:"Got it. Please use the buttons above to answer.",
     sumTitle:"Summary for your doctor",sumHint:"Show this to a clinic, or send it. Nothing is sent unless you share it.",close:"Close",copy:"Copy",copied:"Copied",
-    sumCheck:"HomeTriage check",sumTime:"Date and time",sumWords:"In their own words",sumLevel:"HomeTriage suggested",sumArea:"Topic",sumYes:"Answered yes",sumUnsure:"Not sure",sumNo:"Answered no",sumAbout:"About them",sumNotes:"Notes",
+    smsEr:"I may need help right away. Please call me.",smsHelp:"I'm not feeling well. Can you help me get care?",sumCheck:"HomeTriage check",sumTime:"Date and time",sumWords:"In their own words",sumLevel:"HomeTriage suggested",sumArea:"Topic",sumYes:"Answered yes",sumUnsure:"Not sure",sumNo:"Answered no",sumAbout:"About them",sumNotes:"Notes",
     notesLabel:"Anything to add?",notesPh:"When it started, medicines, allergies…",print:"Print",share:"Share",emergencySign:"Emergency warning sign",
     size:"Text size",sizeNormal:"Normal",sizeLarge:"Large",sizeXL:"Extra large",dark:"Dark mode",aloudOn:"Read aloud is on.",
     mic:"Speak your symptoms",listening:"Listening…",micFail:"The microphone didn't work here. You can use the microphone on your keyboard instead.",send:"Send",
@@ -844,7 +844,7 @@ const STR={
     resWhy:"Esto es una orientación sobre qué tan pronto buscar atención, no un diagnóstico.",
     call988:"Llamar al 988 (línea de crisis)",text988:"Mensaje al 988",useButtons:"Entendido. Use los botones de arriba para responder.",
     sumTitle:"Resumen para su médico",sumHint:"Muéstrelo en la clínica o envíelo. No se envía nada a menos que usted lo comparta.",close:"Cerrar",copy:"Copiar",copied:"Copiado",
-    sumCheck:"Consulta de HomeTriage",sumTime:"Fecha y hora",sumWords:"En sus propias palabras",sumLevel:"HomeTriage sugirió",sumArea:"Tema",sumYes:"Respondió que sí",sumUnsure:"No sabe",sumNo:"Respondió que no",sumAbout:"Sobre la persona",sumNotes:"Notas",
+    smsEr:"Puede que necesite ayuda de inmediato. Por favor, llámame.",smsHelp:"No me siento bien. ¿Me ayudas a conseguir atención médica?",sumCheck:"Consulta de HomeTriage",sumTime:"Fecha y hora",sumWords:"En sus propias palabras",sumLevel:"HomeTriage sugirió",sumArea:"Tema",sumYes:"Respondió que sí",sumUnsure:"No sabe",sumNo:"Respondió que no",sumAbout:"Sobre la persona",sumNotes:"Notas",
     notesLabel:"¿Algo que agregar?",notesPh:"Cuándo empezó, medicinas, alergias…",print:"Imprimir",share:"Compartir",emergencySign:"Señal de emergencia",
     size:"Tamaño del texto",sizeNormal:"Normal",sizeLarge:"Grande",sizeXL:"Muy grande",dark:"Modo oscuro",aloudOn:"La lectura en voz alta está activada.",
     mic:"Diga sus síntomas",listening:"Escuchando…",micFail:"El micrófono no funcionó aquí. Puede usar el micrófono de su teclado.",send:"Enviar",
@@ -1101,7 +1101,7 @@ function profileBump(cluster){
 function caregiverHTML(st=state,i=CHECKS.length){
   const row='<div class="actrow caregiver" data-check="'+i+'">';
   if(CONTACT.phone){
-    const body=encodeURIComponent(buildSummary(st));
+    const body=encodeURIComponent(T(st.result==='er911'?'smsEr':'smsHelp')+'\n\n'+buildSummary(st));
     return row+'<a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+T('callName')+' '+esc(CONTACT.name)+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
   }
   return row+'<button class="actbtn" onclick="openSettings()">➕ '+T('addContact')+'</button></div>';
