@@ -112,6 +112,32 @@ test('the result says which answers led to it', async ({ page }) => {
   await expect(card).not.toContainText('short of breath even at rest');
 });
 
+test('an emergency after a result cannot be undone with the old button', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  await answer(page, /^Yes$/);
+  await answer(page, /^No$/);
+  await answer(page, /^No$/);
+  await expect(page.locator('.restart')).toHaveCount(2);
+  await type(page, 'chest pain');
+  await expect(page.locator('.card a.callbtn[href="tel:911"]')).toBeVisible();
+  await expect(page.locator('.restart')).toHaveCount(1);
+  await expect(page.locator('.restart')).toContainText('Start over');
+});
+
+test('starting over while a message is loading leaves nothing of the old visit', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await open(page);
+  await type(page, 'chest pain');
+  await expect(page.locator('.restart')).toBeVisible();
+  await type(page, 'I have a cough');
+  await page.evaluate(() => start());
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await expect(stream(page)).not.toContainText('Sounds like');
+  expect(errors).toEqual([]);
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
