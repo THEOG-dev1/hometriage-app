@@ -443,17 +443,18 @@ test('someone who writes about a baby is sent to the baby’s doctor, not to the
 test('a second problem in the description gets its own check', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough and a headache');
-  for (let i = 0; i < 3; i++) await answer(page, /^No$/);
-  await option(page, 'No, or').tap();
-  await expect(page.locator('.card')).toHaveCount(1);
-  await option(page, 'Check: headache').tap();
-  await expect(stream(page)).toContainText('worst headache of your life');
-  for (let i = 0; i < 6 && await page.locator('.card').count() < 2; i++) {
-    const before = await page.locator('.opt').count();
-    await option(page, /^No$|^No, or/).tap();
-    await expect.poll(async () => (await page.locator('.opt').count()) > before || (await page.locator('.card').count()) > 1).toBe(true);
-  }
-  await expect(page.locator('.card')).toHaveCount(2);
+  const finish = async (cards) => {
+    for (let i = 0; i < 6 && await page.locator('.card').count() < cards; i++) {
+      const before = await page.locator('.opt').count();
+      await option(page, /^No$|^No, or/).tap();
+      await expect.poll(async () => (await page.locator('.opt').count()) > before || (await page.locator('.card').count()) >= cards).toBe(true);
+    }
+    await expect(page.locator('.card')).toHaveCount(cards);
+  };
+  await finish(1);
+  await option(page, 'Check: cough').tap();
+  await expect(option(page, /^Not sure$/)).toBeVisible();
+  await finish(2);
   await expect(option(page, 'Check:')).toHaveCount(0);
 });
 
