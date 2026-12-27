@@ -391,6 +391,30 @@ I can't hold my phone for long because my thumb hurts
 my face is puffy from crying
 I will miss work with this cough
 this form is nonsense and I have a cough
+I woke up at night to use the bathroom
+My left arm aches after tennis
+I get winded on the stairs because I am out of shape
+My lips are chapped
+I tried to talk to my doctor but the line was busy
+My vision is blurry without my glasses
+My nose is stuffy
+I cut my finger on paper
+I have thought about changing my diet
+I do not see a reason to skip lunch
+I have pills for my blood pressure
+I woke up on the wrong side of the bed
+I coughed up yellow phlegm
+I have a fever and body aches
+I mixed up my appointment dates
+My foot fell asleep while I was sitting
+I am sick of this cold
+I took my husband to the dentist
+My neck is sore from looking down at my phone
+I woke up on the floor mat after yoga feeling sore
+My throat is tight from talking all day
+My gums are bleeding a little when I brush
+I took a deep breath and my back hurts
+My headache comes and goes and my cough is out of nowhere gone
 
 me duele la cabeza
 tengo catarro
