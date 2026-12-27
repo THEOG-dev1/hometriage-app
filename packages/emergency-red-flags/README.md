@@ -80,7 +80,7 @@ burns, confusion or sudden vision changes.
   reviewed the phrases, and its accuracy has not been measured.
 - **`emergency: false` does not mean safe.** It only means that no listed phrase was found.
   Unusual wording and misspellings will be missed. Each time we have tried new sentences
-  written to sound like real people, it caught between 40 and 75% of them. Never show the result as reassurance. Known gaps are
+  written to sound like real people, it caught between 30 and 75% of them. Never show the result as reassurance. Known gaps are
   listed in `test/emergencies.js`.
 - **It prefers false alarms to misses.** "I have no chest pain" still triggers, on purpose. On 168 new
   everyday complaints in English and Spanish it raised seven false alarms, such as "my friend fainted
