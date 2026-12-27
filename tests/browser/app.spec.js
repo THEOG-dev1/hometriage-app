@@ -148,6 +148,7 @@ test('starting over while a message is loading leaves nothing of the old visit',
 test('adding an age after the result updates it', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   for (let i = 0; i < 3; i++) await answer(page, /^No$/);
   await option(page, 'No, or').tap();
   await expect(page.locator('.card.green')).toBeVisible();
