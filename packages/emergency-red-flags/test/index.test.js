@@ -127,6 +127,21 @@ test('long and short forms mean the same', () => {
   ]) assert.deepEqual(checkEmergency(text).matches, [], text);
 });
 
+test('catches everyday English wording', () => {
+  for (const text of [
+    'my chest is killing me', "there's a weight on my chest", 'I can barely breathe', "he's struggling for air",
+    "she can't get enough air", "he's turning blue", "he isn't breathing", 'half my face is numb', "I can't feel my left side",
+    "she can't talk", "he's lost a lot of blood", 'the cut keeps bleeding', 'I wish I was dead',
+    "I don't want to be here anymore", 'everyone would be better off without me', 'he blacked out', 'she collapsed',
+    'spitting up blood', 'he took a whole bottle of pills', 'my kid ate a detergent pod',
+  ]) assert.ok(checkEmergency(text).emergency, text);
+  for (const text of [
+    'I have a chest cold', 'I hit my chest on a table', 'my back is killing me', 'my left side hurts', 'my foot went numb',
+    "I can't talk about it", 'I cut myself cooking', 'my nose bled a little', 'I want this to end soon', "he's got a cough",
+    'I took a pill from the bottle', 'I got a detergent rash', 'I am sitting on my couch', 'the baby spit up a little',
+  ]) assert.deepEqual(checkEmergency(text).matches, [], text);
+});
+
 test('catches everyday Spanish wording', () => {
   for (const text of [
     'siento un peso en el pecho', 'no está respirando', 'dejó de respirar', 'le cuesta trabajo respirar',
