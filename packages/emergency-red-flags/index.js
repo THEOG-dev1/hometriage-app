@@ -213,12 +213,35 @@ const MISSPELLINGS = {
   swollen: ['swolen', 'swollin'],
   swelling: ['sweling', 'swellin'],
   throat: ['thoat', 'troat'],
+  tongue: ['tounge', 'toungue'],
   'chest pain': ['chestpain', 'chestpains'],
   'heart attack': ['heartattack'],
 };
-const SPELLING = new Map(
-  Object.entries(MISSPELLINGS).flatMap(([word, wrong]) => wrong.map((w) => [w, word])),
-);
+// Slips of the finger in the most telling words are worked out instead of
+// listed: two letters swapped ("chset"), or one left out of a longer word
+// ("brething"). The first letter must be right.
+const KEY_WORDS = 'pain chest heart attack breathe breath breathing pressure throat closing swelling swollen '
+  + 'tongue bleeding blood stroke slurred unconscious fainted seizure suicide suicidal poison poisoned overdose '
+  + 'pills choking headache coughing vomiting myself stiff dolor pecho respirar sangre sangrando desmayo '
+  + 'suicidarme matarme garganta hinchada pastillas cabeza veneno convulsiones';
+// Slips that are words of their own, in English or Spanish.
+const REAL_WORDS = new Set((
+  'coking convulsions cosing fained garanta hincada matare overdoes patillas pison poson sangrado sanger selling stoke suicidare'
+).split(' '));
+
+function slips(word) {
+  const found = [];
+  for (let i = 1; i < word.length - 1; i += 1) {
+    found.push(word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2));
+    if (word.length > 5) found.push(word.slice(0, i) + word.slice(i + 1));
+  }
+  return found.filter((slip) => slip !== word && !REAL_WORDS.has(slip));
+}
+
+const SPELLING = new Map([
+  ...KEY_WORDS.split(' ').flatMap((word) => slips(word).map((slip) => [slip, word])),
+  ...Object.entries(MISSPELLINGS).flatMap(([word, wrong]) => wrong.map((w) => [w, word])),
+]);
 
 function normalize(text) {
   return String(text ?? '')
