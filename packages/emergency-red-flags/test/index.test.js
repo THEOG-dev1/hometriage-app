@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkEmergency, RULE_IDS } from '../index.js';
 import { EVERYDAY } from './everyday.js';
+import { EMERGENCY_SENTENCES, STILL_MISSED } from './emergencies.js';
 
 const EMERGENCIES = {
   'chest-pain': ['I have chest pain', 'my chest hurts', 'My chest feels tight', 'Me duele el pecho', 'presión en el pecho'],
@@ -195,6 +196,17 @@ test('everyday complaints do not trigger', () => {
   ]) {
     assert.deepEqual(checkEmergency(text), { emergency: false, matches: [] }, text);
   }
+});
+
+test('a long list of emergencies in everyday words triggers', () => {
+  assert.ok(EMERGENCY_SENTENCES.length > 300);
+  const missed = EMERGENCY_SENTENCES.filter((text) => !checkEmergency(text).emergency);
+  assert.deepEqual(missed, []);
+});
+
+test('the list of known gaps is up to date', () => {
+  const fixed = STILL_MISSED.filter((text) => checkEmergency(text).emergency);
+  assert.deepEqual(fixed, [], 'move these to EMERGENCY_SENTENCES');
 });
 
 test('a long list of everyday complaints does not trigger', () => {

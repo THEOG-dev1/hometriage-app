@@ -64,9 +64,10 @@ The same tests run on every pull request.
    without accents or apostrophes.
 2. Prefer phrases of two or more words. Matching looks inside the whole message, so a short
    phrase can also match in the middle of other words.
-3. Add an example that should trigger to `test/index.test.js`. If your phrase could match an
-   everyday complaint, add that complaint to `test/everyday.js`. The tests check that nothing
-   in that list is flagged.
-4. Run the commands above.
+3. Add a sentence that should trigger to `test/emergencies.js`. If your phrase could match an
+   everyday complaint, add that complaint to `test/everyday.js`. The tests check that everything
+   in the first list is flagged and nothing in the second.
+4. If the same thing can be said in many ways, add a word pair to `PAIRS` instead.
+5. Run the commands above.
 
 By contributing, you agree that your work is shared under the [MIT license](LICENSE).
