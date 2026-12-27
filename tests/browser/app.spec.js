@@ -203,6 +203,22 @@ test('an unused app that was open for a day loads the newest version, but never 
   expect(await page.evaluate(() => window.sameLoad)).toBeUndefined();
 });
 
+test('a trusted contact without a usable phone number is not saved silently', async ({ page }) => {
+  await open(page);
+  await page.tap('#setBtn');
+  await page.fill('#cName', 'Sam');
+  await page.fill('#cPhone', '555');
+  await page.tap('#setSave');
+  await expect(page.locator('#phoneErr')).toContainText('at least 7 digits');
+  await expect(page.locator('#cPhone')).toBeFocused();
+  await page.fill('#cName', '');
+  await page.fill('#cPhone', '+1 555 010 1234');
+  await page.tap('#setSave');
+  await expect(page.locator('#setModal')).toBeHidden();
+  await type(page, 'chest pain');
+  await expect(page.locator('.card a[href="tel:+15550101234"]')).toContainText('Call my contact');
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
