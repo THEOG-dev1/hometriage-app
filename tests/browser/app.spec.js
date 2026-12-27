@@ -247,6 +247,31 @@ test('an earlier summary keeps the health details it was made with', async ({ pa
   expect(await summary(1)).toContain('Age: 72');
 });
 
+test('a summary that cannot be copied or shared says so', async ({ page }) => {
+  await page.addInitScript(() => {
+    const refuse = async () => { throw new DOMException('refused', window.refusal || 'NotAllowedError'); };
+    Object.defineProperty(navigator, 'share', { value: refuse, configurable: true });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: refuse }, configurable: true });
+    document.execCommand = () => false;
+  });
+  await open(page);
+  await type(page, 'chest pain');
+  await page.getByRole('button', { name: 'Summary for my doctor' }).tap();
+  const message = page.locator('#sumMsg');
+  await expect(message).toBeHidden();
+  await page.locator('#sumCopy').tap();
+  await expect(message).toContainText('take a screenshot');
+  await expect(page.locator('#sumCopy')).toHaveText('Copy');
+
+  // Closing the share sheet is a choice, not a failure.
+  await page.evaluate(() => { window.refusal = 'AbortError'; });
+  await page.locator('#sumShare').tap();
+  await expect(message).toBeHidden();
+  await page.evaluate(() => { window.refusal = 'NotAllowedError'; });
+  await page.locator('#sumShare').tap();
+  await expect(message).toContainText('take a screenshot');
+});
+
 test('on a wide screen the chat scrolls from the side margins too', async ({ page, browserName, isMobile }) => {
   test.skip(browserName === 'webkit' && isMobile, 'mobile WebKit has no mouse wheel');
   await page.setViewportSize({ width: 1200, height: 500 });
