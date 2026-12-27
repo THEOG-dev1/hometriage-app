@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeTriage — by Can't Kill Spencer</title>
+<style>
+  :root{
+    --bg:#eef3f9; --panel:#ffffff; --panel2:#f3f6fb; --line:#e2e8f2;
+    --txt:#16243a; --mut:#64748b; --accent:#2563eb; --accentDk:#1d4ed8;
+    --green:#15803d; --greenBg:#e9f7ee; --greenLn:#bfe6cd;
+    --amber:#ca8a04; --amberBg:#fdf4e6; --amberLn:#f3ddb4;
+    --red:#dc2626; --redBg:#fdebea; --redLn:#f6c9c5;
+    --bubbleUser:#e6eefc; --bubbleUserTxt:#16243a;
+    --shadow:0 1px 3px rgba(22,36,58,.06),0 8px 24px rgba(22,36,58,.05);
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1622; --panel:#16202e; --panel2:#1c2738; --line:#2a3748;
+    --txt:#e8eef7; --mut:#93a1b5; --accent:#4f8cff; --accentDk:#3a6fd6;
+    --green:#34d399; --greenBg:#10291e; --greenLn:#1d4733;
+    --amber:#fbbf24; --amberBg:#2c2310; --amberLn:#4a3a14;
+    --red:#f87171; --redBg:#2c1513; --redLn:#5a2420;
+    --bubbleUser:#243651; --bubbleUserTxt:#e8eef7;
+    --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+  :root{color-scheme:light}
+  html[data-theme="dark"]{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column}
+  header{padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:11px;box-shadow:0 1px 2px rgba(22,36,58,.04)}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#0ea5e9);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.28)}
+  header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
+  header p{margin:1px 0 0;font-size:12px;color:var(--mut)}
+  .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--line);
+    color:var(--mut);background:var(--panel2);cursor:default;white-space:nowrap;margin-left:2px}
+  .badge.ai{color:var(--green);border-color:var(--greenLn);background:var(--greenBg)}
+  .grow{margin-left:auto}
+  .hbtn{background:var(--panel2);border:1px solid var(--line);color:var(--mut);width:40px;height:40px;border-radius:11px;
+    cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none}
+  .hbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .call911{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;text-decoration:none;
+    font-weight:800;font-size:13px;padding:9px 14px;border-radius:11px;box-shadow:0 4px 12px rgba(220,38,38,.3);white-space:nowrap;transition:.15s}
+  .call911:hover{background:#b91c1c;transform:translateY(-1px)}
+  main{flex:1;display:flex;justify-content:center;overflow:hidden}
+  .chat{width:100%;max-width:720px;display:flex;flex-direction:column;height:100%}
+  .stream{flex:1;overflow-y:auto;padding:22px 18px 8px;display:flex;flex-direction:column;gap:14px}
+  .msg{display:flex;gap:10px;max-width:92%}
+  .msg .av{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+  .bot .av{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff}
+  .me{align-self:flex-end;flex-direction:row-reverse}
+  .me .av{background:var(--bubbleUser);color:var(--accent)}
+  .bubble{padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.55}
+  .bot .bubble{background:var(--panel);border:1px solid var(--line);border-top-left-radius:5px;box-shadow:var(--shadow)}
+  .me .bubble{background:var(--bubbleUser);color:var(--bubbleUserTxt);border-top-right-radius:5px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .opt{background:var(--panel);border:1.5px solid var(--line);color:var(--accent);padding:8px 14px;border-radius:22px;
+    font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;text-align:left}
+  .opt:hover{border-color:var(--accent);background:var(--bubbleUser)}
+  .composer{border-top:1px solid var(--line);padding:12px 14px;background:var(--panel);display:flex;gap:8px;align-items:flex-end}
+  .composer textarea{flex:1;resize:none;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);
+    border-radius:13px;padding:11px 13px;font-size:14.5px;font-family:inherit;max-height:120px;line-height:1.4}
+  .composer textarea::placeholder{color:var(--mut)}
+  .composer textarea:focus{outline:none;border-color:var(--accent);background:var(--panel)}
+  .iconbtn{background:var(--panel2);border:1.5px solid var(--line);color:var(--mut);width:44px;height:44px;border-radius:12px;
+    cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+  .iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .iconbtn.rec{background:var(--red);color:#fff;border-color:var(--red);animation:pulse 1.1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .send{background:var(--accent);border:none;color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:18px;flex:none;box-shadow:0 4px 10px rgba(37,99,235,.25)}
+  .send:hover{background:var(--accentDk)}
+  .photoChip{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12.5px}
+  .photoChip img{width:34px;height:34px;object-fit:cover;border-radius:6px}
+  .card{border-radius:16px;padding:18px;border:1px solid var(--line);margin-top:2px;box-shadow:var(--shadow);background:var(--panel)}
+  .card.red{background:var(--panel);border:3px solid var(--red)}
+  .card.amber{background:var(--panel);border:3px solid var(--amber)}
+  .card.green{background:var(--panel);border:3px solid var(--green)}
+  .tier{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.2px;text-transform:uppercase}
+  .red .tier{color:var(--red)}.amber .tier{color:var(--amber)}.green .tier{color:var(--green)}
+  .card h3{margin:13px 0 4px;font-size:15px}
+  .card ul{margin:6px 0 0;padding-left:18px;font-size:13.8px;line-height:1.6;color:var(--txt)}
+  .card .why{font-size:12.5px;color:var(--mut);margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
+  .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--red);color:#fff;text-decoration:none;
+    font-weight:800;font-size:16px;padding:14px;border-radius:12px;margin-top:14px;box-shadow:0 6px 16px rgba(220,38,38,.32);transition:.15s}
+  .callbtn:hover{background:#b91c1c;transform:translateY(-1px)}
+  .actrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .actbtn{flex:1;min-width:130px;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;
+    padding:11px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--accent)}
+  .actbtn.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .actbtn:hover{filter:brightness(.97)}
+  .restart{margin:12px auto 18px;display:block;background:var(--panel);border:1.5px solid var(--line);color:var(--mut);
+    padding:9px 18px;border-radius:22px;cursor:pointer;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+  .restart:hover{color:var(--accent);border-color:var(--accent)}
+  .typing span{display:inline-block;width:6px;height:6px;margin:0 1px;background:var(--mut);border-radius:50%;animation:b 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  /* modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(8,15,28,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(480px,96vw);max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
+  .modal h2{margin:0 0 4px;font-size:18px}
+  .modal h4{margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+  .mhint{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0 0 8px}
+  .modal label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 5px;font-weight:600}
+  .modal input,.modal select{width:100%;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .modal input:focus,.modal select:focus{outline:none;border-color:var(--accent)}
+  .chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chk label{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1.5px solid var(--line);border-radius:20px;padding:7px 12px;font-size:13px;color:var(--txt);cursor:pointer;margin:0}
+  .chk input{width:auto}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px}
+  .modal details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  .modal summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent)}
+  .modal details p{font-size:12.8px;color:var(--mut);line-height:1.6}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .modal-actions button{padding:10px 18px;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--mut)}
+  .primary{background:var(--accent);color:#fff;border:none}
+  .primary:hover{background:var(--accentDk)}
+  #summaryText{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre-wrap;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:11px;color:var(--txt)}
+  ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✚</div>
+  <div>
+    <h1>HomeTriage</h1>
+    <p id="tagline">Know how soon to get care</p>
+  </div>
+  <span class="badge" id="modeBadge" title="Reading mode">keyword mode</span>
+  <span class="grow"></span>
+  <button class="hbtn" id="darkBtn" title="Light / dark">🌙</button>
+  <button class="hbtn" id="setBtn" title="Settings">⚙</button>
+  <a class="call911" href="tel:911" title="Call emergency services">📞 911</a>
+</header>
+
+<main>
+  <div class="chat">
+    <div class="stream" id="stream"></div>
+    <div class="composer">
+      <button class="iconbtn" id="micBtn" title="Speak your symptoms" style="display:none">🎤</button>
+      <button class="iconbtn" id="photoBtn" title="Add a photo" style="display:none">📷</button>
+      <input type="file" id="photoInput" accept="image/*" hidden>
+      <textarea id="input" rows="1" placeholder="Describe how you're feeling…"></textarea>
+      <button class="send" id="sendBtn" title="Send">➤</button>
+    </div>
+  </div>
+</main>
+
+<!-- Settings modal -->
+<div class="modal-bg" id="setModal">
+  <div class="modal">
+    <h2 id="setTitle">Settings</h2>
+    <p class="mhint" id="setHint">Everything here stays on this device. Nothing is sent to a server.</p>
+
+    <h4 id="lblLanguage">Language</h4>
+    <select id="langSel">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+
+    <div class="toggle"><span id="lblAloud">Read results aloud</span><input type="checkbox" id="aloudChk"></div>
+
+    <h4 id="lblContact">Trusted contact</h4>
+    <p class="mhint" id="contactHint">Save someone you trust. On urgent results you can call or text them in one tap.</p>
+    <label id="lblCName">Name</label>
+    <input id="cName" placeholder="e.g. Mom, Grandpa, Janet">
+    <label id="lblCPhone">Phone number</label>
+    <input id="cPhone" type="tel" inputmode="tel" placeholder="e.g. 5551234567">
+
+    <h4 id="lblAbout">About you (optional)</h4>
+    <p class="mhint" id="aboutHint">A couple of facts help tune how urgent things are. Optional.</p>
+    <label id="lblAge">Age</label>
+    <input id="ageIn" type="number" min="0" max="120" placeholder="e.g. 41">
+    <label id="lblCond">Health conditions</label>
+    <div class="chk" id="condBox">
+      <label><input type="checkbox" value="immune">Weakened immune system</label>
+      <label><input type="checkbox" value="lung">Asthma / COPD</label>
+      <label><input type="checkbox" value="heart">Heart condition</label>
+      <label><input type="checkbox" value="diabetes">Diabetes</label>
+      <label><input type="checkbox" value="pregnant">Pregnant</label>
+    </div>
+
+    <details><summary id="lblMission">Our mission</summary><p id="missionText"></p></details>
+    <details><summary id="lblPrivacy">Privacy &amp; safety</summary><p id="privacyText"></p></details>
+
+    <div class="modal-actions">
+      <button class="primary" id="setSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Summary modal -->
+<div class="modal-bg" id="sumModal">
+  <div class="modal">
+    <h2 id="sumTitle">Summary for your doctor</h2>
+    <p class="mhint" id="sumHint">A recap of this check. Copy it, or text it to your trusted contact.</p>
+    <textarea id="summaryText" readonly></textarea>
+    <div class="modal-actions">
+      <button id="sumClose">Close</button>
+      <button class="primary" id="sumCopy">Copy</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   HomeTriage — transparent symptom TRIAGE engine + optional AI reading.
+   Safety design: never names a disease; red-flags screened first; the AI
+   only reads text & flags emergencies, urgency scoring stays in this code.
+   ========================================================================= */
+
+/* ---- EMERGENCY red-flag patterns (screened first, every message) ---- */
+const RED_FLAGS = [
+  {k:["chest pain","chest pressure","chest tightness","pain in my chest","crushing"], why:"Chest pain or pressure can signal a heart attack."},
+  {k:["can't breathe","cant breathe","trouble breathing","short of breath","gasping","struggling to breathe"], why:"Severe breathing difficulty needs immediate care."},
+  {k:["face droop","slurred speech","can't speak","weak on one side","numb on one side","arm weakness"], why:"These are stroke warning signs (FAST)."},
+  {k:["worst headache","thunderclap","sudden severe headache"], why:"A sudden, worst-ever headache can signal a brain bleed."},
+  {k:["uncontrolled bleeding","won't stop bleeding","wont stop bleeding","heavy bleeding"], why:"Uncontrolled bleeding is an emergency."},
+  {k:["suicidal","kill myself","end my life","hurt myself","want to die"], why:"You deserve immediate support. In the US call or text 988."},
+  {k:["unconscious","passed out","unresponsive","won't wake up","seizure"], why:"Loss of consciousness or a seizure needs emergency care."},
+  {k:["anaphylaxis","throat closing","lips swelling","tongue swelling","severe allergic"], why:"This can be a life-threatening allergic reaction."},
+  {k:["coughing blood","vomiting blood","blood in vomit"], why:"Coughing or vomiting blood needs urgent evaluation."},
+  {k:["stiff neck and fever","stiff neck","neck stiffness"], why:"Fever with a stiff neck can signal meningitis."}
+];
+
+/* ---- Symptom clusters. tier: 1=self-care, 2=clinician soon, 3=urgent ---- */
+const CLUSTERS = {
+  respiratory:{label:"cough, cold or sore throat",
+    match:["cough","sore throat","runny nose","congestion","sneez","stuffy","cold"],base:1,
+    follow:[{q:"Do you have a fever over 103°F (39.4°C), or a fever lasting more than 3 days?",bump:2},
+      {q:"Are you short of breath even at rest, or is your breathing fast?",bump:3},
+      {q:"Do you have a condition like asthma, COPD, or a weakened immune system?",bump:1}],
+    selfcare:["Rest and drink plenty of fluids.","Warm liquids, honey (if over 1 yr), and a saltwater gargle ease a sore throat.","Most colds improve within 7–10 days."],
+    soon:["A fever that's high or lingering, or symptoms past 10 days, is worth a clinician visit.","Ask about a strep test if your throat pain is severe without much cough."]},
+  gi:{label:"stomach upset, nausea or diarrhea",
+    match:["nausea","vomit","diarrhea","stomach","belly","abdominal","cramp","throw up"],base:1,
+    follow:[{q:"Is the pain mainly low on your RIGHT side, and getting worse?",bump:3},
+      {q:"Have you been unable to keep ANY fluids down for over 24 hours?",bump:2},
+      {q:"Do you see blood, or black tarry stools?",bump:3},
+      {q:"Signs of dehydration — very dark urine, dizziness, no urination in 8+ hours?",bump:2}],
+    selfcare:["Sip clear fluids or an oral rehydration drink in small amounts.","Ease back to bland foods like rice, toast, and bananas.","Most stomach bugs settle in 1–3 days."],
+    soon:["Persistent vomiting, dehydration signs, or pain that won't ease should be seen.","Severe or worsening right-lower-abdomen pain needs urgent evaluation (possible appendicitis)."]},
+  head:{label:"headache",
+    match:["headache","migraine","head hurts","head pain","pressure in my head"],base:1,
+    follow:[{q:"Did it come on SUDDENLY and feel like the worst headache of your life?",bump:3},
+      {q:"Any fever with a stiff neck, confusion, or a new rash?",bump:3},
+      {q:"Any vision changes, weakness, numbness, or trouble speaking?",bump:3},
+      {q:"Is this a familiar headache pattern you've had before?",bump:0}],
+    selfcare:["Rest in a quiet, dark room and hydrate.","An OTC pain reliever per label can help a typical tension headache or migraine.","Track triggers — sleep, screens, caffeine, stress."],
+    soon:["New, changing, or unusually frequent headaches deserve a clinician's look."]},
+  skin:{label:"a rash, skin change or wound",
+    match:["rash","skin","mole","spot","bump","wound","cut","blister","itch","hives","swelling"],base:1,needsPhoto:true,
+    follow:[{q:"Is the rash spreading fast, with fever, or are your lips/face swelling?",bump:3},
+      {q:"Is a mole or spot changing in size, color, or shape, or bleeding?",bump:2},
+      {q:"Is a wound hot, increasingly red, swollen, or oozing pus?",bump:2}],
+    selfcare:["Keep the area clean and dry; avoid scratching.","A cool compress and OTC anti-itch cream can calm mild irritation."],
+    soon:["A spreading rash, a changing mole, or signs of wound infection should be evaluated.","Photos over several days help a clinician judge whether something is changing."]},
+  urinary:{label:"urinary or burning symptoms",
+    match:["pee","urinat","urine","burning when","bladder","uti"],base:2,
+    follow:[{q:"Any fever, chills, or pain in your back or side (flank)?",bump:3},
+      {q:"Is there blood in your urine?",bump:2}],
+    selfcare:["Drink extra water."],
+    soon:["Burning with urination usually needs a clinician to test for and treat an infection.","Fever or flank pain can mean a kidney infection and needs prompt care."]},
+  musculoskeletal:{label:"muscle, joint or back pain",
+    match:["back pain","back hurts","lower back","backache","my back","joint","knee","shoulder","sprain","muscle","neck pain","ankle","wrist","hip pain","sore muscle","strain","elbow","golf"],base:1,
+    follow:[{q:"Did this follow a major injury, fall, or car accident?",bump:2},
+      {q:"Any numbness, tingling, or weakness in your legs, or loss of bladder/bowel control?",bump:3},
+      {q:"Is a joint hot, red, and swollen along with a fever?",bump:3},
+      {q:"Is the pain mild and slowly improving with rest?",bump:0}],
+    selfcare:["Rest, ice for the first 48 hours then switch to heat, and gentle movement as tolerated.","An OTC anti-inflammatory per label can ease pain and swelling.","Most strains and simple back pain improve within 1–2 weeks."],
+    soon:["Pain after a significant injury, or that isn't improving, should be evaluated.","Numbness, leg weakness, or loss of bladder control needs urgent care — it can signal nerve compression."]},
+  eye:{label:"eye pain or vision changes",
+    match:["eye","vision","blurry","blurred","floaters","red eye","eye pain","pink eye"],base:2,needsPhoto:true,
+    follow:[{q:"Sudden vision loss, double vision, or a curtain/shadow over your sight?",bump:3},
+      {q:"Severe eye pain, or pain after something hit or got into your eye?",bump:3},
+      {q:"Mild redness or itching with some discharge, like pink eye?",bump:0}],
+    selfcare:["For mild irritation, avoid rubbing, use clean hands, and try lubricating drops.","Pink eye often clears on its own but can be contagious — wash hands often."],
+    soon:["Most eye symptoms beyond mild irritation should be checked.","Sudden vision loss or an eye injury is an emergency — go now."]},
+  ear:{label:"ear pain or hearing change",
+    match:["ear","earache","ear pain","hearing","ringing in my ear","tinnitus"],base:1,
+    follow:[{q:"Severe pain with a high fever, or swelling/redness behind the ear?",bump:3},
+      {q:"Sudden hearing loss, or fluid/pus draining from the ear?",bump:2},
+      {q:"Just a mild ache, often after a recent cold?",bump:0}],
+    selfcare:["A warm compress and OTC pain reliever per label can ease a mild earache.","Keep the ear dry."],
+    soon:["Ear pain with high fever, drainage, or sudden hearing loss should be seen promptly."]},
+  dental:{label:"tooth or mouth pain",
+    match:["tooth","teeth","gum","jaw pain","toothache","dental","mouth pain"],base:1,
+    follow:[{q:"Any facial swelling, fever, or trouble swallowing or breathing?",bump:3},
+      {q:"Severe constant throbbing, or a broken or knocked-out tooth?",bump:2},
+      {q:"Just mild sensitivity to hot or cold?",bump:0}],
+    selfcare:["Rinse with warm salt water and use OTC pain relief per label.","Avoid very hot, cold, or sugary foods until you can see a dentist."],
+    soon:["See a dentist for ongoing tooth pain.","Facial swelling or fever with tooth pain can mean a spreading infection — seek care urgently."]},
+  allergy:{label:"allergy symptoms",
+    match:["allergy","allergies","itchy eyes","sneezing","hay fever","pollen"],base:1,
+    follow:[{q:"Any swelling of your lips, tongue, or throat, or trouble breathing?",bump:3},
+      {q:"Widespread hives that are spreading quickly?",bump:2},
+      {q:"Mainly sneezing, itchy eyes, and a runny nose?",bump:0}],
+    selfcare:["An OTC antihistamine per label usually helps seasonal allergies.","Reduce exposure — close windows on high-pollen days, shower after being outdoors."],
+    soon:["Allergies that don't respond to OTC treatment are worth a clinician visit.","Any throat swelling or breathing trouble is an emergency — call 911."]},
+  mentalHealth:{label:"stress, anxiety or low mood",
+    match:["anxiety","anxious","depress","stress","panic","can't sleep","cant sleep","feeling sad","overwhelmed","mood","burnout"],base:1,
+    follow:[{q:"Any thoughts of harming yourself or others?",bump:3},
+      {q:"Is this making it hard to work, sleep, or function for more than two weeks?",bump:2},
+      {q:"Are you having panic attacks or near-constant worry?",bump:1}],
+    selfcare:["Steady sleep, daily movement, and limiting caffeine and alcohol genuinely help.","Talking to someone you trust, plus slow-breathing exercises, can ease acute stress."],
+    soon:["Persistent anxiety or low mood is very treatable — a clinician or therapist can help.","If you ever have thoughts of harming yourself, call or text 988 (Suicide & Crisis Lifeline) right away."]},
+  injury:{label:"a recent injury",
+    match:["fell","i fell","injury","injured","burn","hit my head","twisted","i broke","fracture","banged","rolled my ankle","turned my ankle"],base:2,
+    follow:[{q:"Any loss of consciousness, confusion, repeated vomiting, or a hard head hit?",bump:3},
+      {q:"Visible deformity, bone through skin, or can't bear weight or use the limb?",bump:3},
+      {q:"A deep cut that won't stop bleeding or gapes open?",bump:3},
+      {q:"Just a minor scrape or bruise?",bump:0}],
+    selfcare:["Clean minor cuts and scrapes, press firmly to stop bleeding, and cover.","Rest, ice, compression, and elevation for minor sprains and bruises."],
+    soon:["Possible fractures, deep cuts, and head injuries need prompt evaluation.","Any head injury with confusion, vomiting, or fainting is an emergency — go now."]},
+  dizziness:{label:"dizziness or feeling faint",
+    match:["dizzy","dizziness","vertigo","lightheaded","faint","room spinning","off balance"],base:1,
+    follow:[{q:"Along with chest pain, trouble speaking, face droop, or one-sided weakness?",bump:3},
+      {q:"Did you actually pass out, or nearly pass out?",bump:2},
+      {q:"Room-spinning vertigo with vomiting that won't settle?",bump:2}],
+    selfcare:["Sit or lie down until it passes, then stand up slowly.","Hydrate and eat something if you might be low on food or fluids."],
+    soon:["Recurring dizziness or fainting should be evaluated.","Dizziness with any stroke sign or chest pain is an emergency — call 911."]},
+  general:{label:"feeling generally unwell",
+    match:["tired","fatigue","ache","weak","fever","chills","unwell","sick","run down"],base:1,
+    follow:[{q:"Is your fever over 103°F (39.4°C) or lasting more than 3 days?",bump:2},
+      {q:"Any trouble breathing, chest pain, or confusion?",bump:3},
+      {q:"Have symptoms lasted more than two weeks?",bump:2}],
+    selfcare:["Rest, fluids, and monitor your temperature.","OTC fever reducers per label can help you feel better."],
+    soon:["Symptoms that linger beyond two weeks or keep worsening should be checked."]}
+};
+const CATEGORY_KEYS=Object.keys(CLUSTERS);
+
+/* ---------------------- app state & settings ---------------------- */
+let state=null;
+function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,score:0,photo:null,askedPhoto:false,askedConditions:false,condBump:0};}
+const CONTACT={name:"",phone:""};
+const PROFILE={age:null,conditions:[]};
+let LANG="en";
+let READ_ALOUD=false;
+const trCache=new Map();
+
+const MISSION=`Hi, I'm Otto Grimes. I built HomeTriage because I wanted to help people live better lives through frictionless triage. This got personal for me early. My father survived hospice when I was young, and my grandfather is a doctor at UCSF. Watching both sides taught me that the scariest part of being sick is often not knowing how serious it is or what to do next. HomeTriage does not diagnose you and it does not replace your doctor. It is a calm first read that helps you act sooner. My hope is simple: I want you to feel less afraid and more in control of your own health.`;
+const PRIVACY=`HomeTriage is not a HIPAA-covered service, and it is not a medical device. HomeTriage has no server of its own and does not save what you enter after you close it. In keyword mode, your answers are processed on your device. When the badge reads "AI reading on", the symptom description you type is sent to Claude to be read, and in languages other than English some of the app's replies are also sent to Claude to be translated. Claude's own privacy terms apply to that text. Because it is a general wellness tool, the privacy protections of HIPAA do not apply here. Never enter information you would not be comfortable sharing, and always confirm anything here with a licensed clinician. In an emergency, call 911.`;
+
+/* ---------------------- tiny i18n for the app frame ---------------------- */
+const STR={
+  en:{tagline:"Know how soon to get care",keyword:"keyword mode",ai:"AI reading on",
+    settings:"Settings",setHint:"Everything here stays on this device. Nothing is sent to a server.",
+    language:"Language",aloud:"Read results aloud",contact:"Trusted contact",
+    contactHint:"Save someone you trust. On urgent results you can call or text them in one tap.",
+    name:"Name",phone:"Phone number",about:"About you (optional)",
+    aboutHint:"A couple of facts help tune how urgent things are. Optional.",age:"Age",cond:"Health conditions",
+    mission:"Our mission",privacy:"Privacy & safety",save:"Save",placeholder:"Describe how you're feeling…",
+    greeting:"Hi, I'm your HomeTriage guide. Tell me how you're feeling in your own words, or tap a button below. I'll help you figure out how soon to get care.",
+    disclaimer:"This is a calm first read, not a diagnosis, and not a replacement for your doctor. If this is an emergency, call 911.",
+    pickPrompt:"Which of these is closest to what you're dealing with?",
+    yes:"Yes",no:"No",unsure:"Not sure",skipPhoto:"Skip the photo",restart:"Start over",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
+    qsPain:"Physical pain or injury",qsMSK:"Muscle, joint or back",qsMind:"Mental health",
+    qsResp:"Cough or cold",qsGI:"Stomach or nausea",qsElse:"Something else — I'll type it",
+    intro:"Sounds like",askIntro:"I'll ask a few quick questions to gauge how urgent this is.",
+    call911:"Tap to call 911",callName:"Call",textSummary:"Text summary",addContact:"Add a trusted contact",
+    summaryBtn:"Summary for my doctor",findUrgent:"Nearest urgent care",findER:"Nearest ER",whatToDo:"What to do",watchFor:"Watch for",
+    er911:"Call 911 now",seeUrgent:"Seek urgent care today",seeSoon:"See a clinician soon",selfcare:"Self-care is reasonable",
+    headUrgent:"Get evaluated promptly",headSoon:"Worth a professional look",headSelf:"You can likely manage this at home",headEr:"This pattern needs emergency care",
+    leadUrgent:"Your answers include a feature that can be serious. Go to urgent care or the ER today, or call your doctor's urgent line now.",
+    leadSoon:"This doesn't look like an emergency, but it's beyond simple self-care. Book a visit or telehealth in the next day or two, sooner if it worsens.",
+    leadSelf:"Nothing in your answers points to an emergency. Try self-care and watch how things go.",
+    watchLine:"<b>Call 911 or go to the ER</b> if you develop chest pain, trouble breathing, confusion, fainting, a stiff neck with fever, or symptoms that suddenly get much worse."},
+  es:{tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
+    settings:"Ajustes",setHint:"Todo aquí permanece en este dispositivo. No se envía a ningún servidor.",
+    language:"Idioma",aloud:"Leer resultados en voz alta",contact:"Contacto de confianza",
+    contactHint:"Guarde a alguien de confianza. En resultados urgentes puede llamar o enviar un mensaje con un toque.",
+    name:"Nombre",phone:"Número de teléfono",about:"Sobre usted (opcional)",
+    aboutHint:"Un par de datos ayudan a ajustar la urgencia. Opcional.",age:"Edad",cond:"Condiciones de salud",
+    mission:"Nuestra misión",privacy:"Privacidad y seguridad",save:"Guardar",placeholder:"Describa cómo se siente…",
+    greeting:"Hola, soy su guía de HomeTriage. Cuénteme cómo se siente con sus propias palabras, o toque un botón abajo. Le ayudaré a saber qué tan pronto buscar atención.",
+    disclaimer:"Esto es una primera orientación, no un diagnóstico, y no reemplaza a su médico. Si es una emergencia, llame al 911.",
+    pickPrompt:"¿Cuál de estos se parece más a lo que tiene?",
+    yes:"Sí",no:"No",unsure:"No estoy seguro",skipPhoto:"Omitir la foto",restart:"Empezar de nuevo",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
+    qsPain:"Dolor físico o lesión",qsMSK:"Músculo, articulación o espalda",qsMind:"Salud mental",
+    qsResp:"Tos o resfriado",qsGI:"Estómago o náuseas",qsElse:"Otra cosa — la escribo",
+    intro:"Parece",askIntro:"Le haré unas preguntas rápidas para medir qué tan urgente es.",
+    call911:"Toque para llamar al 911",callName:"Llamar a",textSummary:"Enviar resumen",addContact:"Agregar contacto de confianza",
+    summaryBtn:"Resumen para mi médico",findUrgent:"Centro de urgencias cercano",findER:"Sala de emergencias cercana",whatToDo:"Qué hacer",watchFor:"Esté atento a",
+    er911:"Llame al 911 ahora",seeUrgent:"Busque atención urgente hoy",seeSoon:"Vea a un médico pronto",selfcare:"El autocuidado es razonable",
+    headUrgent:"Evalúese pronto",headSoon:"Vale la pena una revisión profesional",headSelf:"Probablemente puede manejarlo en casa",headEr:"Este patrón necesita atención de emergencia",
+    leadUrgent:"Sus respuestas incluyen algo que puede ser serio. Vaya a atención urgente o a urgencias hoy, o llame ahora a la línea urgente de su médico.",
+    leadSoon:"No parece una emergencia, pero va más allá del autocuidado. Reserve una visita o telemedicina en uno o dos días, antes si empeora.",
+    leadSelf:"Nada en sus respuestas apunta a una emergencia. Pruebe el autocuidado y observe cómo evoluciona.",
+    watchLine:"<b>Llame al 911 o vaya a urgencias</b> si presenta dolor de pecho, dificultad para respirar, confusión, desmayo, cuello rígido con fiebre, o síntomas que de repente empeoran mucho."}
+};
+function T(k){return (STR[LANG]&&STR[LANG][k])||STR.en[k];}
+
+/* ---------------------- DOM helpers ---------------------- */
+const stream=document.getElementById('stream');
+const input=document.getElementById('input');
+const sendBtn=document.getElementById('sendBtn');
+const photoBtn=document.getElementById('photoBtn');
+const photoInput=document.getElementById('photoInput');
+const micBtn=document.getElementById('micBtn');
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+function scroll(){stream.scrollTop=stream.scrollHeight;}
+function stripTags(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent||"";}
+
+function speak(htmlOrText){
+  if(!READ_ALOUD)return;
+  try{
+    if(typeof window!=='undefined'&&window.speechSynthesis){
+      const u=new SpeechSynthesisUtterance(stripTags(htmlOrText));
+      u.lang=LANG==='es'?'es-ES':'en-US';
+      window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+function bubbleUser(text){
+  const m=document.createElement('div');m.className='msg me';
+  m.innerHTML='<div class="av">🧑</div><div class="bubble"></div>';
+  m.querySelector('.bubble').textContent=text;stream.appendChild(m);scroll();
+}
+function bubbleBot(html,opts){
+  const m=document.createElement('div');m.className='msg bot';
+  m.innerHTML='<div class="av">✚</div><div class="bubble"></div>';
+  m.querySelector('.bubble').innerHTML=html;
+  if(opts&&opts.length){
+    const wrap=document.createElement('div');wrap.className='opts';
+    opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.label;
+      b.onclick=()=>o.onClick();wrap.appendChild(b);});
+    m.querySelector('.bubble').appendChild(wrap);
+  }
+  stream.appendChild(m);scroll();speak(html);return m;
+}
+function showTyping(){
+  const m=document.createElement('div');m.className='msg bot';
+  m.innerHTML='<div class="av">✚</div><div class="bubble"><span class="typing"><span></span><span></span><span></span></span></div>';
+  stream.appendChild(m);scroll();return m;
+}
+
+/* ---------------------- AI bridge (subscription) + translation ---------------------- */
+function aiEnabled(){return !!((window.claude&&typeof window.claude.complete==='function')||(window.cowork&&typeof window.cowork.askClaude==='function'));}
+async function aiComplete(prompt){
+  if(window.claude&&typeof window.claude.complete==='function')return await window.claude.complete(prompt);
+  if(window.cowork&&typeof window.cowork.askClaude==='function'){
+    const r=await window.cowork.askClaude(prompt,[]);
+    if(typeof r==='string')return r;
+    if(r&&typeof r==='object')return r.text||r.content||r.completion||r.output||JSON.stringify(r);
+  }
+  throw new Error('no AI provider');
+}
+function refreshBadge(){
+  const b=document.getElementById('modeBadge');
+  if(aiEnabled()){b.textContent='✦ '+T('ai');b.classList.add('ai');}
+  else{b.textContent='⌨ '+T('keyword');b.classList.remove('ai');}
+}
+/* Translate dynamic (cluster) text to the chosen language when AI is on.
+   Frame strings already come localized from STR, so they skip this. */
+async function tr(text){
+  if(LANG==='en'||!text)return text;
+  const key=LANG+'::'+text;
+  if(trCache.has(key))return trCache.get(key);
+  if(!aiEnabled())return text;
+  try{
+    const out=(await aiComplete(`Translate this short medical-triage text to ${LANG==='es'?'Spanish':LANG}. Keep it simple and clear, preserve any HTML tags and numbers exactly, and return only the translation with no quotes:\n\n${text}`)).trim();
+    trCache.set(key,out);return out;
+  }catch(e){return text;}
+}
+/* say(): typing indicator -> delay -> render (translating dynamic html if needed) */
+async function say(html,opts,dynamic){
+  const t=showTyping();
+  await delay(420+Math.random()*200);
+  t.remove();
+  let out=dynamic?await tr(html):html;
+  return bubbleBot(out,opts);
+}
+
+async function classifyWithLLM(text){
+  const prompt=`You are a medical TRIAGE INTAKE classifier. You do NOT diagnose and you do NOT pick treatments.
+Read the patient's free-text description and respond with ONLY a JSON object, no prose, no code fences:
+{"emergency": boolean, "emergencyReason": string, "category": string, "restated": string}
+Rules:
+- Set "emergency" true if the text suggests ANY potentially life-threatening red flag: chest pain or pressure; stroke signs; severe trouble breathing; anaphylaxis or throat/lip/tongue swelling; uncontrolled bleeding; coughing or vomiting blood; sudden worst-ever headache; stiff neck with fever; seizure, fainting, or unresponsiveness; or any thoughts of self-harm. When in doubt about danger, set it true.
+- "category" MUST be exactly one of: ${CATEGORY_KEYS.join(', ')}. If nothing fits, use "unknown".
+- "restated" is a short, neutral one-line restatement of the complaint (no diagnosis).
+Bias toward caution. Output JSON only.
+
+Patient description: """${text}"""`;
+  let raw=await aiComplete(prompt);
+  raw=(raw||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
+  const m=raw.match(/\{[\s\S]*\}/);if(m)raw=m[0];
+  return JSON.parse(raw);
+}
+
+/* ---------------------- conversation flow ---------------------- */
+async function start(){
+  state=freshState();stream.innerHTML='';photoBtn.style.display='none';
+  if(window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}}
+  await say(T('greeting'));
+  await say(T('disclaimer'));
+  bubbleBot("", quickStarts());
+}
+function quickStarts(){
+  return [
+    {label:T('qsPain'),onClick:()=>pickCluster('injury')},
+    {label:T('qsMSK'),onClick:()=>pickCluster('musculoskeletal')},
+    {label:T('qsMind'),onClick:()=>pickCluster('mentalHealth')},
+    {label:T('qsResp'),onClick:()=>pickCluster('respiratory')},
+    {label:T('qsGI'),onClick:()=>pickCluster('gi')},
+    {label:T('qsElse'),onClick:()=>input.focus()}
+  ];
+}
+function detectRedFlag(text){const t=text.toLowerCase();for(const f of RED_FLAGS)for(const kw of f.k)if(t.includes(kw))return f;return null;}
+function detectCluster(text){const t=text.toLowerCase();let best=null,bh=0;for(const k in CLUSTERS){let h=0;CLUSTERS[k].match.forEach(mm=>{if(t.includes(mm))h++;});if(h>bh){bh=h;best=k;}}return{key:best,hits:bh};}
+
+async function handleIntake(text){
+  const rf=detectRedFlag(text);
+  if(rf)return showEmergency(rf.why);
+  if(aiEnabled()){
+    const t=showTyping();
+    try{
+      const r=await classifyWithLLM(text);t.remove();
+      if(r.emergency)return showEmergency(r.emergencyReason||"Your description matched a potentially serious pattern.");
+      if(r.restated)await say(T('intro')+`: <i>${r.restated}</i>`,null,true);
+      if(r.category&&CLUSTERS[r.category])return pickCluster(r.category);
+    }catch(e){
+      t.remove();
+      const d=detectCluster(text);if(d.key&&d.hits>0)return pickCluster(d.key);
+    }
+  } else {
+    const d=detectCluster(text);if(d.key&&d.hits>0)return pickCluster(d.key);
+  }
+  state.phase="clarify";
+  await say(T('pickPrompt'),[
+    {label:T('qsResp'),onClick:()=>pickCluster('respiratory')},
+    {label:T('qsGI'),onClick:()=>pickCluster('gi')},
+    {label:"Headache",onClick:()=>pickCluster('head')},
+    {label:"Skin / rash / wound",onClick:()=>pickCluster('skin')},
+    {label:T('qsMSK'),onClick:()=>pickCluster('musculoskeletal')},
+    {label:T('qsPain'),onClick:()=>pickCluster('injury')},
+    {label:T('qsMind'),onClick:()=>pickCluster('mentalHealth')},
+    {label:"Eyes / vision",onClick:()=>pickCluster('eye')},
+    {label:"Ear / hearing",onClick:()=>pickCluster('ear')},
+    {label:"Tooth / mouth",onClick:()=>pickCluster('dental')},
+    {label:"Allergies",onClick:()=>pickCluster('allergy')},
+    {label:"Dizziness / faint",onClick:()=>pickCluster('dizziness')},
+    {label:"Urinary / burning",onClick:()=>pickCluster('urinary')},
+    {label:"Just feel unwell",onClick:()=>pickCluster('general')}
+  ]);
+}
+
+async function pickCluster(key){
+  state.cluster=key;state.phase="follow";state.qIndex=0;state.score=CLUSTERS[key].base;
+  const label=await tr(CLUSTERS[key].label);
+  await say(`${T('intro')} <b>${label}</b>. ${T('askIntro')}`);
+  askNext();
+}
+async function askNext(){
+  const c=CLUSTERS[state.cluster];
+  if(state.qIndex>=c.follow.length)return afterQuestions();
+  const q=c.follow[state.qIndex];
+  const qText=await tr(q.q);
+  await say(qText,[
+    {label:T('yes'),onClick:()=>answer(true)},
+    {label:T('no'),onClick:()=>answer(false)},
+    {label:T('unsure'),onClick:()=>answer(null)}
+  ]);
+}
+function answer(val){
+  const c=CLUSTERS[state.cluster];const q=c.follow[state.qIndex];
+  bubbleUser(val===true?T('yes'):val===false?T('no'):T('unsure'));
+  if(val===true)state.score+=q.bump;
+  if(val===null)state.score+=Math.min(1,q.bump);
+  state.answers.push({q:q.q,val});
+  state.qIndex++;askNext();
+}
+const SPECIFIC_COND=['respiratory','dizziness','general','skin','injury','gi','urinary'];
+function maxConditionBump(cluster){return Math.min(2,1+(SPECIFIC_COND.includes(cluster)?1:0));}
+function tierOf(sc){return sc>=3?3:sc>=2?2:1;}
+async function afterQuestions(){
+  if(await maybeAskConditions())return;
+  maybePhotoThenResult();
+}
+async function maybeAskConditions(){
+  const cl=state.cluster;
+  const unknown = PROFILE.conditions.length===0 && PROFILE.age==null;
+  const wouldChange = tierOf(state.score) < tierOf(state.score+maxConditionBump(cl));
+  if(!state.askedConditions && unknown && wouldChange){
+    state.askedConditions=true;
+    await say(T('condQ'),[
+      {label:T('condYes'),onClick:()=>{state.condBump=maxConditionBump(cl);maybePhotoThenResult();}},
+      {label:T('condNo'),onClick:()=>{maybePhotoThenResult();}}
+    ]);
+    return true;
+  }
+  return false;
+}
+async function maybePhotoThenResult(){
+  const c=CLUSTERS[state.cluster];const ambiguous=(state.score===2);
+  if(!state.askedPhoto&&(c.needsPhoto||ambiguous)&&!state.photo){
+    state.askedPhoto=true;state.phase="photo";photoBtn.style.display='flex';
+    await say("Text only gets me so far here. A clear photo of the affected area would help. Tap the camera to add one, or skip it.",
+      [{label:T('skipPhoto'),onClick:()=>{photoBtn.style.display='none';showResult();}}]);
+    return;
+  }
+  showResult();
+}
+function onPhoto(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    state.photo=e.target.result;
+    const mm=document.createElement('div');mm.className='msg me';
+    mm.innerHTML='<div class="av">🧑</div><div class="bubble"><span class="photoChip"><img src="'+state.photo+'"> photo added</span></div>';
+    stream.appendChild(mm);scroll();photoBtn.style.display='none';
+    if(state.score<2)state.score=2;
+    showResult();
+  };
+  reader.readAsDataURL(file);
+}
+
+function profileBump(cluster){
+  let b=0;const c=PROFILE.conditions;
+  if(PROFILE.age!=null){if(PROFILE.age>=65)b+=1;if(PROFILE.age<=1)b+=1;}
+  if(c.includes('immune'))b+=1;
+  if(c.includes('lung')&&cluster==='respiratory')b+=1;
+  if(c.includes('heart')&&['respiratory','dizziness','general'].includes(cluster))b+=1;
+  if(c.includes('diabetes')&&['skin','injury'].includes(cluster))b+=1;
+  if(c.includes('pregnant')&&['gi','urinary','general','dizziness'].includes(cluster))b+=1;
+  return Math.min(b,2);
+}
+
+function caregiverHTML(){
+  if(CONTACT.phone){
+    const body=encodeURIComponent(buildSummary());
+    return '<div class="actrow"><a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+T('callName')+' '+(CONTACT.name||'')+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
+  }
+  return '<div class="actrow"><button class="actbtn" onclick="openSettings()">➕ '+T('addContact')+'</button></div>';
+}
+function summaryButtonHTML(){return '<div class="actrow"><button class="actbtn" onclick="openSummary()">📄 '+T('summaryBtn')+'</button></div>';}
+function findCareHTML(mode){
+  var er='<a class="actbtn" href="https://www.google.com/maps/search/emergency+room+near+me" target="_blank" rel="noopener">📍 '+T('findER')+'</a>';
+  var uc='<a class="actbtn" href="https://www.google.com/maps/search/urgent+care+near+me" target="_blank" rel="noopener">📍 '+T('findUrgent')+'</a>';
+  var inner=mode==='er'?er:mode==='uc'?uc:uc+er;
+  return '<div class="actrow">'+inner+'</div>';
+}
+
+async function showEmergency(why){
+  state.phase="done";
+  const w=await tr(why);
+  const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span><h3>'+T('headEr')+'</h3>'
+    +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+w+'</p>'
+    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+caregiverHTML()+findCareHTML('er')
+    +'<div class="why">Your description matched an emergency red-flag rule. You always tap the button yourself; the app never calls on its own.</div></div>';
+  await say(html);addRestart();
+}
+async function showResult(){
+  state.phase="done";
+  const c=CLUSTERS[state.cluster];
+  let score=state.score+profileBump(state.cluster)+(state.condBump||0);
+  let tier=score>=3?3:score>=2?2:1;
+  let cls,label,head,lead,list;
+  if(tier===3){cls="red";label="⚠️ "+T('seeUrgent');head=T('headUrgent');lead=T('leadUrgent');list=c.soon;}
+  else if(tier===2){cls="amber";label="🩺 "+T('seeSoon');head=T('headSoon');lead=T('leadSoon');list=c.soon;}
+  else{cls="green";label="🏠 "+T('selfcare');head=T('headSelf');lead=T('leadSelf');list=c.selfcare;}
+  const items=(await Promise.all(list.map(x=>tr(x)))).map(x=>'<li>'+x+'</li>').join('');
+  const watch=await tr(T('watchLine'));
+  const showCaregiver=tier>=2?caregiverHTML():"";
+  const findCare=tier>=2?findCareHTML(tier===3?"both":"uc"):"";
+  const pb=profileBump(state.cluster);
+  const html='<div class="card '+cls+'"><span class="tier">'+label+'</span><h3>'+head+'</h3>'
+    +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+lead+'</p>'
+    +'<h3>'+T('whatToDo')+'</h3><ul>'+items+'</ul>'
+    +'<h3>'+T('watchFor')+'</h3><ul><li>'+watch+'</li></ul>'
+    +showCaregiver+findCare+summaryButtonHTML()
+    +'<div class="why">This is guidance on how soon to get care, not a diagnosis. Urgency score '+score+((pb||state.condBump)?T('condAdj'):'')+'.</div></div>';
+  await say(html);addRestart();
+}
+function addRestart(){
+  const b=document.createElement('button');b.className='restart';b.textContent='↺ '+T('restart');
+  b.onclick=start;stream.appendChild(b);scroll();
+}
+
+/* ---------------------- visit summary ---------------------- */
+function buildSummary(){
+  const d=new Date().toLocaleString();
+  let s='HomeTriage check — '+d+'\n';
+  if(state&&state.cluster)s+='Area: '+CLUSTERS[state.cluster].label+'\n';
+  if(PROFILE.age!=null)s+='Age: '+PROFILE.age+'\n';
+  if(PROFILE.conditions.length)s+='Conditions: '+PROFILE.conditions.join(', ')+'\n';
+  if(state&&state.answers&&state.answers.length){
+    s+='\nResponses:\n';
+    state.answers.forEach(a=>{s+='- '+a.q+' '+(a.val===true?'Yes':a.val===false?'No':'Not sure')+'\n';});
+  }
+  s+='\nNote: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a clinician.';
+  return s;
+}
+function openSummary(){document.getElementById('summaryText').value=buildSummary();document.getElementById('sumModal').classList.add('open');}
+
+/* ---------------------- input wiring ---------------------- */
+async function send(){
+  const text=input.value.trim();if(!text)return;
+  input.value='';input.style.height='auto';
+  bubbleUser(text);
+  if(!state||state.phase==="done")state=freshState();
+  if(state.phase==="intake"||state.phase==="clarify"){handleIntake(text);}
+  else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why);return;}await say("Got it. Use the buttons above to answer, or tap the camera if I asked for a photo.");}
+}
+sendBtn.onclick=send;
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';});
+photoBtn.onclick=()=>photoInput.click();
+photoInput.onchange=e=>{if(e.target.files[0])onPhoto(e.target.files[0]);};
+
+/* ---------------------- voice input ---------------------- */
+let recog=null;
+(function setupVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return;
+  micBtn.style.display='flex';
+  recog=new SR();recog.interimResults=false;recog.maxAlternatives=1;
+  recog.onresult=ev=>{const t=ev.results[0][0].transcript;input.value=(input.value?input.value+' ':'')+t;input.focus();};
+  recog.onend=()=>micBtn.classList.remove('rec');
+  recog.onerror=()=>micBtn.classList.remove('rec');
+  micBtn.onclick=()=>{
+    recog.lang=LANG==='es'?'es-ES':'en-US';
+    if(micBtn.classList.contains('rec')){try{recog.stop();}catch(e){}micBtn.classList.remove('rec');}
+    else{try{recog.start();micBtn.classList.add('rec');}catch(e){}}
+  };
+})();
+
+/* ---------------------- dark mode ---------------------- */
+const darkBtn=document.getElementById('darkBtn');
+function applyTheme(dark){document.documentElement.setAttribute('data-theme',dark?'dark':'light');darkBtn.textContent=dark?'☀️':'🌙';}
+darkBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')!=='dark');
+
+/* ---------------------- settings ---------------------- */
+const setModal=document.getElementById('setModal');
+function applyFrameStrings(){
+  document.getElementById('tagline').textContent=T('tagline');
+  document.getElementById('setTitle').textContent=T('settings');
+  document.getElementById('setHint').textContent=T('setHint');
+  document.getElementById('lblLanguage').textContent=T('language');
+  document.getElementById('lblAloud').textContent=T('aloud');
+  document.getElementById('lblContact').textContent=T('contact');
+  document.getElementById('contactHint').textContent=T('contactHint');
+  document.getElementById('lblCName').textContent=T('name');
+  document.getElementById('lblCPhone').textContent=T('phone');
+  document.getElementById('lblAbout').textContent=T('about');
+  document.getElementById('aboutHint').textContent=T('aboutHint');
+  document.getElementById('lblAge').textContent=T('age');
+  document.getElementById('lblCond').textContent=T('cond');
+  document.getElementById('lblMission').textContent=T('mission');
+  document.getElementById('lblPrivacy').textContent=T('privacy');
+  document.getElementById('setSave').textContent=T('save');
+  input.placeholder=T('placeholder');
+  document.getElementById('missionText').textContent=MISSION;
+  document.getElementById('privacyText').textContent=PRIVACY;
+  refreshBadge();
+}
+function openSettings(){
+  document.getElementById('langSel').value=LANG;
+  document.getElementById('aloudChk').checked=READ_ALOUD;
+  document.getElementById('cName').value=CONTACT.name;
+  document.getElementById('cPhone').value=CONTACT.phone;
+  document.getElementById('ageIn').value=PROFILE.age==null?'':PROFILE.age;
+  document.querySelectorAll('#condBox input').forEach(i=>{i.checked=PROFILE.conditions.includes(i.value);});
+  setModal.classList.add('open');
+}
+document.getElementById('setBtn').onclick=openSettings;
+document.getElementById('setSave').onclick=()=>{
+  LANG=document.getElementById('langSel').value;
+  READ_ALOUD=document.getElementById('aloudChk').checked;
+  CONTACT.name=document.getElementById('cName').value.trim();
+  CONTACT.phone=document.getElementById('cPhone').value.replace(/[^0-9+]/g,'');
+  const a=parseInt(document.getElementById('ageIn').value,10);PROFILE.age=isNaN(a)?null:a;
+  PROFILE.conditions=[...document.querySelectorAll('#condBox input:checked')].map(i=>i.value);
+  applyFrameStrings();
+  setModal.classList.remove('open');
+};
+setModal.onclick=e=>{if(e.target===setModal)setModal.classList.remove('open');};
+
+/* summary modal */
+const sumModal=document.getElementById('sumModal');
+document.getElementById('sumClose').onclick=()=>sumModal.classList.remove('open');
+document.getElementById('sumCopy').onclick=()=>{const t=document.getElementById('summaryText');t.select();try{document.execCommand('copy');}catch(e){}document.getElementById('sumCopy').textContent='Copied';setTimeout(()=>document.getElementById('sumCopy').textContent='Copy',1200);};
+sumModal.onclick=e=>{if(e.target===sumModal)sumModal.classList.remove('open');};
+
+/* ---------------------- boot ---------------------- */
+applyFrameStrings();
+applyTheme(false);
+start();
+</script>
+</body>
+</html>
