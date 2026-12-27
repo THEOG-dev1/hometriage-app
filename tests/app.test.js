@@ -10,8 +10,8 @@ const between = (from, to) => html.slice(html.indexOf(from), html.indexOf(to));
 const code =
   between('const {checkEmergency,normalize}', '/* ---------------------- app state') +
   between('const STR={', 'function T(k)') +
-  '\n({ CLUSTERS, ES, MATCH_ES, STR, detectCluster });';
-const { CLUSTERS, ES, MATCH_ES, STR, detectCluster } = vm.runInNewContext(code);
+  '\n({ CLUSTERS, ES, MATCH_ES, STR, WHO, WATCH, detectCluster, questionsFor, adviceFor });';
+const { CLUSTERS, ES, MATCH_ES, STR, WHO, WATCH, detectCluster, questionsFor, adviceFor } = vm.runInNewContext(code);
 
 test('every question and piece of advice has a Spanish version', () => {
   for (const c of Object.values(CLUSTERS)) {
@@ -61,4 +61,31 @@ test('every file saved for offline use exists', () => {
   for (const file of JSON.parse(files.replaceAll("'", '"'))) assert.ok(existsSync(join(root, file)), file);
   const { icons } = JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
   for (const { src } of icons) assert.ok(existsSync(join(root, src)), src);
+});
+
+test('every new medical question and warning sign has a source and Spanish', () => {
+  for (const { ask = [] } of Object.values(WHO)) {
+    for (const f of ask) assert.ok(f.src.length && f.es && ES[f.q] === f.es, f.q);
+  }
+  for (const key of Object.keys(CLUSTERS)) {
+    assert.ok(WATCH[key].src.length, key);
+    assert.equal(WATCH[key].en.length, WATCH[key].es.length, key);
+  }
+});
+
+test('children get their own fever questions, not the adult one', () => {
+  for (const key of ['respiratory', 'general']) {
+    assert.ok(questionsFor(key, 'adult').some((f) => f.q.includes('103')));
+    for (const who of ['newborn', 'infant', 'child']) {
+      assert.ok(!questionsFor(key, who).some((f) => f.q.includes('103')), `${key} ${who}`);
+    }
+  }
+});
+
+test('no medicine is suggested for children or in pregnancy', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const who of ['newborn', 'infant', 'child', 'pregnant']) {
+      assert.ok(!/OTC|honey|anti-inflammatory|antihistamine/.test(adviceFor([...c.selfcare, ...c.soon], who).join()), c.label);
+    }
+  }
 });

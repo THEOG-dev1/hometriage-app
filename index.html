@@ -644,6 +644,63 @@ const ES={
   "OTC fever reducers per label can help you feel better.":"Los medicamentos de venta libre para la fiebre, según la etiqueta, pueden ayudarle a sentirse mejor.",
   "Symptoms that linger beyond two weeks or keep worsening should be checked.":"Los síntomas que duran más de dos semanas o siguen empeorando deben ser revisados."
 };
+/* ---- Who the check is for: extra questions asked first ----
+   DRAFT, not yet reviewed by a clinician. src: where each threshold comes from. */
+const FEVER='https://medlineplus.gov/ency/article/003090.htm',BABY='https://medlineplus.gov/ency/patientinstructions/000319.htm',
+  AAP='https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/when-to-call-the-pediatrician.aspx',
+  CDC='https://www.cdc.gov/hearher/maternal-warning-signs/index.html',ERADULT='https://medlineplus.gov/ency/patientinstructions/000593.htm';
+const WHO={
+  adult:{},
+  newborn:{base:2,young:true,ask:[
+    {q:"Is the baby hard to wake, impossible to calm, having trouble breathing, or blue around the lips?",es:"¿Es difícil despertar al bebé, no hay forma de calmarlo, le cuesta respirar o tiene los labios azules?",bump:3,er:true,src:[BABY]},
+    {q:"Is the baby's temperature 100.4°F (38°C) or higher?",es:"¿La temperatura del bebé es de 38 °C (100.4 °F) o más?",bump:3,src:[BABY,AAP]},
+    {q:"Has the baby had no wet diaper in 8 hours, or no tears when crying?",es:"¿El bebé lleva 8 horas sin mojar el pañal, o llora sin lágrimas?",bump:3,src:[BABY]}]},
+  infant:{young:true,ask:[
+    {q:"Is the child hard to wake, impossible to calm, having trouble breathing, or blue around the lips?",es:"¿Es difícil despertar al niño, no hay forma de calmarlo, le cuesta respirar o tiene los labios azules?",bump:3,er:true,src:[BABY]},
+    {q:"Is there a fever of 102.2°F (39°C) or higher, or a fever lasting more than 24 hours?",es:"¿Tiene fiebre de 39 °C (102.2 °F) o más, o fiebre que ha durado más de 24 horas?",bump:3,src:[FEVER,AAP]},
+    {q:"Has the child had no wet diaper in 8 hours, or no tears when crying?",es:"¿El niño lleva 8 horas sin mojar el pañal, o llora sin lágrimas?",bump:3,src:[BABY]}]},
+  child:{young:true,ask:[
+    {q:"Is the child hard to wake, confused, unable to walk, or having trouble breathing?",es:"¿Es difícil despertar al niño, está confundido, no puede caminar o le cuesta respirar?",bump:3,er:true,src:[FEVER]},
+    {q:"Does the fever keep going above 104°F (40°C)?",es:"¿La fiebre sube una y otra vez a más de 40 °C (104 °F)?",bump:3,src:[AAP]},
+    {q:"Has a fever lasted more than 3 days?",es:"¿La fiebre ha durado más de 3 días?",bump:2,src:[AAP]}]},
+  older:{ask:[
+    {q:"Is there new confusion, or sudden weakness or trouble walking?",es:"¿Hay confusión nueva, o debilidad o dificultad para caminar que empezó de repente?",bump:3,er:true,src:[ERADULT]}]},
+  pregnant:{careful:true,ask:[
+    {q:"Is there chest pain, trouble breathing, or fainting?",es:"¿Tiene dolor de pecho, dificultad para respirar o desmayos?",bump:3,er:true,src:[CDC]},
+    {q:"Is there a fever of 100.4°F (38°C) or higher, a severe headache, vision changes, or severe belly pain?",es:"¿Tiene fiebre de 38 °C (100.4 °F) o más, un dolor de cabeza fuerte, cambios en la visión o un dolor fuerte en el vientre?",bump:3,src:[CDC]},
+    {q:"Is there extreme swelling of the hands or face, or swelling, redness or pain in one leg or arm?",es:"¿Tiene mucha hinchazón en las manos o la cara, o hinchazón, enrojecimiento o dolor en una pierna o un brazo?",bump:3,src:[CDC]},
+    {q:"Is there vaginal bleeding beyond spotting, leaking fluid, or a baby moving less than usual?",es:"¿Tiene sangrado vaginal más que un manchado, pérdida de líquido, o el bebé se mueve menos de lo normal?",bump:3,src:[CDC]}]}
+};
+/* ---- What to watch for, by category. DRAFT, not yet reviewed by a clinician. ---- */
+const ML='https://medlineplus.gov/ency/';
+const WATCH={
+  respiratory:{src:[ML+'patientinstructions/000466.htm'],en:["Trouble breathing, or sudden chest or belly pain","Acting strangely, or sudden dizziness","Severe vomiting that doesn't stop","No improvement after 10 days"],es:["Dificultad para respirar, o dolor repentino en el pecho o el vientre","Comportamiento extraño o mareo repentino","Vómito fuerte que no para","Falta de mejoría después de 10 días"]},
+  gi:{src:[ML+'article/003120.htm'],en:["Sudden, sharp belly pain, or a hard, tender belly","Blood in vomit or stool","Not being able to keep liquids down","Pain that gets worse or doesn't improve in 24 to 48 hours"],es:["Dolor de vientre repentino y agudo, o vientre duro y sensible","Sangre en el vómito o las heces","No poder retener líquidos","Dolor que empeora o no mejora en 24 a 48 horas"]},
+  head:{src:[ML+'article/003024.htm'],en:["A sudden, explosive headache, or the worst ever","Slurred speech, vision changes, confusion, or trouble moving an arm or leg","Fever, stiff neck, or vomiting with the headache","A headache that gets worse over 24 hours"],es:["Un dolor de cabeza repentino y muy fuerte, o el peor de su vida","Dificultad para hablar, cambios en la visión, confusión o problemas para mover un brazo o una pierna","Fiebre, cuello rígido o vómito junto con el dolor de cabeza","Un dolor de cabeza que empeora durante 24 horas"]},
+  skin:{src:[ML+'article/003220.htm'],en:["Trouble breathing, a tight throat, or a swollen face","A purple rash that looks like a bruise","Fever, or joint pain","Red streaks, swelling, or very tender skin"],es:["Dificultad para respirar, garganta cerrada o cara hinchada","Un sarpullido morado que parece un moretón","Fiebre o dolor en las articulaciones","Líneas rojas, hinchazón o piel muy sensible"]},
+  urinary:{src:[ML+'article/000521.htm'],en:["Fever or chills","Pain in the back or side","Vomiting","Symptoms that come back after treatment"],es:["Fiebre o escalofríos","Dolor en la espalda o el costado","Vómito","Síntomas que regresan después del tratamiento"]},
+  musculoskeletal:{src:[ML+'article/007425.htm'],en:["Loss of bladder or bowel control","Weakness or numbness in the leg, thigh or buttocks","Fever with back pain","Pain that gets worse lying down or wakes you at night"],es:["Pérdida de control de la vejiga o los intestinos","Debilidad o entumecimiento en la pierna, el muslo o las nalgas","Fiebre con dolor de espalda","Dolor que empeora al acostarse o que lo despierta de noche"]},
+  eye:{src:[ML+'article/003032.htm'],en:["Any loss of vision","Severe pain, or pain that doesn't go away","More redness, swelling, discharge or pressure"],es:["Cualquier pérdida de visión","Dolor fuerte o que no se quita","Más enrojecimiento, hinchazón, secreción o presión"]},
+  ear:{src:[ML+'article/003046.htm'],en:["High fever or severe pain","Swelling around the ear, dizziness, or weak face muscles","Severe pain that suddenly stops","No improvement in 24 to 48 hours"],es:["Fiebre alta o dolor fuerte","Hinchazón alrededor de la oreja, mareo o debilidad en los músculos de la cara","Dolor fuerte que se quita de repente","Falta de mejoría en 24 a 48 horas"]},
+  dental:{src:[ML+'article/003067.htm'],en:["Fever or earache","Pain when opening the mouth wide","Pain that is severe or lasts more than a day or two"],es:["Fiebre o dolor de oído","Dolor al abrir mucho la boca","Dolor fuerte o que dura más de uno o dos días"]},
+  allergy:{src:[ML+'article/000844.htm'],en:["Trouble breathing or swallowing, or wheezing","Swelling of the face, eyes or tongue","Hives together with dizziness or vomiting"],es:["Dificultad para respirar o tragar, o silbidos al respirar","Hinchazón de la cara, los ojos o la lengua","Ronchas junto con mareo o vómito"]},
+  mentalHealth:{src:[ML+'article/003211.htm',ML+'patientinstructions/000593.htm'],en:["Any thoughts of harming yourself: call or text 988 right away","Fears you can't control, or panic","Not being able to work or function at home"],es:["Cualquier pensamiento de hacerse daño: llame o envíe un mensaje al 988 de inmediato","Miedos que no puede controlar, o pánico","No poder trabajar o funcionar en casa"]},
+  injury:{src:[ML+'article/000028.htm'],en:["After a hit to the head: unusual sleepiness, confusion or strange behavior","A severe headache or stiff neck, a seizure, or vomiting more than once","Not being able to move an arm or leg","Fainting, even briefly"],es:["Después de un golpe en la cabeza: sueño inusual, confusión o comportamiento extraño","Dolor de cabeza fuerte o cuello rígido, una convulsión o vómito más de una vez","No poder mover un brazo o una pierna","Desmayo, aunque sea breve"]},
+  dizziness:{src:[ML+'article/003093.htm'],en:["Chest pain, shortness of breath, or an irregular heartbeat","Changes in vision or speech, or weakness","Fainting","Trouble keeping fluids down"],es:["Dolor de pecho, falta de aire o latidos irregulares","Cambios en la visión o el habla, o debilidad","Desmayo","No poder retener líquidos"]},
+  general:{src:[FEVER,ML+'article/003088.htm'],en:["Fever that stays above 103°F (39.4°C), or lasts more than 2 to 3 days","Confusion, or being very hard to wake","Little or no urine","A new rash or bruises"],es:["Fiebre que sigue por encima de 39.4 °C (103 °F), o que dura más de 2 a 3 días","Confusión, o mucha dificultad para despertar","Poca o ninguna orina","Un sarpullido o moretones nuevos"]}
+};
+for(const g of Object.values(WHO))for(const x of g.ask||[])ES[x.q]=x.es;
+/* The adult fever question is replaced by the ones above for anyone under 18. */
+const ADULT_FEVER=["Do you have a fever over 103°F (39.4°C), or a fever lasting more than 3 days?","Is your fever over 103°F (39.4°C) or lasting more than 3 days?"];
+function questionsFor(key,who){
+  const g=WHO[who]||{};
+  return [...(g.ask||[]),...CLUSTERS[key].follow.filter(f=>!(g.young&&ADULT_FEVER.includes(f.q)))];
+}
+/* No suggestions of medicine for children or in pregnancy. */
+function adviceFor(list,who){
+  const g=WHO[who]||{};
+  return g.young||g.careful?list.filter(x=>!/\bOTC\b|\bhoney\b/.test(x)):list;
+}
 /* Spanish words that point to each category. */
 const MATCH_ES={
   respiratory:["tos","garganta","mocos","congestion","congestionado","congestionada","estornud","resfriado","resfrio","gripe","gripa"],
@@ -679,7 +736,7 @@ function detectCluster(text){
 
 /* ---------------------- app state & settings ---------------------- */
 let state=null;
-function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,score:0,askedConditions:false,condBump:0,words:[],result:null,time:new Date()};}
+function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,score:0,askedConditions:false,condBump:0,who:null,questions:[],words:[],result:null,time:new Date()};}
 const CONTACT={name:"",phone:""};
 const PROFILE={age:null,conditions:[]};
 let LANG="en";
@@ -715,6 +772,9 @@ const STR={
     leadSelf:"Nothing in your answers points to an emergency. Try self-care and watch how things go.",
     watchLine:"<b>Call 911 or go to the ER</b> if you develop chest pain, trouble breathing, confusion, fainting, a stiff neck with fever, or symptoms that suddenly get much worse.",
     pkHead:"Headache",pkSkin:"Skin / rash / wound",pkEye:"Eyes / vision",pkEar:"Ear / hearing",pkDental:"Tooth / mouth",pkAllergy:"Allergies",pkDizzy:"Dizziness / faint",pkUrinary:"Urinary / burning",pkGeneral:"Just feel unwell",
+    whoQ:"Who is this for? Answer the questions for that person.",w_adult:"Adult",w_newborn:"Baby under 3 months",w_infant:"Baby or toddler, 3 months to 2 years",w_child:"Child, 2 to 17",w_older:"Adult 65 or older",w_pregnant:"Pregnant, or was in the last year",
+    askMedsChild:"Ask a doctor or pharmacist before giving a child any medicine.",askMedsPreg:"Ask a doctor or pharmacist before taking any medicine.",
+    watchIntro:"Get medical help sooner if you notice:",againTitle:"Check again",againSelf:"Check again in 24 hours, or right away if anything changes.",againSoon:"If you haven't been seen in 12 hours, check again. Check right away if anything changes.",remind:"Add a reminder",remindTitle:"HomeTriage: check again",
     erYes:"You said yes to a warning sign that needs emergency care.",erAI:"Your description matched a potentially serious pattern.",
     erWhy:"This matched one of the app's emergency rules. You always tap the button yourself; the app never calls on its own.",
     resWhy:"This is guidance on how soon to get care, not a diagnosis. Urgency score",
@@ -752,6 +812,9 @@ const STR={
     leadSelf:"Nada en sus respuestas apunta a una emergencia. Pruebe el autocuidado y observe cómo evoluciona.",
     watchLine:"<b>Llame al 911 o vaya a urgencias</b> si presenta dolor de pecho, dificultad para respirar, confusión, desmayo, cuello rígido con fiebre, o síntomas que de repente empeoran mucho.",
     pkHead:"Dolor de cabeza",pkSkin:"Piel / sarpullido / herida",pkEye:"Ojos / visión",pkEar:"Oído / audición",pkDental:"Dientes / boca",pkAllergy:"Alergias",pkDizzy:"Mareo / desmayo",pkUrinary:"Orina / ardor",pkGeneral:"Solo me siento mal",
+    whoQ:"¿Para quién es esto? Responda las preguntas sobre esa persona.",w_adult:"Adulto",w_newborn:"Bebé de menos de 3 meses",w_infant:"Bebé o niño pequeño, de 3 meses a 2 años",w_child:"Niño, de 2 a 17 años",w_older:"Adulto de 65 años o más",w_pregnant:"Embarazada, o lo estuvo en el último año",
+    askMedsChild:"Pregunte a un médico o farmacéutico antes de darle cualquier medicina a un niño.",askMedsPreg:"Pregunte a un médico o farmacéutico antes de tomar cualquier medicina.",
+    watchIntro:"Busque atención médica antes si nota:",againTitle:"Vuelva a revisar",againSelf:"Vuelva a revisar en 24 horas, o de inmediato si algo cambia.",againSoon:"Si no lo han atendido en 12 horas, vuelva a revisar. Hágalo de inmediato si algo cambia.",remind:"Agregar un recordatorio",remindTitle:"HomeTriage: volver a revisar",
     erYes:"Respondió que sí a una señal de alerta que necesita atención de emergencia.",erAI:"Su descripción coincide con algo que puede ser serio.",
     erWhy:"Esto coincide con una de las reglas de emergencia de la aplicación. Usted siempre toca el botón; la aplicación nunca llama por su cuenta.",
     resWhy:"Esto es una orientación sobre qué tan pronto buscar atención, no un diagnóstico. Puntaje de urgencia",
@@ -928,15 +991,20 @@ async function handleIntake(text){
 }
 
 async function pickCluster(key){
-  state.cluster=key;state.phase="follow";state.qIndex=0;state.score=CLUSTERS[key].base;
+  state.cluster=key;state.qIndex=0;state.score=CLUSTERS[key].base;
   const label=tr(CLUSTERS[key].label);
   await say(`${T('intro')} <b>${label}</b>. ${T('askIntro')}`);
+  state.phase="who";
+  await say(T('whoQ'),Object.keys(WHO).map(w=>({label:T('w_'+w),onClick:()=>pickWho(w)})));
+}
+function pickWho(w){
+  state.who=w;state.phase="follow";state.questions=questionsFor(state.cluster,w);
+  state.score=Math.max(state.score,WHO[w].base||0);
   askNext();
 }
 async function askNext(){
-  const c=CLUSTERS[state.cluster];
-  if(state.qIndex>=c.follow.length)return afterQuestions();
-  const q=c.follow[state.qIndex];
+  if(state.qIndex>=state.questions.length)return afterQuestions();
+  const q=state.questions[state.qIndex];
   const qText=tr(q.q);
   await say(qText,[
     {label:T('yes'),onClick:()=>answer(true)},
@@ -945,7 +1013,7 @@ async function askNext(){
   ]);
 }
 function answer(val,typed){
-  const c=CLUSTERS[state.cluster];const q=c.follow[state.qIndex];
+  const q=state.questions[state.qIndex];
   if(!typed)bubbleUser(val===true?T('yes'):val===false?T('no'):T('unsure'));
   if(val===true)state.score+=q.bump;
   if(val===null)state.score+=q.er?q.bump:Math.min(1,q.bump); // unsure about an emergency sign counts in full
@@ -975,8 +1043,10 @@ async function maybeAskConditions(){
   return false;
 }
 function profileBump(cluster){
-  let b=0;const c=PROFILE.conditions;
-  if(PROFILE.age!=null){if(PROFILE.age>=65)b+=1;if(PROFILE.age<=1)b+=1;}
+  let b=0;const c=[...PROFILE.conditions];
+  if(state.who==='pregnant'&&!c.includes('pregnant'))c.push('pregnant');
+  if(state.who==='older'||PROFILE.age>=65)b+=1;
+  if(state.who==='newborn'||state.who==='infant'||(PROFILE.age!=null&&PROFILE.age<=1))b+=1;
   if(c.includes('immune'))b+=1;
   if(c.includes('lung')&&cluster==='respiratory')b+=1;
   if(c.includes('heart')&&['respiratory','dizziness','general'].includes(cluster))b+=1;
@@ -1026,18 +1096,28 @@ async function showResult(){
   if(tier===3){cls="red";label="⚠️ "+T('seeUrgent');head=T('headUrgent');lead=T('leadUrgent');list=c.soon;}
   else if(tier===2){cls="amber";label="🩺 "+T('seeSoon');head=T('headSoon');lead=T('leadSoon');list=c.soon;}
   else{cls="green";label="🏠 "+T('selfcare');head=T('headSelf');lead=T('leadSelf');list=c.selfcare;}
-  const items=list.map(x=>'<li>'+tr(x)+'</li>').join('');
-  const watch=T('watchLine');
+  const noMeds=WHO[state.who]?.young?T('askMedsChild'):WHO[state.who]?.careful?T('askMedsPreg'):'';
+  const items=[...adviceFor(list,state.who).map(tr),noMeds].filter(Boolean).map(x=>'<li>'+x+'</li>').join('');
+  const watch=(WATCH[state.cluster][LANG]||WATCH[state.cluster].en).map(x=>'<li>'+x+'</li>').join('');
+  const again=tier===3?'':'<h3>'+T('againTitle')+'</h3><p style="margin:6px 0 0">'+T(tier===2?'againSoon':'againSelf')+'</p><div class="actrow"><button class="actbtn" onclick="addReminder('+(tier===2?12:24)+')">⏰ '+T('remind')+'</button></div>';
   const showCaregiver=tier>=2?caregiverHTML():"";
   const findCare=tier>=2?findCareHTML(tier===3?"both":"uc"):"";
   const pb=profileBump(state.cluster);
   const html='<div class="card '+cls+'"><span class="tier">'+label+'</span><h3>'+head+'</h3>'
     +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+lead+'</p>'
     +'<h3>'+T('whatToDo')+'</h3><ul>'+items+'</ul>'
-    +'<h3>'+T('watchFor')+'</h3><ul><li>'+watch+'</li></ul>'
+    +'<h3>'+T('watchFor')+'</h3><p style="margin:6px 0 0">'+T('watchIntro')+'</p><ul>'+watch+'</ul><p style="margin:8px 0 0">'+T('watchLine')+'</p>'+again
     +showCaregiver+findCare+summaryButtonHTML()
     +'<div class="why">'+T('resWhy')+' '+score+((pb||state.condBump)?T('condAdj'):'')+'.</div></div>';
   await say(html);addRestart();
+}
+/* A calendar file made on the device. Its title gives no health details. */
+function addReminder(hours){
+  const stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const at=new Date(Date.now()+hours*36e5),end=new Date(+at+9e5);
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HomeTriage//EN','BEGIN:VEVENT','UID:'+(+at)+'@hometriage','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(at),'DTEND:'+stamp(end),'SUMMARY:'+T('remindTitle'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+T('remindTitle'),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='reminder.ics';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
 }
 function addRestart(){
   const b=document.createElement('button');b.className='restart';b.textContent='↺ '+T('restart');
@@ -1047,7 +1127,7 @@ function addRestart(){
 /* ---------------------- visit summary ---------------------- */
 function summarySections(st,notes){
   const said=v=>st.answers.filter(a=>a.val===v).map(a=>tr(a.q));
-  const about=[PROFILE.age!=null?T('age')+': '+PROFILE.age:'',...PROFILE.conditions.map(c=>T('c_'+c)),st.condBump?T('condYesSum'):''].filter(Boolean);
+  const about=[st.who?T('w_'+st.who):'',PROFILE.age!=null?T('age')+': '+PROFILE.age:'',...PROFILE.conditions.map(c=>T('c_'+c)),st.condBump?T('condYesSum'):''].filter(Boolean);
   return [
     [T('sumTime'),st.time.toLocaleString(LANG==='es'?'es-US':'en-US',{dateStyle:'medium',timeStyle:'short'})],
     [T('sumLevel'),st.result?T(st.result):'','level'],
@@ -1085,7 +1165,7 @@ async function send(){
   if(state.phase==="intake"||state.phase==="clarify"){handleIntake(text);}
   else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why,rf.selfHarm);return;}
     const a=normalize(text);
-    if(state.phase==='follow'&&state.qIndex<CLUSTERS[state.cluster].follow.length&&stream.querySelector('.opt:not(:disabled)')&&['yes','no','si'].includes(a)){lockOptions();answer(a!=='no',true);return;}
+    if(state.phase==='follow'&&state.qIndex<state.questions.length&&stream.querySelector('.opt:not(:disabled)')&&['yes','no','si'].includes(a)){lockOptions();answer(a!=='no',true);return;}
     await say(T('useButtons'));}
 }
 sendBtn.onclick=send;
