@@ -1005,8 +1005,13 @@ Patient description: """${text}"""`;
 }
 
 /* ---------------------- conversation flow ---------------------- */
+/* A finished check keeps the age and conditions it was made with, in case the next one is for someone else. */
+function newVisit(){
+  if(state)state.profile={age:PROFILE.age,conditions:[...PROFILE.conditions]};
+  state=freshState();
+}
 async function start(){
-  moves++;state=freshState();stream.innerHTML='';
+  moves++;newVisit();stream.innerHTML='';
   hush();
   if(!await say(T('greeting')))return;
   if(!await say(T('disclaimer')))return;
@@ -1237,7 +1242,8 @@ function addRestart(canUndo){
 /* ---------------------- visit summary ---------------------- */
 function summarySections(st,notes){
   const said=v=>st.answers.filter(a=>a.val===v).map(a=>tr(a.q));
-  const about=[st.who?T('w_'+st.who):'',PROFILE.age!=null?T('age')+': '+PROFILE.age:'',...PROFILE.conditions.map(c=>T('c_'+c)),st.condBump?T('condYesSum'):''].filter(Boolean);
+  const who=st.profile||PROFILE;
+  const about=[st.who?T('w_'+st.who):'',who.age!=null?T('age')+': '+who.age:'',...who.conditions.map(c=>T('c_'+c)),st.condBump?T('condYesSum'):''].filter(Boolean);
   return [
     [T('sumTime'),st.time.toLocaleString(LANG==='es'?'es-US':'en-US',{dateStyle:'medium',timeStyle:'short'})],
     [T('sumLevel'),st.result?T(st.result):'','level'],
@@ -1276,7 +1282,7 @@ async function send(){
   input.value='';input.style.height='auto';
   bubbleUser(text);
   if(!['who','follow'].includes(state.phase)){moves++;lockOptions();}
-  if(state.phase==="done"){state=freshState();clearRestart();} // the old result stays, but can no longer be changed
+  if(state.phase==="done"){newVisit();clearRestart();} // the old result stays, but can no longer be changed
   hush();
   const reply=typedReply(text);
   if(!reply)state.words.push(text);
