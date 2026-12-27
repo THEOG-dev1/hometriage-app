@@ -205,7 +205,7 @@
     <div class="stream" id="stream" role="log" aria-live="polite"></div>
     <div class="composer">
       <button class="iconbtn" id="micBtn" style="display:none">🎤</button>
-      <textarea id="input" rows="1" placeholder="Describe how you're feeling…"></textarea>
+      <textarea id="input" enterkeyhint="send" rows="1" placeholder="Describe how you're feeling…"></textarea>
       <button class="send" id="sendBtn">➤</button>
     </div>
   </div>
@@ -237,7 +237,7 @@
     <h3 id="lblContact">Trusted contact</h3>
     <p class="mhint" id="contactHint">Save someone you trust. On urgent results you can call or text them in one tap.</p>
     <label id="lblCName" for="cName">Name</label>
-    <input id="cName" placeholder="e.g. Mom, Grandpa, Janet">
+    <input id="cName" autocomplete="off" enterkeyhint="next" placeholder="e.g. Mom, Grandpa, Janet">
     <label id="lblCPhone" for="cPhone">Phone number</label>
     <input id="cPhone" type="tel" inputmode="tel" placeholder="e.g. 5551234567" aria-describedby="phoneErr">
     <p class="mhint err" id="phoneErr" role="alert"></p>
@@ -245,7 +245,7 @@
     <h3 id="lblAbout">About you (optional)</h3>
     <p class="mhint" id="aboutHint">A couple of facts help tune how urgent things are. Optional.</p>
     <label id="lblAge" for="ageIn">Age</label>
-    <input id="ageIn" type="number" min="0" max="120" placeholder="e.g. 41">
+    <input id="ageIn" inputmode="numeric" enterkeyhint="done" type="number" min="0" max="120" placeholder="e.g. 41">
     <label id="lblCond" for="condBox">Health conditions</label>
     <div class="chk" id="condBox">
       <label><input type="checkbox" value="immune"><span data-t="c_immune">Weakened immune system</span></label>
