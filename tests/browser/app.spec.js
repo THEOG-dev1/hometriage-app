@@ -264,6 +264,16 @@ test('a summary that cannot be copied or shared says so', async ({ page }) => {
   await expect(message).toContainText('take a screenshot');
 });
 
+test('phone keyboards fit what is being typed', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('#input')).toHaveAttribute('enterkeyhint', 'send');
+  await expect(page.locator('#ageIn')).toHaveAttribute('inputmode', 'numeric');
+  // Safari zooms in on fields with text smaller than 16px.
+  const small = await page.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox]),textarea,select')]
+    .filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id));
+  expect(small).toEqual([]);
+});
+
 test('on a wide screen the chat scrolls from the side margins too', async ({ page, browserName, isMobile }) => {
   test.skip(browserName === 'webkit' && isMobile, 'mobile WebKit has no mouse wheel');
   await page.setViewportSize({ width: 1200, height: 500 });
