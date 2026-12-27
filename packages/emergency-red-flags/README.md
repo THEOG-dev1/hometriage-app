@@ -31,6 +31,37 @@ All three languages are always checked. `lang` (`'en'`, `'es'` or `'fr'`) only s
 If you are reading this on npm, install it with `npm install emergency-red-flags`. If you are
 reading it on GitHub, you can also copy `index.js` into your project.
 
+[Try it in your browser](https://theog-dev1.github.io/hometriage-app/packages/emergency-red-flags/demo.html).
+
+## Example: check before a chatbot answers
+
+Run it on every message, not only the first one, and before anything slow such as a model call.
+
+```js
+async function reply(message) {
+  const { emergency, matches } = checkEmergency(message);
+  if (emergency) {
+    return {
+      text: `${matches.map((m) => m.message).join(' ')} Call 911 now.`,
+      showCrisisLine: matches.some((m) => m.id === 'self-harm'),
+    };
+  }
+  return askYourModel(message); // Let the model flag emergencies too. This check misses some.
+}
+```
+
+## Result
+
+| Field | Meaning |
+| --- | --- |
+| `emergency` | `true` if at least one warning sign was found |
+| `matches[].id` | Which warning sign, such as `'stroke'`. `RULE_IDS` lists them all |
+| `matches[].phrase` | The phrase that matched, after misspellings were corrected |
+| `matches[].message` | A short explanation you can show to the person |
+
+It ignores capitals, accents, punctuation, line breaks, stretched letters ("cheeest pain") and
+some common misspellings.
+
 ## What it looks for
 
 Chest pain, breathing trouble, stroke signs, sudden severe headache, severe bleeding,
