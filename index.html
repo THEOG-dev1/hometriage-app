@@ -11,11 +11,11 @@
 <title>HomeTriage — by Can't Kill Spencer</title>
 <style>
   :root{
-    --fs:1;
+    --fs:1; --fill:#2563eb; --fillDk:#1d4ed8; /* white text sits on these in both themes */
     --bg:#eef3f9; --panel:#ffffff; --panel2:#f3f6fb; --line:#e2e8f2;
     --txt:#16243a; --mut:#64748b; --accent:#2563eb; --accentDk:#1d4ed8;
     --green:#15803d; --greenBg:#e9f7ee; --greenLn:#bfe6cd;
-    --amber:#ca8a04; --amberBg:#fdf4e6; --amberLn:#f3ddb4;
+    --amber:#a16207; --amberBg:#fdf4e6; --amberLn:#f3ddb4;
     --red:#dc2626; --redBg:#fdebea; --redLn:#f6c9c5;
     --bubbleUser:#e6eefc; --bubbleUserTxt:#16243a;
     --shadow:0 1px 3px rgba(22,36,58,.06),0 8px 24px rgba(22,36,58,.05);
@@ -74,14 +74,15 @@
   .iconbtn:hover{border-color:var(--accent);color:var(--accent)}
   .iconbtn.rec{background:var(--red);color:#fff;border-color:var(--red);animation:pulse 1.1s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-  .send{background:var(--accent);border:none;color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:calc(18px*var(--fs));flex:none;box-shadow:0 4px 10px rgba(37,99,235,.25)}
-  .send:hover{background:var(--accentDk)}
+  .send{background:var(--fill);border:none;color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:calc(18px*var(--fs));flex:none;box-shadow:0 4px 10px rgba(37,99,235,.25)}
+  .send:hover{background:var(--fillDk)}
   .card{border-radius:16px;padding:18px;border:1px solid var(--line);margin-top:2px;box-shadow:var(--shadow);background:var(--panel)}
   .card.red{background:var(--panel);border:3px solid var(--red)}
   .card.amber{background:var(--panel);border:3px solid var(--amber)}
   .card.green{background:var(--panel);border:3px solid var(--green)}
   .tier{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:calc(14px*var(--fs));letter-spacing:.2px;text-transform:uppercase}
   .red .tier{color:var(--red)}.amber .tier{color:var(--amber)}.green .tier{color:var(--green)}
+  .card h2{margin:13px 0 4px;font-size:calc(17px*var(--fs))}
   .card h3{margin:13px 0 4px;font-size:calc(15px*var(--fs))}
   .card ul{margin:6px 0 0;padding-left:18px;font-size:calc(13.8px*var(--fs));line-height:1.6;color:var(--txt)}
   .card .why{font-size:calc(12.5px*var(--fs));color:var(--mut);margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
@@ -91,7 +92,7 @@
   .actrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .actbtn{flex:1;min-width:130px;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;text-decoration:none;
     padding:11px;border-radius:11px;font-size:calc(13.5px*var(--fs));font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--accent)}
-  .actbtn.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .actbtn.blue{background:var(--fill);color:#fff;border-color:var(--accent)}
   .actbtn:hover{filter:brightness(.97)}
   .restart{margin:12px auto 18px;display:block;background:var(--panel);border:1.5px solid var(--line);color:var(--mut);
     padding:9px 18px;border-radius:22px;cursor:pointer;font-size:calc(13px*var(--fs));font-weight:600;box-shadow:var(--shadow)}
@@ -104,7 +105,7 @@
   .modal-bg.open{display:flex}
   .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(480px,96vw);max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
   .modal h2{margin:0 0 4px;font-size:calc(18px*var(--fs))}
-  .modal h4{margin:18px 0 8px;font-size:calc(13px*var(--fs));text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+  .modal h3{margin:18px 0 8px;font-size:calc(13px*var(--fs));text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
   .mhint{font-size:calc(12.5px*var(--fs));color:var(--mut);line-height:1.5;margin:0 0 8px}
   .modal label{display:block;font-size:calc(12.5px*var(--fs));color:var(--mut);margin:8px 0 5px;font-weight:600}
   .modal input,.modal select{width:100%;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:calc(16px*var(--fs));font-family:inherit}
@@ -118,8 +119,8 @@
   .modal details p{font-size:calc(12.8px*var(--fs));color:var(--mut);line-height:1.6}
   .modal-actions{flex-wrap:wrap;display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   .modal-actions button{padding:10px 18px;border-radius:11px;font-size:calc(14px*var(--fs));font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--mut)}
-  .primary{background:var(--accent);color:#fff;border:none}
-  .primary:hover{background:var(--accentDk)}
+  .primary{background:var(--fill);color:#fff;border:none}
+  .primary:hover{background:var(--fillDk)}
 #sumView{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;font-size:calc(14px*var(--fs));line-height:1.5}
   #sumView h3{margin:12px 0 3px;font-size:calc(12.5px*var(--fs));text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
   #sumView h3:first-child{margin-top:0}
@@ -131,7 +132,7 @@
   .modal label.toggle{display:flex;font-size:calc(14px*var(--fs));color:var(--txt);margin:14px 0 0}
   .modal .toggle input{flex:none;width:22px;height:22px}
   .opt:disabled{opacity:.5;cursor:default}
-  .opt.picked:disabled{opacity:1;background:var(--accent);color:#fff}
+  .opt.picked:disabled{opacity:1;background:var(--fill);color:#fff}
   @media(max-width:560px){
     header{padding:10px 12px;gap:8px}
     header .logo{flex:none}
@@ -140,7 +141,8 @@
   }
   @supports(height:100dvh){body{height:100dvh}}
   .opt,.actbtn,.restart,.modal-actions button{min-height:44px}
-  .hbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .hbtn[aria-pressed="true"]{background:var(--fill);border-color:var(--accent);color:#fff}
+  .modal:focus{outline:none}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   #offline{display:none;background:var(--amberBg);border-bottom:1px solid var(--amberLn);padding:8px 14px;text-align:center;font-size:calc(13px*var(--fs))}
   #offline.on{display:block}
@@ -186,13 +188,13 @@
     <h2 id="setTitle">Settings</h2>
     <p class="mhint" id="setHint"></p>
 
-    <h4 id="lblLanguage">Language</h4>
+    <h3 id="lblLanguage">Language</h3>
     <select id="langSel" aria-labelledby="lblLanguage">
       <option value="en">English</option>
       <option value="es">Español</option>
     </select>
 
-    <h4 id="lblSize">Text size</h4>
+    <h3 id="lblSize">Text size</h3>
     <select id="sizeSel" aria-labelledby="lblSize">
       <option value="1" data-t="sizeNormal">Normal</option>
       <option value="1.25" data-t="sizeLarge">Large</option>
@@ -202,14 +204,14 @@
     <label class="toggle"><span id="lblAloud">Read aloud</span><input type="checkbox" id="aloudChk"></label>
     <label class="toggle"><span id="lblDark">Dark mode</span><input type="checkbox" id="darkChk"></label>
 
-    <h4 id="lblContact">Trusted contact</h4>
+    <h3 id="lblContact">Trusted contact</h3>
     <p class="mhint" id="contactHint">Save someone you trust. On urgent results you can call or text them in one tap.</p>
     <label id="lblCName" for="cName">Name</label>
     <input id="cName" placeholder="e.g. Mom, Grandpa, Janet">
     <label id="lblCPhone" for="cPhone">Phone number</label>
     <input id="cPhone" type="tel" inputmode="tel" placeholder="e.g. 5551234567">
 
-    <h4 id="lblAbout">About you (optional)</h4>
+    <h3 id="lblAbout">About you (optional)</h3>
     <p class="mhint" id="aboutHint">A couple of facts help tune how urgent things are. Optional.</p>
     <label id="lblAge" for="ageIn">Age</label>
     <input id="ageIn" type="number" min="0" max="120" placeholder="e.g. 41">
@@ -846,7 +848,7 @@ function speak(html){
   if(!READ_ALOUD||!window.speechSynthesis)return;
   const d=document.createElement('div');d.innerHTML=html;
   d.querySelectorAll('.actrow,.callbtn,.why').forEach(e=>e.remove()); // buttons are not read
-  d.querySelectorAll('p,li,h3,.tier').forEach(e=>e.append('. '));
+  d.querySelectorAll('p,li,h2,h3,.tier').forEach(e=>e.append('. '));
   const text=d.textContent.replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/([.?!:])\s*\./g,'$1').trim();
   if(!text)return;
   try{
@@ -1081,7 +1083,7 @@ function findCareHTML(mode){
 
 async function showEmergency(why,selfHarm){
   state.phase="done";state.result='er911';lockOptions();
-  const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span><h3>'+T('headEr')+'</h3>'
+  const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span><h2>'+T('headEr')+'</h2>'
     +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+why+'</p>'
     +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')+caregiverHTML()+findCareHTML('er')+summaryButtonHTML()
     +'<div class="why">'+T('erWhy')+'</div></div>';
@@ -1104,7 +1106,7 @@ async function showResult(){
   const showCaregiver=tier>=2?caregiverHTML():"";
   const findCare=tier>=2?findCareHTML(tier===3?"both":"uc"):"";
   const pb=profileBump(state.cluster);
-  const html='<div class="card '+cls+'"><span class="tier">'+label+'</span><h3>'+head+'</h3>'
+  const html='<div class="card '+cls+'"><span class="tier">'+label+'</span><h2>'+head+'</h2>'
     +'<p style="margin:6px 0 0;font-size:13.8px;line-height:1.55">'+lead+'</p>'
     +'<h3>'+T('whatToDo')+'</h3><ul>'+items+'</ul>'
     +'<h3>'+T('watchFor')+'</h3><p style="margin:6px 0 0">'+T('watchIntro')+'</p><ul>'+watch+'</ul><p style="margin:8px 0 0">'+T('watchLine')+'</p>'+again
@@ -1145,13 +1147,13 @@ let openCheck=null;
 function renderSummary(){
   document.getElementById('sumView').innerHTML=summarySections(openCheck,sumNotes.value).map(([h,v,cls])=>
     '<h3>'+esc(h)+'</h3>'+(Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="'+(cls||'')+'">'+esc(v)+'</p>')).join('')
-    +'<h3></h3><p>'+esc(T('sumNote'))+'</p>';
+    +'<p style="margin-top:12px">'+esc(T('sumNote'))+'</p>';
 }
 const sumNotes=document.getElementById('sumNotes');
 sumNotes.oninput=()=>{openCheck.notes=sumNotes.value;renderSummary();};
 function openSummary(i){
   openCheck=CHECKS[i];sumNotes.value=openCheck.notes||'';renderSummary();
-  document.getElementById('sumModal').classList.add('open');document.querySelector('#sumModal .modal').scrollTop=0;
+  openDialog(document.getElementById('sumModal'));
 }
 
 /* ---------------------- input wiring ---------------------- */
@@ -1193,6 +1195,18 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
     try{recog.start();on=true;micBtn.classList.add('rec');input.placeholder=T('listening');}catch(e){stop();}
   };
 })();
+
+/* ---------------------- dialogs ---------------------- */
+let cameFrom=null;
+function behindDialog(off){document.querySelectorAll('header,main,#offline').forEach(e=>{e.inert=off;});}
+function openDialog(bg){
+  cameFrom=document.activeElement;behindDialog(true);bg.classList.add('open');
+  const box=bg.querySelector('.modal');box.tabIndex=-1;box.scrollTop=0;box.focus({preventScroll:true});
+}
+function closeDialog(bg){
+  bg.classList.remove('open');behindDialog(false);
+  if(cameFrom?.isConnected)cameFrom.focus({preventScroll:true});
+}
 
 /* ---------------------- display choices (the only thing remembered) ---------------------- */
 let DARK=false,SIZE='1';
@@ -1270,7 +1284,7 @@ function openSettings(){
   document.getElementById('cPhone').value=CONTACT.phone;
   document.getElementById('ageIn').value=PROFILE.age==null?'':PROFILE.age;
   document.querySelectorAll('#condBox input').forEach(i=>{i.checked=PROFILE.conditions.includes(i.value);});
-  setModal.classList.add('open');
+  openDialog(setModal);
 }
 document.getElementById('setBtn').onclick=openSettings;
 document.getElementById('setSave').onclick=()=>{
@@ -1285,14 +1299,14 @@ document.getElementById('setSave').onclick=()=>{
   const a=parseInt(document.getElementById('ageIn').value,10);PROFILE.age=isNaN(a)?null:a;
   PROFILE.conditions=[...document.querySelectorAll('#condBox input:checked')].map(i=>i.value);
   applyFrameStrings();
-  setModal.classList.remove('open');
+  closeDialog(setModal);
   if(changed&&state&&!state.cluster&&state.phase!=='done')start(); // greet again in the new language
 };
-setModal.onclick=e=>{if(e.target===setModal)setModal.classList.remove('open');};
+setModal.onclick=e=>{if(e.target===setModal)closeDialog(setModal);};
 
 /* summary modal */
 const sumModal=document.getElementById('sumModal');
-document.getElementById('sumClose').onclick=()=>sumModal.classList.remove('open');
+document.getElementById('sumClose').onclick=()=>closeDialog(sumModal);
 const sumCopy=document.getElementById('sumCopy'),sumShare=document.getElementById('sumShare');
 sumCopy.onclick=async()=>{
   const text=buildSummary(openCheck,sumNotes.value);
@@ -1303,9 +1317,9 @@ sumCopy.onclick=async()=>{
 if(!navigator.share)sumShare.style.display='none';
 sumShare.onclick=()=>navigator.share({title:T('sumCheck'),text:buildSummary(openCheck,sumNotes.value)}).catch(()=>{});
 document.getElementById('sumPrint').onclick=()=>window.print();
-sumModal.onclick=e=>{if(e.target===sumModal)sumModal.classList.remove('open');};
+sumModal.onclick=e=>{if(e.target===sumModal)closeDialog(sumModal);};
 
-addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.open').forEach(closeDialog);});
 
 /* ---------------------- boot ---------------------- */
 loadPrefs();
