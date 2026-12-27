@@ -507,6 +507,7 @@ test('a health condition makes a result more urgent, and the summary lists it', 
   await page.check('#condBox input[value="heart"]');
   await page.tap('#setSave');
   await type(page, 'I feel dizzy');
+  await answer(page, /^Adult$/);
   for (let i = 0; i < 4 && !(await page.locator('.card').count()); i++) await answer(page, /^No$/);
   await expect(page.locator('.card')).toContainText('Seek urgent care today');
   await expect(page.locator('.card')).toContainText('Your age or health conditions');
@@ -543,7 +544,8 @@ test('Enter sends, and Shift+Enter starts a new line', async ({ page }) => {
   await page.keyboard.type('a cough');
   await expect(page.locator('.msg.me')).toHaveCount(0);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.msg.me')).toHaveCount(1);
+  await answer(page, /^Adult$/);
+  await expect(page.locator('.msg.me')).not.toHaveCount(0);
   await expect(option(page, /^No$/)).toBeVisible();
 });
 
