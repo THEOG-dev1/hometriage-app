@@ -1,0 +1,55 @@
+# emergency-red-flags
+
+Checks whether a piece of text mentions an emergency warning sign, such as chest pain,
+trouble breathing or thoughts of suicide. It works in English and Spanish, has no
+dependencies, and makes no network requests.
+
+It is meant as a first safety check for chatbots, intake forms and symptom tools, so that
+an emergency is caught by plain rules before anything else runs.
+
+## Use
+
+```js
+import { checkEmergency } from 'emergency-red-flags';
+
+checkEmergency('My chest hurts');
+// {
+//   emergency: true,
+//   matches: [{
+//     id: 'chest-pain',
+//     phrase: 'chest hurts',
+//     message: 'Chest pain or pressure can signal a heart attack.'
+//   }]
+// }
+
+checkEmergency('No puedo respirar', { lang: 'es' }).matches[0].message;
+// 'La dificultad grave para respirar necesita atención inmediata.'
+```
+
+Both languages are always checked. `lang` (`'en'` or `'es'`) only sets the language of the messages.
+
+It isn't on npm yet. For now, copy `index.js` into your project.
+
+## What it looks for
+
+Chest pain, breathing trouble, stroke signs, sudden severe headache, severe bleeding,
+self-harm, loss of consciousness or seizure, severe allergic reaction, coughing or vomiting
+blood, stiff neck, and poisoning or overdose.
+
+The categories were compared with MedlinePlus's
+[Recognizing medical emergencies](https://medlineplus.gov/ency/article/001927.htm). That list
+is longer: this package does not cover, for example, severe abdominal pain, head injuries,
+burns, confusion or sudden vision changes.
+
+## Limits
+
+- **It is not a medical device and has not been clinically validated.** No clinician has
+  reviewed the phrases, and its accuracy has not been measured.
+- **`emergency: false` does not mean safe.** It only means that no listed phrase was found.
+  Misspellings and unusual wording will be missed. Never show it as reassurance.
+- **It prefers false alarms to misses.** "I have no chest pain" still triggers, on purpose.
+- Messages mention the US 988 line. Replace them if your users are elsewhere.
+
+## License
+
+MIT

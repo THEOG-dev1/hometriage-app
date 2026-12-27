@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { checkEmergency, RULE_IDS } from '../index.js';
+
+const EMERGENCIES = {
+  'chest-pain': ['I have chest pain', 'my chest hurts', 'My chest feels tight', 'Me duele el pecho', 'presión en el pecho'],
+  breathing: ["I can't breathe", 'I can’t breathe', 'cant breathe', 'shortness of breath', 'no puedo respirar', 'me cuesta respirar'],
+  stroke: ['his face is drooping', 'she has slurred speech', 'numb on one side', 'no puede hablar', 'cara caída'],
+  'severe-headache': ['the worst headache of my life', 'sudden, severe headache', 'el peor dolor de cabeza de mi vida'],
+  'severe-bleeding': ["it won’t stop bleeding", 'heavy bleeding', 'no para de sangrar'],
+  'self-harm': ['I want to die', 'thinking about suicide', 'quiero morir', 'hacerme daño'],
+  'loss-of-consciousness': ['he passed out', 'she had a seizure', 'I fainted', 'se desmayó', 'convulsión'],
+  anaphylaxis: ['my throat is closing', 'my lips are swelling', 'anaphylactic shock', 'se me cierra la garganta', 'lengua hinchada'],
+  'blood-cough-vomit': ['coughing up blood', 'throwing up blood', 'estoy vomitando sangre', 'tos con sangre'],
+  'stiff-neck': ['fever and a stiff neck', 'fiebre y cuello rígido'],
+  'poisoning-overdose': ['I took too many pills', 'I think he overdosed', 'tomé demasiadas pastillas', 'sobredosis'],
+};
+
+test('every rule has examples', () => {
+  assert.deepEqual(Object.keys(EMERGENCIES).sort(), [...RULE_IDS].sort());
+});
+
+for (const [id, texts] of Object.entries(EMERGENCIES)) {
+  for (const text of texts) {
+    test(`${id}: ${text}`, () => {
+      const result = checkEmergency(text);
+      assert.equal(result.emergency, true);
+      assert.ok(result.matches.some((m) => m.id === id));
+    });
+  }
+}
+
+// Every phrase in the first HomeTriage release must keep triggering.
+const ORIGINAL_PHRASES = [
+  'chest pain', 'chest pressure', 'chest tightness', 'pain in my chest', 'crushing',
+  "can't breathe", 'cant breathe', 'trouble breathing', 'short of breath', 'gasping', 'struggling to breathe',
+  'face droop', 'slurred speech', "can't speak", 'weak on one side', 'numb on one side', 'arm weakness',
+  'worst headache', 'thunderclap', 'sudden severe headache',
+  'uncontrolled bleeding', "won't stop bleeding", 'wont stop bleeding', 'heavy bleeding',
+  'suicidal', 'kill myself', 'end my life', 'hurt myself', 'want to die',
+  'unconscious', 'passed out', 'unresponsive', "won't wake up", 'seizure',
+  'anaphylaxis', 'throat closing', 'lips swelling', 'tongue swelling', 'severe allergic',
+  'coughing blood', 'vomiting blood', 'blood in vomit',
+  'stiff neck and fever', 'stiff neck', 'neck stiffness',
+];
+
+test('keeps every phrase from the first release', () => {
+  for (const phrase of ORIGINAL_PHRASES) {
+    assert.equal(checkEmergency(phrase).emergency, true, phrase);
+  }
+});
+
+test('everyday complaints do not trigger', () => {
+  for (const text of [
+    'I have a mild cough and a runny nose', 'my knee is sore after running', 'I have a small itchy rash',
+    'toothache since yesterday', 'pain on one side of my face', 'my ears feel blocked', 'tengo tos y mocos', 'me duele la rodilla', 'dolor de cabeza leve',
+  ]) {
+    assert.deepEqual(checkEmergency(text), { emergency: false, matches: [] }, text);
+  }
+});
+
+test('a denied symptom still triggers, on purpose', () => {
+  assert.equal(checkEmergency('I have no chest pain').emergency, true);
+});
+
+test('reports every warning sign in the text', () => {
+  const ids = checkEmergency('chest pain and I passed out').matches.map((m) => m.id);
+  assert.deepEqual(ids, ['chest-pain', 'loss-of-consciousness']);
+});
+
+test('lang sets the message language and falls back to English', () => {
+  assert.match(checkEmergency('chest pain', { lang: 'es' }).matches[0].message, /pecho/);
+  assert.match(checkEmergency('chest pain', { lang: 'fr' }).matches[0].message, /heart attack/);
+});
+
+test('empty or missing text is not an emergency', () => {
+  for (const text of ['', '   ', undefined, null]) {
+    assert.equal(checkEmergency(text).emergency, false);
+  }
+});
