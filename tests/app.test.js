@@ -25,7 +25,7 @@ test('every question and piece of advice has a Spanish version', () => {
 
 test('every emergency question sends a yes to the emergency screen', () => {
   const marked = Object.values(CLUSTERS).flatMap((c) => c.follow.filter((f) => f.er));
-  assert.equal(marked.length, 10);
+  assert.equal(marked.length, 13);
   assert.equal(CLUSTERS.mentalHealth.follow[0].er, 'self-harm');
 });
 
@@ -70,6 +70,14 @@ test('every new medical question and warning sign has a source and Spanish', () 
   for (const key of Object.keys(CLUSTERS)) {
     assert.ok(WATCH[key].src.length, key);
     assert.equal(WATCH[key].en.length, WATCH[key].es.length, key);
+  }
+});
+
+test('trouble breathing, a swelling throat and sudden vision loss open the 911 screen in every category', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const f of c.follow) {
+      if (/breath|throat|vision loss/i.test(f.q)) assert.ok(f.er, f.q);
+    }
   }
 });
 
