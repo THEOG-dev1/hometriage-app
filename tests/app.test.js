@@ -77,7 +77,10 @@ test('everyday wording reaches the right questions', () => {
 
 test('a body part alone never beats a clearer word', () => {
   for (const [text, key] of [
-    ['rash on my arm', 'skin'], ['burned my hand on the stove', 'injury'], ["I'm worried about my foot", 'musculoskeletal'],
+    ['rash on my arm', 'skin'], ['burned my hand on the stove', 'injury'],
+    ['bee sting on my arm', 'skin'], ['hives on my belly', 'skin'], ['sunburn on my back', 'skin'], ['splinter in my foot', 'skin'],
+    ['cold sore on my lip', 'skin'], ['my eyes are itchy', 'eye'], ['me corté el dedo', 'injury'], ['my jaw clicks', 'dental'],
+    ['my belly hurts', 'gi'], ['me duele la barriga', 'gi'], ["I'm worried about my foot", 'musculoskeletal'],
   ]) {
     assert.equal(detectCluster(text).key, key, text);
   }

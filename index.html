@@ -761,24 +761,25 @@ const MATCH_ES={
 /* Short words must match whole ("ear" is not in "heart"); longer ones may be word starts. */
 /* Everyday wording, slang and misspellings for the same categories. */
 const MATCH_MORE={
-  respiratory:["hacking","throat","scratchy","snot","mucus","phlegm","stuffed up","blocked nose","lost my voice","hoarse","flu","sinus","wheez","post nasal","swollen glands","covid","coff","flema","ronco","ronca","nariz tapada"],
-  gi:["my guts","be sick","ate something bad","threw up","throwing up","puk","the runs","tummy","queasy","food down","constipat","poop","food poisoning","heartburn","reflux","indigestion","bloated","gassy","loose stool","diarhea","diarreah","diarrea","nauseous","nausious","asco","estrenid","acidez","agruras"],
+  respiratory:["hacking","catarro","throat","scratchy","snot","mucus","phlegm","stuffed up","blocked nose","lost my voice","hoarse","flu","sinus","wheez","post nasal","swollen glands","covid","coff","flema","ronco","ronca","nariz tapada"],
+  gi:["my guts","gases","be sick","ate something bad","threw up","throwing up","puk","the runs","tummy","queasy","food down","constipat","poop","food poisoning","heartburn","reflux","indigestion","bloated","gassy","loose stool","diarhea","diarreah","diarrea","nauseous","nausious","asco","estrenid","acidez","agruras"],
   head:["forehead","head is pounding","head is throbbing","head really hurts","splitting head","head ache","migrane","migrain","headake","hedache","revienta la cabeza","duele mucho la cabeza"],
-  skin:["spider","insect bite","bitten","cracked","red dots","poison ivy","bug bite","tick","bit me","stung","scrape","pimple","sunburn","eczema","ringworm","bruise","peeling","infected cut","me pico","picadura","granos","moreton","quemadura de sol"],
+  skin:["bee sting","wasp sting","sting","hives on","cold sore","athletes foot","mosquito bite","acne","chapped","splinter","toenail","broken nail","dandruff","labios partidos","caspa","spider","insect bite","bitten","cracked","red dots","poison ivy","sunburn on my","bug bite","tick","bit me","stung","scrape","pimple","sunburn","eczema","ringworm","bruise","peeling","infected cut","me pico","picadura","granos","moreton","quemadura de sol"],
   urinary:["stings when i go","when i go to the bathroom","orino","hago pipi"],
-  musculoskeletal:["sciatica","arthritis","hamstring","calf pain","heel pain","leg cramp","foot cramp","sore from the gym","stiff","calambre"],
-  eye:["pinkeye","cant see","seeing double","double vision","stye","veo doble","no veo bien"],
+  musculoskeletal:["sore arm","fell asleep","se me durmio","charley horse","restless legs","sciatica","arthritis","hamstring","calf pain","heel pain","leg cramp","foot cramp","sore from the gym","stiff","calambre"],
+  eye:["pinkeye","eyes are itchy","itchy eye","eyes itch","cant see","seeing double","double vision","stye","veo doble","no veo bien"],
   ear:["cant hear","hard of hearing","no oigo"],
-  dental:["cavity","canker sore","filling","toothace","wisdom teeth","dolor de muelas","rompio un diente"],
+  dental:["cavity","jaw","tongue","la lengua","canker sore","filling","toothace","wisdom teeth","dolor de muelas","rompio un diente"],
   allergy:["allergic","hayfever"],
   mentalHealth:["burned out","burnt out","cant cope","feeling low","really low","feel empty","hopeless","stop worrying","worry all","worry too","crying","feel down","lonely","insomnia","nervous","feel sad","sad all","anxeity","anxios","depresed","nervioso","nerviosa","insomnio","muy solo","muy sola"],
-  injury:["dropped a","in a door","in the door","jammed","slammed","accident","crash","rolled my","hit in the","got hit","me pegue","accidente","choque"],
+  injury:["me corte","dropped a","in a door","in the door","jammed","slammed","accident","crash","rolled my","hit in the","got hit","me pegue","accidente","choque"],
   dizziness:["is spinning","woozy","light headed","dizy","my balance"],
-  general:["feel awful","feel like crap","feel terrible","no energy","exhausted","have a temperature","feaver","night sweat","hot and cold","feel good","feel well","feel right","not feeling well","not feeling good","under the weather","siento fatal","todo el cuerpo","temperatura","no me siento bien"]
+  general:["body aches","duele el cuerpo","feel awful","feel like crap","feel terrible","no energy","exhausted","have a temperature","feaver","night sweat","hot and cold","feel good","feel well","feel right","not feeling well","not feeling good","under the weather","siento fatal","todo el cuerpo","temperatura","no me siento bien"]
 };
 /* A body part alone is a weak clue, so any other match beats it. */
 const BODY_PARTS={
   respiratory:["nose","nariz"],
+  gi:["belly","panza","barriga"],
   head:["head","cabeza"],
   musculoskeletal:["neck","arm","hand","finger","thumb","leg","thigh","calf","shin","foot","feet","heel","toe","hip","back","brazo","mano","dedo","pierna","pie","pies","talon","cuello"]
 };
@@ -791,8 +792,9 @@ function detectCluster(text){
   const t=' '+normalize(text)+' ';let best=null,bh=0;
   for(const k in CLUSTERS){
     let h=0;
-    for(const w of [...CLUSTERS[k].match,...MATCH_ES[k],...MATCH_MORE[k]])if(mentions(t,w))h+=w.split(' ').length;
-    if((BODY_PARTS[k]||[]).some(w=>mentions(t,w)))h+=.5;
+    const parts=BODY_PARTS[k]||[];
+    for(const w of [...CLUSTERS[k].match,...MATCH_ES[k],...MATCH_MORE[k]])if(!parts.includes(w)&&mentions(t,w))h+=w.split(' ').length;
+    if(parts.some(w=>mentions(t,w)))h+=.5;
     if(h>bh){bh=h;best=k;}
   }
   return {key:best,hits:bh};
