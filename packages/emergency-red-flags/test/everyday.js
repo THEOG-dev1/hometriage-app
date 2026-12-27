@@ -358,6 +358,10 @@ I'm short of time so quick question about acne
 my baby sister has a rash
 I choked up during a movie
 choked on water earlier but fine now
+my insurance isnt making sense
+my knee is jerking
+my leg is jerking at night
+the app is not making sense
 
 me duele la cabeza
 tengo catarro
