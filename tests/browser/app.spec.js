@@ -213,7 +213,7 @@ for (const [problem, reply] of [['has no category', '{"emergency":false,"categor
     await withAI(page, reply);
     await open(page);
     await type(page, 'I have a cough');
-    await expect(option(page, /^No$/)).toBeVisible();
+    await expect(option(page, /^Adult$/)).toBeVisible();
     expect(await page.evaluate('state.cluster')).toBe('respiratory');
   });
 }
@@ -226,7 +226,7 @@ test('keywords take over when the AI never answers', async ({ page }) => {
   await type(page, 'I have a cough');
   await page.clock.runFor(16000);
   await page.clock.runFor(3000);
-  await expect(option(page, /^No$/)).toBeVisible();
+  await expect(option(page, /^Adult$/)).toBeVisible();
 });
 
 test('Spanish leaves no English behind', async ({ page }) => {
