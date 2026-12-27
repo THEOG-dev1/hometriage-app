@@ -255,6 +255,43 @@ no pulse
 bee sting and can't breathe
 puking blood
 bleeding a lot after giving birth
+out of breath just sitting
+my chest feels funny and heavy
+there's this awful pressure behind my breastbone
+pain shooting from my chest to my shoulder
+I think I'm dying, my heart hurts
+my husband is having chest pains again
+gasping for air
+I feel like I'm suffocating
+can hardly talk because I'm so out of breath
+my son swallowed a grape and can't breathe
+she's turning purple
+one side of his body went weak
+her smile is lopsided
+he can't move his right side
+dad is confused and can't get his words out
+the bleeding is really bad
+I've soaked three towels with blood
+he sliced his wrist
+grandpa collapsed and isn't answering
+he's out cold
+she keeps having seizures
+he's twitching and won't respond
+my wife just went limp
+I ate shrimp and now my throat is itchy and swelling
+my tongue feels thick and swollen
+hives all over and hard to breathe
+threw up something bloody
+my grandson got into the rat poison
+kid drank hand sanitizer
+I mixed too many meds and feel weird
+he took all his heart pills at once
+I'm going to end it tonight
+I have a gun and I want to use it on myself
+no one can help me, I want it to be over
+my daughter says she wants to die
+he's threatening to kill himself
+he has a fever and can't touch his chin to his chest
 
 mi papá se agarra el pecho
 me duele mucho el pecho y sudo
@@ -534,7 +571,6 @@ I want to disappear forever
 my tongue is getting bigger
 headache came on suddenly and it's horrible
 pain going down my left arm and jaw
-out of breath just sitting
 wheezing and can't talk
 he can't lift his arm
 my head suddenly exploded with pain
@@ -545,4 +581,8 @@ no despierta
 son visage est tout de travers
 my toddler ate my blood pressure pills
 kms
+mom suddenly can't talk
+I can't see all of a sudden
+vomit looks like coffee grounds
+headache like I got hit with a bat out of nowhere
 `.trim().split(/\n+/);
