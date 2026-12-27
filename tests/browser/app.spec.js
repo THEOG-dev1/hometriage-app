@@ -173,6 +173,7 @@ test('read aloud says the message and its choices, but not Yes and No', async ({
   await type(page, 'asdf');
   await expect.poll(spoken).toContain('Headache. Skin, rash, wound.');
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   expect(await spoken()).toMatch(/3 days\?$/);
   await page.tap('#aloudBtn');
