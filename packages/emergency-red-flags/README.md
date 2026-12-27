@@ -47,7 +47,7 @@ burns, confusion or sudden vision changes.
 - **It is not a medical device and has not been clinically validated.** No clinician has
   reviewed the phrases, and its accuracy has not been measured.
 - **`emergency: false` does not mean safe.** It only means that no listed phrase was found.
-  Misspellings and unusual wording will be missed. Never show it as reassurance.
+  It corrects some common misspellings, but others, and unusual wording, will be missed. Never show it as reassurance.
 - **It prefers false alarms to misses.** "I have no chest pain" still triggers, on purpose.
 - Messages mention the US 988 line. Replace them if your users are elsewhere.
 
