@@ -145,6 +145,43 @@ test('starting over while a message is loading leaves nothing of the old visit',
   expect(errors).toEqual([]);
 });
 
+test('adding an age after the result updates it', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  for (let i = 0; i < 3; i++) await answer(page, /^No$/);
+  await option(page, 'No, or').tap();
+  await expect(page.locator('.card.green')).toBeVisible();
+  await page.tap('#setBtn');
+  await page.fill('#ageIn', '80');
+  await page.tap('#setSave');
+  await expect(page.locator('.card.amber')).toContainText('Your age or health conditions raise the level of care');
+  await expect(page.locator('.card')).toHaveCount(1);
+  await expect(page.locator('.restart')).toHaveCount(2);
+});
+
+test('read aloud says the message and its choices, but not Yes and No', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'en', size: '1', aloud: true }));
+    window.spoken = [];
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+    Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => window.spoken.push(u.text), cancel() {} } });
+  });
+  await open(page);
+  const spoken = () => page.evaluate(() => window.spoken.join('\n'));
+  await expect.poll(spoken).toContain('Mental health. Cough or cold.');
+  await type(page, 'asdf');
+  await expect.poll(spoken).toContain('Headache. Skin, rash, wound.');
+  await type(page, 'I have a cough');
+  await expect(option(page, /^No$/)).toBeVisible();
+  expect(await spoken()).toMatch(/3 days\?$/);
+  await page.tap('#aloudBtn');
+  await page.evaluate(() => { window.spoken = []; });
+  await page.tap('#aloudBtn');
+  expect(await spoken()).toMatch(/3 days\?$/); // turning it on reads the question that is waiting
+  await type(page, 'chest pain');
+  await expect.poll(spoken).toContain('911');
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
