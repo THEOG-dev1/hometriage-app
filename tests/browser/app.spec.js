@@ -269,6 +269,18 @@ for (const [problem, reply] of [['has no category', '{"emergency":false,"categor
   });
 }
 
+for (const reply of ['Sorry, I cannot help.', 'null', '{"category":"toString"}', '{"category":"unknown","restated":{"a":1}}']) {
+  test(`keywords take over when the AI replies ${reply}`, async ({ page }) => {
+    await withAI(page, reply);
+    await open(page);
+    await type(page, 'I have a cough');
+    await answer(page, /^Adult$/);
+    await expect(option(page, /^No$/)).toBeVisible();
+    await expect(stream(page)).toContainText('cough, cold or sore throat');
+    await expect(stream(page)).not.toContainText('object');
+  });
+}
+
 test('keywords take over when the AI never answers', async ({ page }) => {
   await page.clock.install();
   await withAI(page, null);
