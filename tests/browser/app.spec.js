@@ -446,6 +446,7 @@ test('the AI also reads what is typed in the middle of the questions', async ({ 
   });
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   await type(page, 'since Monday');
   await expect(stream(page)).toContainText('Please use the buttons above');
