@@ -1023,11 +1023,12 @@ function answer(val,typed){
   state.qIndex++;askNext();
 }
 function undoOption(){return state.answers.length?[{label:'↩ '+T('undo'),quiet:true,onClick:undo}]:[];}
+function removeResult(){[...stream.querySelectorAll('.card')].pop()?.closest('.msg').remove();clearRestart();}
 function undo(){
   moves++;
   const done=state.phase==='done',reask=done&&state.askedConditions;
   if(done){ // take the old result away, so that only one is on screen
-    hush();[...stream.querySelectorAll('.card')].pop()?.closest('.msg').remove();clearRestart();
+    hush();removeResult();
     state={...state,phase:'follow',result:null,answers:[...state.answers]};
   }
   bubbleUser(T('undo'));
@@ -1336,6 +1337,7 @@ document.getElementById('setSave').onclick=()=>{
   hush();applyDisplay();savePrefs();
   CONTACT.name=document.getElementById('cName').value.trim();
   CONTACT.phone=document.getElementById('cPhone').value.replace(/[^0-9+]/g,'');
+  const health=JSON.stringify(PROFILE);
   const a=parseInt(document.getElementById('ageIn').value,10);PROFILE.age=a>=0&&a<=120?a:null;
   PROFILE.conditions=[...document.querySelectorAll('#condBox input:checked')].map(i=>i.value);
   applyFrameStrings();
@@ -1344,6 +1346,8 @@ document.getElementById('setSave').onclick=()=>{
   const rows=[...stream.querySelectorAll('.caregiver')];
   rows.forEach(e=>{const i=+e.dataset.check;e.outerHTML=caregiverHTML(CHECKS[i],i);});
   if(rows.length&&document.activeElement===document.body)[...stream.querySelectorAll('.caregiver')].pop().querySelector('.actbtn').focus({preventScroll:true});
+  // A result worked out without the new age or conditions is replaced.
+  if(state.phase==='done'&&state.result!=='er911'&&health!==JSON.stringify(PROFILE)){moves++;removeResult();showResult();}
   if(changed&&state&&!state.cluster&&state.phase!=='done')start(); // greet again in the new language
 };
 setModal.onclick=e=>{if(e.target===setModal)closeDialog(setModal);};
