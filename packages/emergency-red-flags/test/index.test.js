@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkEmergency, RULE_IDS } from '../index.js';
+import { EVERYDAY } from './everyday.js';
 
 const EMERGENCIES = {
   'chest-pain': ['I have chest pain', 'my chest hurts', 'My chest feels tight', 'Me duele el pecho', 'presión en el pecho'],
@@ -179,6 +180,12 @@ test('everyday complaints do not trigger', () => {
   ]) {
     assert.deepEqual(checkEmergency(text), { emergency: false, matches: [] }, text);
   }
+});
+
+test('a long list of everyday complaints does not trigger', () => {
+  assert.ok(EVERYDAY.length > 100);
+  const flagged = EVERYDAY.filter((text) => checkEmergency(text).emergency);
+  assert.deepEqual(flagged, []);
 });
 
 test('a denied symptom still triggers, on purpose', () => {
