@@ -13,7 +13,8 @@ Open **[theog-dev1.github.io/hometriage-app](https://theog-dev1.github.io/hometr
 phone. In Safari, tap Share, then Add to Home Screen, and it also works offline. The website uses
 keyword matching, without AI.
 
-No clinician has reviewed the medical wording yet, and it is not for children under 2.
+The questions follow published US health guidance, and [each one lists its source](docs/medical-sources.md).
+No clinician has reviewed them.
 
 ## How to run it (with AI, through your Claude subscription)
 

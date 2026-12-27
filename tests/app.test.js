@@ -34,8 +34,24 @@ test('every language has the whole app, including the intro and privacy note', (
 
 test('every emergency question sends a yes to the emergency screen', () => {
   const marked = Object.values(CLUSTERS).flatMap((c) => c.follow.filter((f) => f.er));
-  assert.equal(marked.length, 13);
+  assert.equal(marked.length, 21);
   assert.equal(CLUSTERS.mentalHealth.follow[0].er, 'self-harm');
+});
+
+test('every question that changes the advice names the US guidance it comes from', () => {
+  const questions = [...Object.values(CLUSTERS).flatMap((c) => c.follow), ...Object.values(WHO).flatMap((w) => w.ask || [])];
+  for (const f of questions.filter((x) => x.bump)) {
+    assert.ok(f.src?.length, `missing source for: ${f.q}`);
+    for (const url of f.src) assert.match(url, /^https:\/\/(medlineplus\.gov|www\.(cdc|nimh\.nih|nidcd\.nih)\.gov|www\.healthychildren\.org)\//);
+  }
+});
+
+test('trouble breathing, a swelling throat and sudden vision loss open the 911 screen in every category', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const f of c.follow) {
+      if (/breath|throat|vision loss/i.test(f.q)) assert.ok(f.er, f.q);
+    }
+  }
 });
 
 const CASES = {
