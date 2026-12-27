@@ -65,7 +65,8 @@ The same tests run on every pull request.
 2. Prefer phrases of two or more words. Matching looks inside the whole message, so a short
    phrase can also match in the middle of other words.
 3. Add an example that should trigger to `test/index.test.js`. If your phrase could match an
-   everyday complaint, add that to "everyday complaints do not trigger".
+   everyday complaint, add that complaint to `test/everyday.js`. The tests check that nothing
+   in that list is flagged.
 4. Run the commands above.
 
 By contributing, you agree that your work is shared under the [MIT license](LICENSE).
