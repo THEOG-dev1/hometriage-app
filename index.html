@@ -1193,6 +1193,7 @@ const STR={
     greeting:"Bonjour, je suis votre guide HomeTriage. Dites-moi avec vos mots comment vous vous sentez, ou touchez un bouton ci-dessous. Je vous aiderai à savoir quand consulter.",
     disclaimer:"Ceci est un premier avis, pas un diagnostic, et ne remplace pas votre médecin. En cas d'urgence, appelez le 911.",
     babyNote:"<b>Pas pour les enfants de moins de 2 ans.</b> HomeTriage n'est pas encore conçu pour les bébés et les tout-petits. Appelez le médecin de l'enfant, ou le 911 en cas d'urgence.",
+    babyQ:"S'agit-il d'un enfant de moins de 2 ans ?",
     pickPrompt:"Qu'est-ce qui ressemble le plus à votre problème ?",
     yes:"Oui",no:"Non",unsure:"Je ne sais pas",restart:"Recommencer",undo:"Changer la dernière réponse",condQ:"Avant de vous conseiller, une question importante : avez-vous un problème de santé chronique (système immunitaire affaibli, maladie du cœur ou des poumons, diabète), ou êtes-vous enceinte ? Cela peut changer l'urgence.",condYesSum:"A répondu oui à un problème de santé chronique ou une grossesse",condYes:"Oui, j'en ai un",condNo:"Non, ou je ne sais pas",whyTitle:"Pourquoi cette réponse",whyYes:"Vous avez répondu oui à :",whyUnsure:"Vous avez répondu que vous ne saviez pas :",whyHealth:"Votre âge ou vos problèmes de santé augmentent le niveau de soins.",whyBase:"Ce type de symptôme mérite d'être examiné, même sans les signes d'alerte des questions.",whyNone:"Aucune de vos réponses n'indique quelque chose de plus urgent.",
     qsPain:"Douleur ou blessure",qsMSK:"Muscle, articulation ou dos",qsMind:"Santé mentale",
@@ -1410,7 +1411,7 @@ async function handleIntake(text){
 }
 
 /* The questions aren't made for babies, so ask before starting them when the words suggest one. */
-const BABY=/\b(newborn|infant|toddler|(?:my|our|the|his|her) (?:little |new )?baby|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:day|week|month)s? old|(?:1|one) (?:year|yr)s? old|recien nacid[oa]|(?:mi|el|la|su|nuestr[oa]) bebe|(?:\d+|un|dos|tres|cuatro|cinco|seis) (?:dias|semanas|mes|meses) de (?:edad|nacid[oa])|(?:un|1) ano de edad)\b/;
+const BABY=/\b(nourrisson|nouveau nee?|(?:mon|ma|notre|le|la|son) (?:petit |petite )?bebe|(?:\d+|un|deux|trois|quatre|cinq|six) (?:jours|semaines|mois) de vie|bebe de|(?:de|a) \d+ mois|newborn|infant|toddler|(?:my|our|the|his|her) (?:little |new )?baby|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:day|week|month)s? old|(?:1|one) (?:year|yr)s? old|recien nacid[oa]|(?:mi|el|la|su|nuestr[oa]) bebe|(?:\d+|un|dos|tres|cuatro|cinco|seis) (?:dias|semanas|mes|meses) de (?:edad|nacid[oa])|(?:un|1) ano de edad)\b/;
 async function askAboutBaby(key){
   state.babyAsked=true;
   await say(T('babyQ'),[
