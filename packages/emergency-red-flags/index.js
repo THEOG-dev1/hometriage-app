@@ -208,9 +208,9 @@ const PAIRS = {
     ['blood sangre', 'cough* vomit* threw toser tos', 2],
   ],
   'major-injury': [
-    ['fell fall crash accident', 'cant\\s(?:feel|move)\\s(?:legs|arms|neck|anything)', 6],
-    ['hit banged', 'confused passed vomiting', 5],
-    ['bone', 'sticking poking', 1],
+    ['fell|fall|crash|accident', 'cant (?:feel|move) (?:legs|arms|neck|anything)', 6],
+    ['hit|banged', 'confused|passed|vomiting', 5],
+    ['bone', 'sticking|poking', 1],
   ],
   'poisoning-overdose': [
     ['(?:took|taken|tomo|tome)(?:\\s[a-z]+)?\\s[1-9][0-9]', 'pills tylenol advil ibuprofen aspirin xanax pastillas', 0],
