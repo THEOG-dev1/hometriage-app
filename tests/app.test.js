@@ -10,8 +10,8 @@ const between = (from, to) => html.slice(html.indexOf(from), html.indexOf(to));
 const code =
   between('const {checkEmergency,normalize}', '/* ---------------------- app state') +
   between('const STR={', 'function T(k)') +
-  '\n({ CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, detectCluster });';
-const { CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, detectCluster } = vm.runInNewContext(code);
+  '\n({ CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, WHO, WATCH, detectCluster, questionsFor, adviceFor });';
+const { CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, WHO, WATCH, detectCluster, questionsFor, adviceFor } = vm.runInNewContext(code);
 
 test('every question and piece of advice has a Spanish and French version', () => {
   for (const c of Object.values(CLUSTERS)) {
@@ -28,7 +28,7 @@ test('every question and piece of advice has a Spanish and French version', () =
 
 test('every emergency question sends a yes to the emergency screen', () => {
   const marked = Object.values(CLUSTERS).flatMap((c) => c.follow.filter((f) => f.er));
-  assert.equal(marked.length, 10);
+  assert.equal(marked.length, 13);
   assert.equal(CLUSTERS.mentalHealth.follow[0].er, 'self-harm');
 });
 
@@ -64,6 +64,47 @@ test('every file saved for offline use exists', () => {
   for (const file of JSON.parse(files.replaceAll("'", '"'))) assert.ok(existsSync(join(root, file)), file);
   const { icons } = JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
   for (const { src } of icons) assert.ok(existsSync(join(root, src)), src);
+});
+
+test('every new medical question and warning sign has a source, Spanish and French', () => {
+  for (const { ask = [] } of Object.values(WHO)) {
+    for (const f of ask) assert.ok(f.src.length && f.es && ES[f.q] === f.es && f.fr && FR[f.q] === f.fr, f.q);
+  }
+  for (const key of Object.keys(CLUSTERS)) {
+    assert.ok(WATCH[key].src.length, key);
+    assert.equal(WATCH[key].en.length, WATCH[key].es.length, key);
+    assert.equal(WATCH[key].en.length, WATCH[key].fr.length, key);
+  }
+});
+
+test('French has no leftover or missing questions', () => {
+  assert.deepEqual(Object.keys(FR).sort(), Object.keys(ES).sort());
+  assert.deepEqual(Object.keys(STR.fr).sort(), Object.keys(STR.en).sort());
+});
+
+test('trouble breathing, a swelling throat and sudden vision loss open the 911 screen in every category', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const f of c.follow) {
+      if (/breath|throat|vision loss/i.test(f.q)) assert.ok(f.er, f.q);
+    }
+  }
+});
+
+test('children get their own fever questions, not the adult one', () => {
+  for (const key of ['respiratory', 'general']) {
+    assert.ok(questionsFor(key, 'adult').some((f) => f.q.includes('103')));
+    for (const who of ['newborn', 'infant', 'child']) {
+      assert.ok(!questionsFor(key, who).some((f) => f.q.includes('103')), `${key} ${who}`);
+    }
+  }
+});
+
+test('no medicine is suggested for children or in pregnancy', () => {
+  for (const c of Object.values(CLUSTERS)) {
+    for (const who of ['newborn', 'infant', 'child', 'pregnant']) {
+      assert.ok(!/OTC|honey|anti-inflammatory|antihistamine/.test(adviceFor([...c.selfcare, ...c.soon], who).join()), c.label);
+    }
+  }
 });
 
 test('Spanish keeps the emergency room and urgent care apart', () => {
