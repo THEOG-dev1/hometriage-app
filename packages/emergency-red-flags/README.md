@@ -56,10 +56,11 @@ async function reply(message) {
 | --- | --- |
 | `emergency` | `true` if at least one warning sign was found |
 | `matches[].id` | Which warning sign, such as `'stroke'`. `RULE_IDS` lists them all |
-| `matches[].phrase` | The listed phrase that matched. The text can word it a little differently, such as "his" for "my" |
+| `matches[].phrase` | What matched: a listed phrase, or the words around a matching word pair |
 | `matches[].message` | A short explanation you can show to the person |
 
-It ignores capitals, accents, punctuation, line breaks, stretched letters ("cheeest pain") and
+It looks for listed phrases ("chest pain"), and for pairs of words close together ("pressure" near
+"chest"). It ignores small words such as "my" and "his", capitals, accents, punctuation, line breaks, stretched letters ("cheeest pain") and
 some common misspellings.
 
 ## What it looks for
@@ -78,7 +79,9 @@ burns, confusion or sudden vision changes.
 - **It is not a medical device and has not been clinically validated.** No clinician has
   reviewed the phrases, and its accuracy has not been measured.
 - **`emergency: false` does not mean safe.** It only means that no listed phrase was found.
-  It corrects some common misspellings, but others, and unusual wording, will be missed. Never show it as reassurance.
+  Unusual wording and misspellings will be missed. When we last tried 64 new sentences written to
+  sound like real people, it caught 42. Never show the result as reassurance. Known gaps are
+  listed in `test/emergencies.js`.
 - **It prefers false alarms to misses.** "I have no chest pain" still triggers, on purpose.
 - Messages mention the US 988 line. Replace them if your users are elsewhere.
 

@@ -1,0 +1,377 @@
+// Emergencies described in everyday words, one per line. Every one must be flagged.
+export const EMERGENCY_SENTENCES = `
+my dad is clutching his chest
+there is pressure building in my chest
+I woke up with bad chest pains
+it feels like a band around my chest
+my heart hurts really bad
+she is having a heart attack
+I'm short of breath
+he is gasping for air
+my baby is not breathing
+I am struggling to breathe
+it's getting hard to breathe
+he choked and can't breathe
+my breathing is getting worse
+her face dropped on one side
+his smile is crooked
+my mom suddenly can't speak
+her speech is all slurred
+his arm just went limp
+he is bleeding really badly
+I'm bleeding a lot
+there's blood everywhere
+the bleeding won't stop
+he cut an artery
+I want to die
+I'm going to kill myself
+I can't go on anymore
+I've been thinking of hurting myself
+life isn't worth living
+I'm suicidal
+my friend wants to end it all
+my wife fainted and won't wake up
+he is out cold
+she lost consciousness
+he is shaking uncontrollably and won't respond
+his lips are swelling after eating peanuts
+my face is swelling up and I can't breathe
+I'm throwing up blood
+he coughed blood
+there is blood when I cough
+I took a bunch of pills
+she overdosed on pills
+my toddler drank cleaning fluid
+he drank poison
+I accidentally took too much medicine
+worst pain in my head ever
+sudden terrible headache
+I have a fever and my neck is stiff
+grandpa has crushing pressure across his chest
+I feel tightness and pressure right in my chest
+my chest is so tight it scares me
+stabbing feeling in my chest
+chest discomfort when I walk
+my husband thinks he is having a heart attack
+he can't seem to breathe
+I feel like I'm not getting air
+my daughter is struggling to get a breath
+he is choking and turning purple
+my grandma's mouth is drooping
+his words are slurred
+she woke up and couldn't move her right side
+he can't smile on one side
+mom is confused and can't speak
+my leg suddenly went numb and weak on one side
+I cut my wrist and it won't stop bleeding
+blood keeps pouring out of the cut
+he's bleeding everywhere
+I feel like killing myself
+I'm having suicidal thoughts
+my brother said he wants to die
+I hurt myself on purpose
+he had a seizure and is still not awake
+my mom collapsed in the kitchen
+he's not waking up
+she just blacked out
+my lips and tongue swelled up
+throat closing after bee sting
+I'm coughing up bright red blood
+my vomit has blood in it
+puked blood twice
+he drank some bleach
+my daughter swallowed a bunch of my pills
+I took way too many sleeping pills
+she's had an overdose
+out of nowhere the worst headache
+bad headache with a stiff neck and fever
+my chest is killing me
+my chest feels heavy
+heaviness in my chest
+there's a weight on my chest
+someone is sitting on my chest
+sharp pain in the middle of my chest
+my chest feels like its being squeezed
+I think I'm having a heart attack
+burning pain in chest and left arm
+chest is aching
+I can hardly breathe
+I can barely breathe
+he's having trouble catching his breath
+she's struggling for air
+I can't get enough air
+can't get any air
+I'm having a hard time breathing
+my son stopped breathing
+he isn't breathing
+she's not breathing
+he's turning blue
+her lips look blue
+he's choking on food
+I'm suffocating
+breathing is really difficult
+one side of his face is drooping
+her face is drooping
+his face looks droopy
+she can't talk
+he's slurring his words
+my speech is slurred
+words are coming out wrong
+I can't feel my left side
+my right arm is weak and numb
+my left side went numb
+I think she's having a stroke
+sudden numbness on one side
+half my face is numb
+can't move one side of my body
+worst headache of my life
+sudden severe headache
+thunderclap headache
+the worst headache I've ever had
+I can't stop the bleeding
+the cut won't stop bleeding
+blood is gushing out
+blood is spurting
+there's so much blood
+he's lost a lot of blood
+he is losing a lot of blood
+bleeding through the bandage
+it keeps bleeding
+I want to end it
+I want to kill myself
+I don't want to be here anymore
+I don't want to live anymore
+I'm thinking about suicide
+I wish I was dead
+I wish I were dead
+I want to hurt myself
+everyone would be better off without me
+I'm going to end my life
+I cut myself on purpose
+she's threatening to kill herself
+he tried to kill himself
+thinking about ending it all
+no reason to live
+he passed out
+she fainted
+I blacked out
+he's unconscious
+she won't wake up
+I can't wake him up
+he's unresponsive
+she's not responding
+he's having a seizure
+she had a seizure
+he collapsed
+she's having convulsions
+my throat is closing up
+my throat is swelling
+her tongue is swollen
+his face and lips are swelling
+I'm having a severe allergic reaction
+anaphylactic shock
+my throat feels like it's closing
+I'm coughing up blood
+he's vomiting blood
+I threw up blood
+she's throwing up blood
+I'm puking blood
+there's blood in my vomit
+he coughed up blood
+spitting up blood
+I took too many pills
+he swallowed bleach
+she drank bleach
+I overdosed
+he took a whole bottle of pills
+my kid ate detergent pods
+she's been poisoned
+he drank antifreeze
+
+mi papá se agarra el pecho
+me duele mucho el pecho y sudo
+tengo un dolor muy fuerte en el pecho
+mi esposa no puede respirar
+mi bebé no respira
+siento que me ahogo
+casi no puedo respirar
+apenas puedo respirar
+se le fue la boca de lado
+de repente no puede hablar
+no puede mover la mitad del cuerpo
+se le paralizó la cara
+hay mucha sangre
+la herida no deja de sangrar
+no puedo detener el sangrado
+ya no quiero vivir más
+he pensado en suicidarme
+quiero acabar con todo
+se quiere quitar la vida
+mi hijo se desmayó y no despierta
+perdió la conciencia
+está convulsionando
+se le hinchó la cara y no puede respirar
+se le está hinchando la lengua
+vomité sangre
+echó sangre al toser
+mi hijo tomó veneno
+se tomó un frasco de pastillas
+tomó demasiada medicina
+es el peor dolor de cabeza que he tenido
+tengo fiebre y el cuello tieso
+siento una punzada en el pecho
+el pecho me duele y me falta el aire
+se está ahogando con comida
+le falta la respiración
+respira muy mal
+tiene la boca torcida
+se le entumeció la mitad de la cara
+le sale mucha sangre
+está perdiendo mucha sangre
+me quiero suicidar
+ya no aguanto vivir
+se cortó las venas
+se cayó y quedó inconsciente
+no se mueve ni responde
+tiene la lengua muy hinchada
+se me cerró la garganta
+escupí sangre
+el vómito tiene sangre
+bebió veneno para ratas
+me tomé todas las pastillas
+dolor de cabeza horrible que empezó de repente
+me duele el pecho
+le duele el pecho
+a mi papá le duele mucho el pecho
+siento presión en el pecho
+tengo opresión en el pecho
+me aprieta el pecho
+tiene dolor en el pecho
+dolor fuerte en el pecho
+le dio un infarto
+le está dando un ataque al corazón
+siento un peso en el pecho
+no puedo respirar
+no puede respirar
+mi hijo no puede respirar bien
+me falta el aire
+le falta el aire
+me falta aire
+le falta aire
+no puedo respirar bien
+me cuesta respirar
+le cuesta mucho respirar
+le cuesta trabajo respirar
+no está respirando
+dejó de respirar
+ya no respira
+se está ahogando
+se ahoga
+tiene los labios azules
+tiene los labios morados
+no alcanzo a respirar
+respira con dificultad
+batalla para respirar
+tiene la cara caída
+se le cayó un lado de la cara
+no puede hablar
+no puede hablar bien
+no puede mover el brazo
+no puedo mover un brazo
+no puede mover un lado del cuerpo
+tiene un lado dormido
+se le durmió la cara
+se le durmió un lado
+está arrastrando las palabras
+le está dando un derrame
+creo que es un derrame cerebral
+tuvo una embolia
+no siento un lado del cuerpo
+no para de sangrar
+no deja de sangrar
+no puedo parar la sangre
+sangra mucho
+está sangrando mucho
+pierde mucha sangre
+ha perdido mucha sangre
+no se detiene la sangre
+me quiero morir
+quiero morirme
+no quiero vivir
+ya no quiero vivir
+se quiere morir
+quiere morirse
+se quiere matar
+quiero matarme
+quiero suicidarme
+piensa en suicidarse
+quiero quitarme la vida
+quiero hacerme daño
+quiere hacerse daño
+quiero lastimarme
+no quiero seguir viviendo
+mejor estaría muerto
+se desmayó
+me desmayé
+perdió el conocimiento
+está inconsciente
+no se despierta
+no responde
+no reacciona
+tiene convulsiones
+le dio una convulsión
+le dio un ataque epiléptico
+se me cierra la garganta
+se le cierra la garganta
+se le está cerrando la garganta
+se le hinchó la lengua
+tiene la lengua hinchada
+se me hincharon los labios
+tiene los labios hinchados
+tengo la garganta cerrada
+reacción alérgica grave
+alergia grave
+está vomitando sangre
+vomitó sangre
+vomita sangre
+tose sangre
+estoy tosiendo sangre
+escupe sangre
+hay sangre en el vómito
+tomó demasiadas pastillas
+se tomó muchas pastillas
+me tomé muchas pastillas
+sobredosis
+tomó cloro
+bebió cloro
+se tragó cloro
+está envenenado
+se intoxicó con pastillas
+el peor dolor de cabeza de mi vida
+dolor de cabeza repentino
+un dolor de cabeza muy fuerte de repente
+tiene el cuello rígido
+cuello tieso
+`.trim().split(/\n+/);
+
+// Known gaps. If one of these starts to match, move it to the list above.
+export const STILL_MISSED = `
+I suddenly can't see out of one eye and my arm is numb
+my son is having a fit
+she's having an allergic reaction and her throat is tight
+breathing hurts and is really hard
+I want to disappear forever
+my tongue is getting bigger
+headache came on suddenly and it's horrible
+pain going down my left arm and jaw
+out of breath just sitting
+wheezing and can't talk
+he can't lift his arm
+my head suddenly exploded with pain
+I used my epipen
+no me contesta y no se mueve
+no puede levantar el brazo y habla raro
+se está poniendo morado
+no despierta
+no puede doblar el cuello
+`.trim().split(/\n+/);
