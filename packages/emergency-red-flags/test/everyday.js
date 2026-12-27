@@ -591,4 +591,35 @@ se me traba la puerta
 no para de salir agua de la llave
 mi nuca me duele por la almohada
 trague saliva y me dolio
+Mi padre pasa el día sentado y le duele la espalda
+A mi esposa le queda apretado el zapato
+Mi hija solo puede comer cosas blandas porque le duele una muela
+El abuelo no encuentra sus lentes
+Mi marido no puede aguantar las ganas de orinar
+Mi madre tiene un fuego en el labio
+Mi hermana se cortó el pelo y le pica la cabeza
+Mi hija se cortó las uñas muy cortas y le duele el dedo
+La abuela está cansada y quiere dormir
+Mi niño agarró un resfriado
+Mi hermano se tomó un Tylenol para el dolor de cabeza
+Mi hijo tose de vez en cuando
+Mi esposo ronca mucho
+Nadie me va a cubrir en el trabajo y tengo gripe
+Mi hijo tiene fiebre y no quiere levantarse
+Se me atoró el zíper y me lastimé el dedo
+Mi mamá se despidió del doctor contenta
+Se le hinchó el tobillo jugando fútbol
+Mi papá devolvió la medicina a la farmacia
+Tengo los ojos cansados
+No puedo despertar temprano
+No puedo despertar sin café
+Me tomé varias vitaminas
+La app no tiene sentido
+Lo que dice el doctor no tiene sentido y tengo tos
+Mezclé jugo con alcohol en gel
+Levanté peso en el gimnasio y me duele el brazo
+Me sangró la nariz y empapé un pañuelo
+No puedo agarrar el sueño
+Se me atoró la comida entre los dientes
+Tengo la cara hinchada por una muela
 `.trim().split(/\n+/);
