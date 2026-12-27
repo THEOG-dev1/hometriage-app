@@ -1202,11 +1202,20 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
 /* ---------------------- dialogs ---------------------- */
 let cameFrom=null;
 function behindDialog(off){document.querySelectorAll('header,main,#offline').forEach(e=>{e.inert=off;});}
+/* The phone's Back button or swipe closes an open screen, instead of leaving and losing the visit. */
+let ownBack=0;
+addEventListener('popstate',()=>{
+  if(ownBack){ownBack--;return;}
+  document.querySelectorAll('.modal-bg.open').forEach(bg=>closeDialog(bg,true));
+});
 function openDialog(bg){
+  try{history.pushState({dialog:true},'');}catch(e){}
   cameFrom=document.activeElement;behindDialog(true);bg.classList.add('open');
   const box=bg.querySelector('.modal');box.tabIndex=-1;box.scrollTop=0;box.focus({preventScroll:true});
 }
-function closeDialog(bg){
+function closeDialog(bg,wentBack){
+  if(!bg.classList.contains('open'))return;
+  if(!wentBack&&history.state?.dialog){ownBack++;history.back();}
   bg.classList.remove('open');behindDialog(false);
   if(cameFrom?.isConnected)cameFrom.focus({preventScroll:true});
 }
@@ -1328,7 +1337,7 @@ sumShare.onclick=()=>navigator.share({title:T('sumCheck'),text:buildSummary(open
 document.getElementById('sumPrint').onclick=()=>window.print();
 sumModal.onclick=e=>{if(e.target===sumModal)closeDialog(sumModal);};
 
-addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.open').forEach(closeDialog);});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.open').forEach(bg=>closeDialog(bg));});
 
 /* ---------------------- boot ---------------------- */
 loadPrefs();
