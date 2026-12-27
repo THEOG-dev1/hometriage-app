@@ -840,8 +840,9 @@ function bubbleBot(html,opts){
   m.querySelector('.bubble').innerHTML=html;
   if(opts&&opts.length){
     const wrap=document.createElement('div');wrap.className='opts';
-    opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o.quiet?' quiet':'');b.textContent=o.label;
-      b.onclick=()=>{hush();if(!o.keepOpen){lockOptions();b.classList.add('picked');}o.onClick();};wrap.appendChild(b);});
+    opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o.quiet?' quiet':'');b.textContent=o.label;b.dataset.says=o.says||'';
+      b.pick=typed=>{hush();if(!o.keepOpen){lockOptions();b.classList.add('picked');}o.onClick(typed);};
+      b.onclick=()=>b.pick(false);wrap.appendChild(b);});
     m.querySelector('.bubble').appendChild(wrap);
   }
   stream.appendChild(m);scroll();
@@ -982,9 +983,9 @@ async function askNext(){
   const q=c.follow[state.qIndex];
   const qText=tr(q.q);
   await say(qText,[
-    {label:T('yes'),onClick:()=>answer(true)},
-    {label:T('no'),onClick:()=>answer(false)},
-    {label:T('unsure'),onClick:()=>answer(null)},
+    {label:T('yes'),says:'yes',onClick:typed=>answer(true,typed)},
+    {label:T('no'),says:'no',onClick:typed=>answer(false,typed)},
+    {label:T('unsure'),says:'unsure',onClick:typed=>answer(null,typed)},
     ...undoOption()
   ]);
 }
@@ -1025,8 +1026,8 @@ async function maybeAskConditions(){
   if(!state.askedConditions && unknown && wouldChange){
     state.askedConditions=true;
     await say(T('condQ'),[
-      {label:T('condYes'),onClick:()=>{state.condBump=maxConditionBump(cl);showResult();}},
-      {label:T('condNo'),onClick:()=>{showResult();}},
+      {label:T('condYes'),says:'yes',onClick:()=>{state.condBump=maxConditionBump(cl);showResult();}},
+      {label:T('condNo'),says:'no unsure',onClick:()=>{showResult();}},
       ...undoOption()
     ]);
     return true;
@@ -1044,12 +1045,13 @@ function profileBump(cluster){
   return Math.min(b,2);
 }
 
-function caregiverHTML(){
+function caregiverHTML(st=state,i=CHECKS.length){
+  const row='<div class="actrow caregiver" data-check="'+i+'">';
   if(CONTACT.phone){
-    const body=encodeURIComponent(buildSummary());
-    return '<div class="actrow"><a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+T('callName')+' '+esc(CONTACT.name)+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
+    const body=encodeURIComponent(buildSummary(st));
+    return row+'<a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+T('callName')+' '+esc(CONTACT.name)+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
   }
-  return '<div class="actrow"><button class="actbtn" onclick="openSettings()">➕ '+T('addContact')+'</button></div>';
+  return row+'<button class="actbtn" onclick="openSettings()">➕ '+T('addContact')+'</button></div>';
 }
 const CHECKS=[]; // finished checks on screen, so each button opens its own summary
 function summaryButtonHTML(){
@@ -1139,6 +1141,13 @@ function openSummary(i){
 }
 
 /* ---------------------- input wiring ---------------------- */
+/* Typed or spoken answers to a yes or no question. Anything longer counts as a description. */
+const REPLIES={
+  yes:['yes','yeah','yep','yup','yes i do','yes i am','yes i have','i do','i am','si','claro','claro que si'],
+  no:['no','nope','nah','no i dont','no im not','no i havent','not really','i dont','para nada','no tengo'],
+  unsure:['not sure','im not sure','unsure','i dont know','dont know','idk','maybe','no se','no lo se','no estoy seguro','no estoy segura','tal vez','quizas']
+};
+function typedReply(text){const t=normalize(text);return Object.keys(REPLIES).find(k=>REPLIES[k].includes(t))||null;}
 async function send(){
   const text=input.value.trim();if(!text)return;
   input.value='';input.style.height='auto';
@@ -1146,11 +1155,12 @@ async function send(){
   if(!state||state.phase!=='follow')lockOptions();
   if(!state||state.phase==="done")state=freshState();
   hush();
-  if(!['yes','no','si'].includes(normalize(text)))state.words.push(text);
+  const reply=typedReply(text);
+  if(!reply)state.words.push(text);
   if(state.phase==="intake"||state.phase==="clarify"){handleIntake(text);}
   else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why,rf.selfHarm);return;}
-    const a=normalize(text);
-    if(state.phase==='follow'&&state.qIndex<CLUSTERS[state.cluster].follow.length&&stream.querySelector('.opt:not(:disabled)')&&['yes','no','si'].includes(a)){lockOptions();answer(a!=='no',true);return;}
+    const b=reply&&[...stream.querySelectorAll('.opt:enabled')].find(o=>o.dataset.says.split(' ').includes(reply));
+    if(b)return b.pick(true);
     await say(T('useButtons'));}
 }
 sendBtn.onclick=send;
@@ -1278,10 +1288,14 @@ document.getElementById('setSave').onclick=()=>{
   hush();applyDisplay();savePrefs();
   CONTACT.name=document.getElementById('cName').value.trim();
   CONTACT.phone=document.getElementById('cPhone').value.replace(/[^0-9+]/g,'');
-  const a=parseInt(document.getElementById('ageIn').value,10);PROFILE.age=isNaN(a)?null:a;
+  const a=parseInt(document.getElementById('ageIn').value,10);PROFILE.age=a>=0&&a<=120?a:null;
   PROFILE.conditions=[...document.querySelectorAll('#condBox input:checked')].map(i=>i.value);
   applyFrameStrings();
   closeDialog(setModal);
+  // Results already on screen get the contact's call button right away.
+  const rows=[...stream.querySelectorAll('.caregiver')];
+  rows.forEach(e=>{const i=+e.dataset.check;e.outerHTML=caregiverHTML(CHECKS[i],i);});
+  if(rows.length&&document.activeElement===document.body)[...stream.querySelectorAll('.caregiver')].pop().querySelector('.actbtn').focus({preventScroll:true});
   if(changed&&state&&!state.cluster&&state.phase!=='done')start(); // greet again in the new language
 };
 setModal.onclick=e=>{if(e.target===setModal)closeDialog(setModal);};

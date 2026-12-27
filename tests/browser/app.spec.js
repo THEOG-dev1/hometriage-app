@@ -145,6 +145,33 @@ test('a slow AI answer never continues past an emergency', async ({ page }) => {
   expect(await page.evaluate('state.phase')).toBe('done');
 });
 
+test('questions can be answered by typing or speaking', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  for (const [index, words] of ['nope', 'nah', 'No.'].entries()) {
+    await expect(option(page, /^No$/)).toBeVisible();
+    await type(page, words);
+    await expect.poll(() => page.evaluate('state.answers.length')).toBe(index + 1);
+  }
+  await expect(option(page, 'No, or')).toBeVisible();
+  await type(page, 'yeah');
+  await expect(page.locator('.card')).toBeVisible();
+  expect(await page.evaluate('state.answers.map((a) => a.val).join() + "|" + (state.condBump > 0) + "|" + state.words')).toBe('false,false,false|true|I have a cough');
+  expect(await page.evaluate(() => ['I don’t know', 'Claro', 'no, since Monday'].map((t) => window.eval('typedReply')(t)))).toEqual(['unsure', 'yes', null]);
+});
+
+test('a trusted contact added from the 911 screen gets a call button at once', async ({ page }) => {
+  await open(page);
+  await type(page, 'chest pain');
+  await page.locator('.card').getByRole('button', { name: 'Add a trusted contact' }).tap();
+  await page.fill('#cName', 'Sam <b>');
+  await page.fill('#cPhone', '(555) 010-1234');
+  await page.tap('#setSave');
+  await expect(page.locator('.card a[href="tel:5550101234"]')).toContainText('Sam <b>');
+  await expect(page.locator('.card a[href^="sms:5550101234"]')).toHaveAttribute('href', /chest%20pain/);
+  await expect(page.locator('.card a[href="tel:5550101234"]')).toBeFocused();
+});
+
 test('Spanish leaves no English behind', async ({ page }) => {
   await open(page);
   await page.tap('#setBtn');
