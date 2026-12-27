@@ -95,6 +95,7 @@
   .card .reason{margin:6px 0 0;font-size:calc(13.8px*var(--fs));line-height:1.55}
   .card ul{margin:6px 0 0;padding-left:18px;font-size:calc(13.8px*var(--fs));line-height:1.6;color:var(--txt)}
   .card .why{font-size:calc(12.5px*var(--fs));color:var(--mut);margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
+  .abroad{font-size:calc(13px*var(--fs));color:var(--mut);margin:10px 0;text-align:center}
   .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:#dc2626;color:#fff;text-align:center;text-decoration:none;
     font-weight:800;font-size:calc(16px*var(--fs));padding:14px;border-radius:12px;margin-top:14px;box-shadow:0 6px 16px rgba(220,38,38,.32);transition:.15s}
   .callbtn:hover{background:#b91c1c;transform:translateY(-1px)}
@@ -818,6 +819,7 @@ const STR={
     watchLine:"<b>Call 911 or go to the ER</b> if you develop chest pain, trouble breathing, confusion, fainting, a stiff neck with fever, or symptoms that suddenly get much worse.",
     pkHead:"Headache",pkSkin:"Skin / rash / wound",pkEye:"Eyes / vision",pkEar:"Ear / hearing",pkDental:"Tooth / mouth",pkAllergy:"Allergies",pkDizzy:"Dizziness / faint",pkUrinary:"Urinary / burning",pkGeneral:"Just feel unwell",
     erYes:"You said yes to a warning sign that needs emergency care.",erAI:"Your description matched a potentially serious pattern.",
+    abroad:"If 911 doesn't work where you are, call your local emergency number.",
     erWhy:"This matched one of the app's emergency rules. You always tap the button yourself; the app never calls on its own.",
     resWhy:"This is guidance on how soon to get care, not a diagnosis.",
     call988:"Call 988 (crisis line)",text988:"Text 988",useButtons:"Got it. Please use the buttons above to answer.",
@@ -856,6 +858,7 @@ const STR={
     watchLine:"<b>Llame al 911 o vaya a la sala de emergencias</b> si presenta dolor de pecho, dificultad para respirar, confusión, desmayo, cuello rígido con fiebre, o síntomas que de repente empeoran mucho.",
     pkHead:"Dolor de cabeza",pkSkin:"Piel / sarpullido / herida",pkEye:"Ojos / visión",pkEar:"Oído / audición",pkDental:"Dientes / boca",pkAllergy:"Alergias",pkDizzy:"Mareo / desmayo",pkUrinary:"Orina / ardor",pkGeneral:"Solo me siento mal",
     erYes:"Respondió que sí a una señal de alerta que necesita atención de emergencia.",erAI:"Su descripción coincide con algo que puede ser serio.",
+    abroad:"Si el 911 no funciona donde está, llame al número de emergencias local.",
     erWhy:"Esto coincide con una de las reglas de emergencia de la aplicación. Usted siempre toca el botón; la aplicación nunca llama por su cuenta.",
     resWhy:"Esto es una orientación sobre qué tan pronto buscar atención, no un diagnóstico.",
     call988:"Llamar al 988 (línea de crisis)",text988:"Mensaje al 988",useButtons:"Entendido. Use los botones de arriba para responder.",
@@ -1147,7 +1150,7 @@ async function showEmergency(why,selfHarm){
   moves++;state.phase="done";state.result='er911';lockOptions();clearRestart();
   input.blur(); // Closes the phone's keyboard, so the call button is on screen.
   const html='<div class="card red"><span class="tier">🚨 '+T('er911')+'</span>'
-    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')
+    +'<a class="callbtn" href="tel:911">📞 '+T('call911')+'</a>'+(selfHarm?'<div class="actrow"><a class="actbtn blue" href="tel:988">📞 '+T('call988')+'</a><a class="actbtn" href="sms:988">✉ '+T('text988')+'</a></div>':'')+'<p class="abroad">'+T('abroad')+'</p>'
     +'<h2>'+T('headEr')+'</h2><p class="reason">'+why+'</p>'
     +caregiverHTML()+findCareHTML('er')+summaryButtonHTML()
     +'<div class="why">'+T('erWhy')+'</div></div>';
