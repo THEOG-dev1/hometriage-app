@@ -797,6 +797,7 @@ test('a message taller than the screen is shown from its top', async ({ page }) 
 
 test('the keyboard and screen reader keep their place after an answer', async ({ page }) => {
   await open(page);
+  await expect(page.locator('body')).toBeFocused(); // so that the greeting is read first
   await type(page, 'cough');
   await answer(page, /^Adult$/);
   await answer(page, 'No');
