@@ -1,7 +1,7 @@
 # emergency-red-flags
 
 Checks whether a piece of text mentions an emergency warning sign, such as chest pain,
-trouble breathing or thoughts of suicide. It works in English and Spanish, has no
+trouble breathing or thoughts of suicide. It works in English, Spanish and French, has no
 dependencies, and makes no network requests.
 
 It is meant as a first safety check for chatbots, intake forms and symptom tools, so that
@@ -26,7 +26,7 @@ checkEmergency('No puedo respirar', { lang: 'es' }).matches[0].message;
 // 'La dificultad grave para respirar necesita atención inmediata.'
 ```
 
-Both languages are always checked. `lang` (`'en'` or `'es'`) only sets the language of the messages.
+All three languages are always checked. `lang` (`'en'`, `'es'` or `'fr'`) only sets the language of the messages.
 
 If you are reading this on npm, install it with `npm install emergency-red-flags`. If you are
 reading it on GitHub, you can also copy `index.js` into your project.

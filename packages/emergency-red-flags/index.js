@@ -15,10 +15,12 @@ const RULES = [
     phrases: {
       en: ['chest pain', 'chest pains', 'chest pressure', 'pressure in my chest', 'pressure on my chest', 'chest tightness', 'tightness in my chest', 'tight chest', 'chest is tight', 'chest feels tight', 'pain in my chest', 'chest hurts', 'chest is hurting', 'crushing', 'heart attack'],
       es: ['dolor de pecho', 'dolor en el pecho', 'dolor en mi pecho', 'duele el pecho', 'duele mucho el pecho', 'presion en el pecho', 'opresion en el pecho', 'pecho apretado', 'ataque al corazon', 'infarto'],
+      fr: ['douleur a la poitrine', 'douleur dans la poitrine', 'douleurs a la poitrine', 'douleur thoracique', 'mal a la poitrine', 'mal dans la poitrine', 'poitrine serree', 'poitrine qui serre', 'serrement dans la poitrine', 'oppression dans la poitrine', 'pression dans la poitrine', 'crise cardiaque', 'infarctus'],
     },
     message: {
       en: 'Chest pain or pressure can signal a heart attack.',
       es: 'El dolor o la presión en el pecho puede ser señal de un ataque al corazón.',
+      fr: "Une douleur ou une pression dans la poitrine peut signaler une crise cardiaque.",
     },
   },
   {
@@ -26,10 +28,12 @@ const RULES = [
     phrases: {
       en: ['cant breathe', 'cannot breathe', 'can not breathe', 'unable to breathe', 'cant catch my breath', 'trouble breathing', 'difficulty breathing', 'hard to breathe', 'hard time breathing', 'short of breath', 'shortness of breath', 'gasping', 'struggling to breathe', 'stopped breathing', 'not breathing', 'choking'],
       es: ['no puedo respirar', 'no puede respirar', 'no respira', 'dificultad para respirar', 'dificultad al respirar', 'cuesta respirar', 'cuesta mucho respirar', 'falta de aire', 'falta el aire', 'me ahogo', 'me estoy ahogando', 'se esta ahogando'],
+      fr: ['narrive pas a respirer', 'narrive plus a respirer', 'ne peux pas respirer', 'peux pas respirer', 'peux plus respirer', 'ne respire pas', 'ne respire plus', 'mal a respirer', 'difficulte a respirer', 'difficultes a respirer', 'du mal a respirer', 'essouffle', 'manque dair', 'jetouffe', 'il setouffe', 'elle setouffe', 'setouffe'],
     },
     message: {
       en: 'Severe breathing difficulty needs immediate care.',
       es: 'La dificultad grave para respirar necesita atención inmediata.',
+      fr: "De graves difficultés à respirer nécessitent des soins immédiats.",
     },
   },
   {
@@ -37,10 +41,12 @@ const RULES = [
     phrases: {
       en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'arm weakness', 'having a stroke'],
       es: ['cara caida', 'cara torcida', 'no puedo hablar', 'no puede hablar', 'arrastro las palabras', 'arrastra las palabras', 'debilidad en un lado', 'debil de un lado', 'entumecido un lado', 'dormido un lado', 'debilidad en un brazo', 'debilidad en el brazo', 'derrame cerebral'],
+      fr: ['visage qui tombe', 'visage tombe', 'visage paralyse', 'visage est paralyse', 'bouche de travers', 'narrive pas a parler', 'narrive plus a parler', 'ne peux pas parler', 'ne peut plus parler', 'mal a parler', 'faiblesse dun cote', 'engourdi dun cote', 'paralyse dun cote', 'faiblesse dans un bras', 'faiblesse dans le bras', 'fait un avc', 'faire un avc'],
     },
     message: {
       en: 'These are stroke warning signs (FAST).',
       es: 'Estas son señales de alerta de un derrame cerebral.',
+      fr: "Ce sont des signes d'alerte d'un AVC.",
     },
   },
   {
@@ -48,10 +54,12 @@ const RULES = [
     phrases: {
       en: ['worst headache', 'worst head pain', 'thunderclap', 'sudden severe headache'],
       es: ['peor dolor de cabeza', 'dolor de cabeza repentino', 'dolor de cabeza subito'],
+      fr: ['pire mal de tete', 'mal de tete soudain', 'mal de tete brutal', 'coup de tonnerre'],
     },
     message: {
       en: 'A sudden, worst-ever headache can signal a brain bleed.',
       es: 'Un dolor de cabeza repentino, el peor de su vida, puede ser señal de una hemorragia cerebral.',
+      fr: "Un mal de tête soudain, le pire de votre vie, peut signaler une hémorragie cérébrale.",
     },
   },
   {
@@ -59,10 +67,12 @@ const RULES = [
     phrases: {
       en: ['uncontrolled bleeding', 'wont stop bleeding', 'bleeding wont stop', 'cant stop the bleeding', 'heavy bleeding', 'bleeding heavily', 'bleeding a lot'],
       es: ['no para de sangrar', 'no deja de sangrar', 'sangrado abundante', 'sangra mucho', 'mucha sangre', 'hemorragia'],
+      fr: ['narrete pas de saigner', 'arrete pas de saigner', 'ne sarrete pas de saigner', 'saignement ne sarrete pas', 'saigne beaucoup', 'saignement abondant', 'perd beaucoup de sang', 'perds beaucoup de sang', 'hemorragie'],
     },
     message: {
       en: 'Uncontrolled bleeding is an emergency.',
       es: 'Un sangrado que no se controla es una emergencia.',
+      fr: "Un saignement qui ne s'arrête pas est une urgence.",
     },
   },
   {
@@ -70,10 +80,12 @@ const RULES = [
     phrases: {
       en: ['suicidal', 'suicide', 'kill myself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die'],
       es: ['suicid', 'matarme', 'quitarme la vida', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir'],
+      fr: ['me tuer', 'me suicider', 'envie de mourir', 'veux mourir', 'en finir avec la vie', 'mettre fin a mes jours', 'me faire du mal', 'automutil'],
     },
     message: {
       en: 'You deserve immediate support. In the US call or text 988.',
       es: 'Usted merece apoyo inmediato. En EE. UU., llame o envíe un mensaje de texto al 988.',
+      fr: "Vous méritez une aide immédiate. Aux États-Unis, appelez ou envoyez un texto au 988.",
     },
   },
   {
@@ -81,10 +93,12 @@ const RULES = [
     phrases: {
       en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion'],
       es: ['inconsciente', 'se desmayo', 'me desmaye', 'perdi el conocimiento', 'perdio el conocimiento', 'no responde', 'no se despierta', 'convulsion'],
+      fr: ['inconscient', 'evanoui', 'perdu connaissance', 'perte de connaissance', 'ne repond pas', 'ne repond plus', 'ne se reveille pas', 'tombe dans les pommes', 'crise depilepsie'],
     },
     message: {
       en: 'Loss of consciousness or a seizure needs emergency care.',
       es: 'La pérdida del conocimiento o una convulsión necesita atención de emergencia.',
+      fr: "Une perte de connaissance ou une convulsion nécessite des soins d'urgence.",
     },
   },
   {
@@ -92,10 +106,12 @@ const RULES = [
     phrases: {
       en: ['anaphyla', 'throat closing', 'throat is closing', 'throat feels like its closing', 'throat swelling', 'throat is swelling', 'throat is swollen shut', 'lips swelling', 'lips are swelling', 'lips are swollen', 'swollen lips', 'tongue swelling', 'tongue is swelling', 'tongue is swollen', 'swollen tongue', 'severe allergic'],
       es: ['anafila', 'se me cierra la garganta', 'garganta cerrada', 'labios hinchados', 'lengua hinchada', 'hincha la lengua', 'hinchan los labios', 'hincha la garganta', 'alergica grave'],
+      fr: ['gorge se ferme', 'gorge qui se ferme', 'gorge gonfle', 'gorge qui gonfle', 'levres gonfle', 'levres qui gonflent', 'langue gonfle', 'langue qui gonfle', 'allergie grave', 'reaction allergique grave', 'choc allergique'],
     },
     message: {
       en: 'This can be a life-threatening allergic reaction.',
       es: 'Esto puede ser una reacción alérgica que pone en peligro la vida.',
+      fr: "Cela peut être une réaction allergique qui met la vie en danger.",
     },
   },
   {
@@ -103,10 +119,12 @@ const RULES = [
     phrases: {
       en: ['coughing blood', 'coughing up blood', 'coughed up blood', 'vomiting blood', 'vomited blood', 'throwing up blood', 'threw up blood', 'blood in vomit', 'blood in my vomit'],
       es: ['tosiendo sangre', 'toso sangre', 'tos con sangre', 'vomitando sangre', 'vomito sangre', 'vomito con sangre', 'vomite sangre'],
+      fr: ['crache du sang', 'tousse du sang', 'vomis du sang', 'vomit du sang', 'vomi du sang', 'sang dans mon vomi', 'sang dans le vomi'],
     },
     message: {
       en: 'Coughing or vomiting blood needs urgent evaluation.',
       es: 'Toser o vomitar sangre necesita evaluación urgente.',
+      fr: "Cracher ou vomir du sang doit être examiné d'urgence.",
     },
   },
   {
@@ -114,10 +132,12 @@ const RULES = [
     phrases: {
       en: ['stiff neck', 'neck stiffness', 'neck is stiff'],
       es: ['cuello rigido', 'rigidez en el cuello', 'rigidez de cuello', 'cuello tieso'],
+      fr: ['nuque raide', 'raideur de la nuque', 'raideur dans la nuque', 'cou raide'],
     },
     message: {
       en: 'Fever with a stiff neck can signal meningitis.',
       es: 'La fiebre con rigidez en el cuello puede ser señal de meningitis.',
+      fr: "De la fièvre avec une nuque raide peut signaler une méningite.",
     },
   },
   {
@@ -125,10 +145,12 @@ const RULES = [
     phrases: {
       en: ['overdos', 'too many pills', 'poisoned', 'swallowed poison', 'drank bleach', 'swallowed bleach'],
       es: ['sobredosis', 'demasiadas pastillas', 'envenen', 'tomo cloro', 'trago cloro'],
+      fr: ['surdose', 'trop de medicaments', 'trop de comprimes', 'trop de cachets', 'empoisonn', 'bu de la javel', 'avale de la javel'],
     },
     message: {
       en: 'A possible poisoning or overdose needs emergency care right away.',
       es: 'Una posible intoxicación o sobredosis necesita atención de emergencia de inmediato.',
+      fr: "Un empoisonnement ou une surdose possible nécessite des soins d'urgence tout de suite.",
     },
   },
 ];
@@ -138,6 +160,7 @@ function normalize(text) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '') // accents
     .toLowerCase()
+    .replace(/œ/g, 'oe')
     .replace(/['\u2018\u2019\u02bc\u00b4`]/g, '') // iPhones type a curly apostrophe
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
@@ -145,11 +168,11 @@ function normalize(text) {
 
 const COMPILED = RULES.map((rule) => ({
   rule,
-  phrases: [...rule.phrases.en, ...rule.phrases.es].map(normalize),
+  phrases: [...rule.phrases.en, ...rule.phrases.es, ...rule.phrases.fr].map(normalize),
 }));
 
 /**
- * Screens a text in English and Spanish at once.
+ * Screens a text in English, Spanish and French at once.
  * `lang` sets only the language of the messages.
  */
 function checkEmergency(text, { lang = 'en' } = {}) {

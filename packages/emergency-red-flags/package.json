@@ -1,7 +1,7 @@
 {
   "name": "emergency-red-flags",
   "version": "0.1.0",
-  "description": "Rule-based screen for emergency warning signs in English and Spanish text. Not a diagnosis.",
+  "description": "Rule-based screen for emergency warning signs in English, Spanish and French text. Not a diagnosis.",
   "type": "module",
   "exports": {
     ".": {
@@ -18,7 +18,7 @@
   "engines": {
     "node": ">=20"
   },
-  "keywords": ["triage", "symptoms", "emergency", "red-flags", "health", "safety", "chatbot", "spanish"],
+  "keywords": ["triage", "symptoms", "emergency", "red-flags", "health", "safety", "chatbot", "spanish", "french"],
   "license": "MIT",
   "repository": {
     "type": "git",

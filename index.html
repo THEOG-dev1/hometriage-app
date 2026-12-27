@@ -189,6 +189,7 @@
     <select id="langSel" aria-labelledby="lblLanguage">
       <option value="en">English</option>
       <option value="es">Español</option>
+      <option value="fr">Français</option>
     </select>
 
     <h4 id="lblSize">Text size</h4>
@@ -268,10 +269,12 @@ const RULES = [
     phrases: {
       en: ['chest pain', 'chest pains', 'chest pressure', 'pressure in my chest', 'pressure on my chest', 'chest tightness', 'tightness in my chest', 'tight chest', 'chest is tight', 'chest feels tight', 'pain in my chest', 'chest hurts', 'chest is hurting', 'crushing', 'heart attack'],
       es: ['dolor de pecho', 'dolor en el pecho', 'dolor en mi pecho', 'duele el pecho', 'duele mucho el pecho', 'presion en el pecho', 'opresion en el pecho', 'pecho apretado', 'ataque al corazon', 'infarto'],
+      fr: ['douleur a la poitrine', 'douleur dans la poitrine', 'douleurs a la poitrine', 'douleur thoracique', 'mal a la poitrine', 'mal dans la poitrine', 'poitrine serree', 'poitrine qui serre', 'serrement dans la poitrine', 'oppression dans la poitrine', 'pression dans la poitrine', 'crise cardiaque', 'infarctus'],
     },
     message: {
       en: 'Chest pain or pressure can signal a heart attack.',
       es: 'El dolor o la presión en el pecho puede ser señal de un ataque al corazón.',
+      fr: "Une douleur ou une pression dans la poitrine peut signaler une crise cardiaque.",
     },
   },
   {
@@ -279,10 +282,12 @@ const RULES = [
     phrases: {
       en: ['cant breathe', 'cannot breathe', 'can not breathe', 'unable to breathe', 'cant catch my breath', 'trouble breathing', 'difficulty breathing', 'hard to breathe', 'hard time breathing', 'short of breath', 'shortness of breath', 'gasping', 'struggling to breathe', 'stopped breathing', 'not breathing', 'choking'],
       es: ['no puedo respirar', 'no puede respirar', 'no respira', 'dificultad para respirar', 'dificultad al respirar', 'cuesta respirar', 'cuesta mucho respirar', 'falta de aire', 'falta el aire', 'me ahogo', 'me estoy ahogando', 'se esta ahogando'],
+      fr: ['narrive pas a respirer', 'narrive plus a respirer', 'ne peux pas respirer', 'peux pas respirer', 'peux plus respirer', 'ne respire pas', 'ne respire plus', 'mal a respirer', 'difficulte a respirer', 'difficultes a respirer', 'du mal a respirer', 'essouffle', 'manque dair', 'jetouffe', 'il setouffe', 'elle setouffe', 'setouffe'],
     },
     message: {
       en: 'Severe breathing difficulty needs immediate care.',
       es: 'La dificultad grave para respirar necesita atención inmediata.',
+      fr: "De graves difficultés à respirer nécessitent des soins immédiats.",
     },
   },
   {
@@ -290,10 +295,12 @@ const RULES = [
     phrases: {
       en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'arm weakness', 'having a stroke'],
       es: ['cara caida', 'cara torcida', 'no puedo hablar', 'no puede hablar', 'arrastro las palabras', 'arrastra las palabras', 'debilidad en un lado', 'debil de un lado', 'entumecido un lado', 'dormido un lado', 'debilidad en un brazo', 'debilidad en el brazo', 'derrame cerebral'],
+      fr: ['visage qui tombe', 'visage tombe', 'visage paralyse', 'visage est paralyse', 'bouche de travers', 'narrive pas a parler', 'narrive plus a parler', 'ne peux pas parler', 'ne peut plus parler', 'mal a parler', 'faiblesse dun cote', 'engourdi dun cote', 'paralyse dun cote', 'faiblesse dans un bras', 'faiblesse dans le bras', 'fait un avc', 'faire un avc'],
     },
     message: {
       en: 'These are stroke warning signs (FAST).',
       es: 'Estas son señales de alerta de un derrame cerebral.',
+      fr: "Ce sont des signes d'alerte d'un AVC.",
     },
   },
   {
@@ -301,10 +308,12 @@ const RULES = [
     phrases: {
       en: ['worst headache', 'worst head pain', 'thunderclap', 'sudden severe headache'],
       es: ['peor dolor de cabeza', 'dolor de cabeza repentino', 'dolor de cabeza subito'],
+      fr: ['pire mal de tete', 'mal de tete soudain', 'mal de tete brutal', 'coup de tonnerre'],
     },
     message: {
       en: 'A sudden, worst-ever headache can signal a brain bleed.',
       es: 'Un dolor de cabeza repentino, el peor de su vida, puede ser señal de una hemorragia cerebral.',
+      fr: "Un mal de tête soudain, le pire de votre vie, peut signaler une hémorragie cérébrale.",
     },
   },
   {
@@ -312,10 +321,12 @@ const RULES = [
     phrases: {
       en: ['uncontrolled bleeding', 'wont stop bleeding', 'bleeding wont stop', 'cant stop the bleeding', 'heavy bleeding', 'bleeding heavily', 'bleeding a lot'],
       es: ['no para de sangrar', 'no deja de sangrar', 'sangrado abundante', 'sangra mucho', 'mucha sangre', 'hemorragia'],
+      fr: ['narrete pas de saigner', 'arrete pas de saigner', 'ne sarrete pas de saigner', 'saignement ne sarrete pas', 'saigne beaucoup', 'saignement abondant', 'perd beaucoup de sang', 'perds beaucoup de sang', 'hemorragie'],
     },
     message: {
       en: 'Uncontrolled bleeding is an emergency.',
       es: 'Un sangrado que no se controla es una emergencia.',
+      fr: "Un saignement qui ne s'arrête pas est une urgence.",
     },
   },
   {
@@ -323,10 +334,12 @@ const RULES = [
     phrases: {
       en: ['suicidal', 'suicide', 'kill myself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die'],
       es: ['suicid', 'matarme', 'quitarme la vida', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir'],
+      fr: ['me tuer', 'me suicider', 'envie de mourir', 'veux mourir', 'en finir avec la vie', 'mettre fin a mes jours', 'me faire du mal', 'automutil'],
     },
     message: {
       en: 'You deserve immediate support. In the US call or text 988.',
       es: 'Usted merece apoyo inmediato. En EE. UU., llame o envíe un mensaje de texto al 988.',
+      fr: "Vous méritez une aide immédiate. Aux États-Unis, appelez ou envoyez un texto au 988.",
     },
   },
   {
@@ -334,10 +347,12 @@ const RULES = [
     phrases: {
       en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion'],
       es: ['inconsciente', 'se desmayo', 'me desmaye', 'perdi el conocimiento', 'perdio el conocimiento', 'no responde', 'no se despierta', 'convulsion'],
+      fr: ['inconscient', 'evanoui', 'perdu connaissance', 'perte de connaissance', 'ne repond pas', 'ne repond plus', 'ne se reveille pas', 'tombe dans les pommes', 'crise depilepsie'],
     },
     message: {
       en: 'Loss of consciousness or a seizure needs emergency care.',
       es: 'La pérdida del conocimiento o una convulsión necesita atención de emergencia.',
+      fr: "Une perte de connaissance ou une convulsion nécessite des soins d'urgence.",
     },
   },
   {
@@ -345,10 +360,12 @@ const RULES = [
     phrases: {
       en: ['anaphyla', 'throat closing', 'throat is closing', 'throat feels like its closing', 'throat swelling', 'throat is swelling', 'throat is swollen shut', 'lips swelling', 'lips are swelling', 'lips are swollen', 'swollen lips', 'tongue swelling', 'tongue is swelling', 'tongue is swollen', 'swollen tongue', 'severe allergic'],
       es: ['anafila', 'se me cierra la garganta', 'garganta cerrada', 'labios hinchados', 'lengua hinchada', 'hincha la lengua', 'hinchan los labios', 'hincha la garganta', 'alergica grave'],
+      fr: ['gorge se ferme', 'gorge qui se ferme', 'gorge gonfle', 'gorge qui gonfle', 'levres gonfle', 'levres qui gonflent', 'langue gonfle', 'langue qui gonfle', 'allergie grave', 'reaction allergique grave', 'choc allergique'],
     },
     message: {
       en: 'This can be a life-threatening allergic reaction.',
       es: 'Esto puede ser una reacción alérgica que pone en peligro la vida.',
+      fr: "Cela peut être une réaction allergique qui met la vie en danger.",
     },
   },
   {
@@ -356,10 +373,12 @@ const RULES = [
     phrases: {
       en: ['coughing blood', 'coughing up blood', 'coughed up blood', 'vomiting blood', 'vomited blood', 'throwing up blood', 'threw up blood', 'blood in vomit', 'blood in my vomit'],
       es: ['tosiendo sangre', 'toso sangre', 'tos con sangre', 'vomitando sangre', 'vomito sangre', 'vomito con sangre', 'vomite sangre'],
+      fr: ['crache du sang', 'tousse du sang', 'vomis du sang', 'vomit du sang', 'vomi du sang', 'sang dans mon vomi', 'sang dans le vomi'],
     },
     message: {
       en: 'Coughing or vomiting blood needs urgent evaluation.',
       es: 'Toser o vomitar sangre necesita evaluación urgente.',
+      fr: "Cracher ou vomir du sang doit être examiné d'urgence.",
     },
   },
   {
@@ -367,10 +386,12 @@ const RULES = [
     phrases: {
       en: ['stiff neck', 'neck stiffness', 'neck is stiff'],
       es: ['cuello rigido', 'rigidez en el cuello', 'rigidez de cuello', 'cuello tieso'],
+      fr: ['nuque raide', 'raideur de la nuque', 'raideur dans la nuque', 'cou raide'],
     },
     message: {
       en: 'Fever with a stiff neck can signal meningitis.',
       es: 'La fiebre con rigidez en el cuello puede ser señal de meningitis.',
+      fr: "De la fièvre avec une nuque raide peut signaler une méningite.",
     },
   },
   {
@@ -378,10 +399,12 @@ const RULES = [
     phrases: {
       en: ['overdos', 'too many pills', 'poisoned', 'swallowed poison', 'drank bleach', 'swallowed bleach'],
       es: ['sobredosis', 'demasiadas pastillas', 'envenen', 'tomo cloro', 'trago cloro'],
+      fr: ['surdose', 'trop de medicaments', 'trop de comprimes', 'trop de cachets', 'empoisonn', 'bu de la javel', 'avale de la javel'],
     },
     message: {
       en: 'A possible poisoning or overdose needs emergency care right away.',
       es: 'Una posible intoxicación o sobredosis necesita atención de emergencia de inmediato.',
+      fr: "Un empoisonnement ou une surdose possible nécessite des soins d'urgence tout de suite.",
     },
   },
 ];
@@ -391,6 +414,7 @@ function normalize(text) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '') // accents
     .toLowerCase()
+    .replace(/œ/g, 'oe')
     .replace(/['\u2018\u2019\u02bc\u00b4`]/g, '') // iPhones type a curly apostrophe
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
@@ -398,11 +422,11 @@ function normalize(text) {
 
 const COMPILED = RULES.map((rule) => ({
   rule,
-  phrases: [...rule.phrases.en, ...rule.phrases.es].map(normalize),
+  phrases: [...rule.phrases.en, ...rule.phrases.es, ...rule.phrases.fr].map(normalize),
 }));
 
 /**
- * Screens a text in English and Spanish at once.
+ * Screens a text in English, Spanish and French at once.
  * `lang` sets only the language of the messages.
  */
 function checkEmergency(text, { lang = 'en' } = {}) {
@@ -644,7 +668,126 @@ const ES={
   "OTC fever reducers per label can help you feel better.":"Los medicamentos de venta libre para la fiebre, según la etiqueta, pueden ayudarle a sentirse mejor.",
   "Symptoms that linger beyond two weeks or keep worsening should be checked.":"Los síntomas que duran más de dos semanas o siguen empeorando deben ser revisados."
 };
-/* Spanish words that point to each category. */
+/* ---- French. DRAFT until a fluent speaker has checked it. ---- */
+const FR={
+  "cough, cold or sore throat":"toux, rhume ou mal de gorge",
+  "Do you have a fever over 103°F (39.4°C), or a fever lasting more than 3 days?":"Avez-vous une fièvre de plus de 39,4 °C (103 °F), ou une fièvre qui dure depuis plus de 3 jours ?",
+  "Are you short of breath even at rest, or is your breathing fast?":"Êtes-vous essoufflé même au repos, ou respirez-vous vite ?",
+  "Do you have a condition like asthma, COPD, or a weakened immune system?":"Avez-vous une maladie comme l'asthme, la BPCO ou un système immunitaire affaibli ?",
+  "Rest and drink plenty of fluids.":"Reposez-vous et buvez beaucoup.",
+  "Warm liquids, honey (if over 1 yr), and a saltwater gargle ease a sore throat.":"Les boissons chaudes, le miel (seulement après 1 an) et les gargarismes à l'eau salée soulagent le mal de gorge.",
+  "Most colds improve within 7–10 days.":"La plupart des rhumes s'améliorent en 7 à 10 jours.",
+  "A fever that's high or lingering, or symptoms past 10 days, is worth a clinician visit.":"Une fièvre élevée ou persistante, ou des symptômes depuis plus de 10 jours, justifient une consultation.",
+  "Ask about a strep test if your throat pain is severe without much cough.":"Demandez un test de dépistage du streptocoque si le mal de gorge est intense et que vous toussez peu.",
+  "stomach upset, nausea or diarrhea":"maux de ventre, nausées ou diarrhée",
+  "Is the pain mainly low on your RIGHT side, and getting worse?":"La douleur est-elle surtout en bas à DROITE du ventre, et s'aggrave-t-elle ?",
+  "Have you been unable to keep ANY fluids down for over 24 hours?":"Êtes-vous incapable de garder le MOINDRE liquide depuis plus de 24 heures ?",
+  "Do you see blood, or black tarry stools?":"Voyez-vous du sang, ou des selles noires comme du goudron ?",
+  "Signs of dehydration — very dark urine, dizziness, no urination in 8+ hours?":"Des signes de déshydratation : urine très foncée, vertiges, pas d'urine depuis 8 heures ou plus ?",
+  "Sip clear fluids or an oral rehydration drink in small amounts.":"Buvez de petites gorgées de liquides clairs ou d'une solution de réhydratation orale.",
+  "Ease back to bland foods like rice, toast, and bananas.":"Reprenez doucement avec des aliments simples comme le riz, le pain grillé et les bananes.",
+  "Most stomach bugs settle in 1–3 days.":"La plupart des gastros passent en 1 à 3 jours.",
+  "Persistent vomiting, dehydration signs, or pain that won't ease should be seen.":"Des vomissements persistants, des signes de déshydratation ou une douleur qui ne passe pas doivent être examinés.",
+  "Severe or worsening right-lower-abdomen pain needs urgent evaluation (possible appendicitis).":"Une douleur forte ou qui s'aggrave en bas à droite du ventre doit être examinée d'urgence (appendicite possible).",
+  "headache":"mal de tête",
+  "Did it come on SUDDENLY and feel like the worst headache of your life?":"Est-il apparu SOUDAINEMENT, comme le pire mal de tête de votre vie ?",
+  "Any fever with a stiff neck, confusion, or a new rash?":"Avez-vous de la fièvre avec une nuque raide, de la confusion ou une nouvelle éruption ?",
+  "Any vision changes, weakness, numbness, or trouble speaking?":"Avez-vous des troubles de la vue, une faiblesse, un engourdissement ou du mal à parler ?",
+  "Is this a familiar headache pattern you've had before?":"Est-ce un type de mal de tête que vous avez déjà eu ?",
+  "Rest in a quiet, dark room and hydrate.":"Reposez-vous dans une pièce calme et sombre, et buvez.",
+  "An OTC pain reliever per label can help a typical tension headache or migraine.":"Un antidouleur sans ordonnance, selon la notice, peut aider en cas de mal de tête de tension ou de migraine habituelle.",
+  "Track triggers — sleep, screens, caffeine, stress.":"Notez les déclencheurs possibles : sommeil, écrans, caféine, stress.",
+  "New, changing, or unusually frequent headaches deserve a clinician's look.":"Des maux de tête nouveaux, différents ou plus fréquents que d'habitude méritent un avis médical.",
+  "a rash, skin change or wound":"une éruption, un changement de la peau ou une plaie",
+  "Is the rash spreading fast, with fever, or are your lips/face swelling?":"L'éruption s'étend-elle vite, avec de la fièvre, ou vos lèvres ou votre visage gonflent-ils ?",
+  "Is a mole or spot changing in size, color, or shape, or bleeding?":"Un grain de beauté ou une tache change-t-il de taille, de couleur ou de forme, ou saigne-t-il ?",
+  "Is a wound hot, increasingly red, swollen, or oozing pus?":"Une plaie est-elle chaude, de plus en plus rouge, gonflée ou avec du pus ?",
+  "Keep the area clean and dry; avoid scratching.":"Gardez la zone propre et sèche ; évitez de gratter.",
+  "A cool compress and OTC anti-itch cream can calm mild irritation.":"Une compresse fraîche et une crème sans ordonnance contre les démangeaisons peuvent calmer une irritation légère.",
+  "A spreading rash, a changing mole, or signs of wound infection should be evaluated.":"Une éruption qui s'étend, un grain de beauté qui change ou des signes d'infection d'une plaie doivent être examinés.",
+  "Photos over several days help a clinician judge whether something is changing.":"Des photos prises sur plusieurs jours aident le médecin à voir si quelque chose change.",
+  "urinary or burning symptoms":"symptômes urinaires ou brûlures",
+  "Any fever, chills, or pain in your back or side (flank)?":"Avez-vous de la fièvre, des frissons, ou mal au dos ou au côté ?",
+  "Is there blood in your urine?":"Y a-t-il du sang dans votre urine ?",
+  "Drink extra water.":"Buvez plus d'eau.",
+  "Burning with urination usually needs a clinician to test for and treat an infection.":"Des brûlures en urinant nécessitent en général qu'un médecin fasse un test et traite l'infection.",
+  "Fever or flank pain can mean a kidney infection and needs prompt care.":"De la fièvre ou une douleur au côté peut signaler une infection des reins et doit être soignée rapidement.",
+  "muscle, joint or back pain":"douleur musculaire, articulaire ou mal de dos",
+  "Did this follow a major injury, fall, or car accident?":"Est-ce arrivé après une blessure grave, une chute ou un accident de voiture ?",
+  "Any numbness, tingling, or weakness in your legs, or loss of bladder/bowel control?":"Avez-vous un engourdissement, des picotements ou une faiblesse dans les jambes, ou une perte de contrôle de la vessie ou des intestins ?",
+  "Is a joint hot, red, and swollen along with a fever?":"Une articulation est-elle chaude, rouge et gonflée, avec de la fièvre ?",
+  "Is the pain mild and slowly improving with rest?":"La douleur est-elle légère et s'améliore-t-elle peu à peu avec le repos ?",
+  "Rest, ice for the first 48 hours then switch to heat, and gentle movement as tolerated.":"Repos, glace pendant les 48 premières heures puis chaleur, et mouvements doux selon la douleur.",
+  "An OTC anti-inflammatory per label can ease pain and swelling.":"Un anti-inflammatoire sans ordonnance, selon la notice, peut réduire la douleur et le gonflement.",
+  "Most strains and simple back pain improve within 1–2 weeks.":"La plupart des claquages et des maux de dos simples s'améliorent en 1 à 2 semaines.",
+  "Pain after a significant injury, or that isn't improving, should be evaluated.":"Une douleur après une blessure importante, ou qui ne s'améliore pas, doit être examinée.",
+  "Numbness, leg weakness, or loss of bladder control needs urgent care — it can signal nerve compression.":"Un engourdissement, une faiblesse dans les jambes ou une perte de contrôle de la vessie nécessitent des soins urgents : cela peut signaler un nerf comprimé.",
+  "eye pain or vision changes":"douleur aux yeux ou troubles de la vue",
+  "Sudden vision loss, double vision, or a curtain/shadow over your sight?":"Une perte soudaine de la vue, une vision double, ou un rideau ou une ombre devant les yeux ?",
+  "Severe eye pain, or pain after something hit or got into your eye?":"Une forte douleur à l'œil, ou une douleur après un choc ou un corps étranger dans l'œil ?",
+  "Mild redness or itching with some discharge, like pink eye?":"Une légère rougeur ou démangeaison avec un peu d'écoulement, comme une conjonctivite ?",
+  "For mild irritation, avoid rubbing, use clean hands, and try lubricating drops.":"Pour une irritation légère, évitez de frotter, gardez les mains propres et essayez des gouttes hydratantes.",
+  "Pink eye often clears on its own but can be contagious — wash hands often.":"La conjonctivite guérit souvent seule mais peut être contagieuse : lavez-vous souvent les mains.",
+  "Most eye symptoms beyond mild irritation should be checked.":"La plupart des symptômes aux yeux qui dépassent une irritation légère doivent être examinés.",
+  "Sudden vision loss or an eye injury is an emergency — go now.":"Une perte soudaine de la vue ou une blessure à l'œil est une urgence : allez-y maintenant.",
+  "ear pain or hearing change":"mal d'oreille ou baisse de l'audition",
+  "Severe pain with a high fever, or swelling/redness behind the ear?":"Une forte douleur avec une fièvre élevée, ou un gonflement ou une rougeur derrière l'oreille ?",
+  "Sudden hearing loss, or fluid/pus draining from the ear?":"Une perte soudaine de l'audition, ou du liquide ou du pus qui coule de l'oreille ?",
+  "Just a mild ache, often after a recent cold?":"Juste une légère douleur, souvent après un rhume récent ?",
+  "A warm compress and OTC pain reliever per label can ease a mild earache.":"Une compresse tiède et un antidouleur sans ordonnance, selon la notice, peuvent soulager un léger mal d'oreille.",
+  "Keep the ear dry.":"Gardez l'oreille au sec.",
+  "Ear pain with high fever, drainage, or sudden hearing loss should be seen promptly.":"Un mal d'oreille avec une fièvre élevée, un écoulement ou une perte soudaine de l'audition doit être examiné rapidement.",
+  "tooth or mouth pain":"mal de dents ou douleur dans la bouche",
+  "Any facial swelling, fever, or trouble swallowing or breathing?":"Avez-vous le visage gonflé, de la fièvre, ou du mal à avaler ou à respirer ?",
+  "Severe constant throbbing, or a broken or knocked-out tooth?":"Une douleur forte et constante qui lance, ou une dent cassée ou arrachée par un choc ?",
+  "Just mild sensitivity to hot or cold?":"Juste une légère sensibilité au chaud ou au froid ?",
+  "Rinse with warm salt water and use OTC pain relief per label.":"Rincez-vous la bouche à l'eau tiède salée et prenez un antidouleur sans ordonnance, selon la notice.",
+  "Avoid very hot, cold, or sugary foods until you can see a dentist.":"Évitez les aliments très chauds, très froids ou sucrés jusqu'à ce que vous voyiez un dentiste.",
+  "See a dentist for ongoing tooth pain.":"Consultez un dentiste si le mal de dents continue.",
+  "Facial swelling or fever with tooth pain can mean a spreading infection — seek care urgently.":"Un visage gonflé ou de la fièvre avec un mal de dents peut signaler une infection qui s'étend : consultez d'urgence.",
+  "allergy symptoms":"symptômes d'allergie",
+  "Any swelling of your lips, tongue, or throat, or trouble breathing?":"Avez-vous les lèvres, la langue ou la gorge gonflées, ou du mal à respirer ?",
+  "Widespread hives that are spreading quickly?":"Avez-vous de l'urticaire étendue qui se propage vite ?",
+  "Mainly sneezing, itchy eyes, and a runny nose?":"Surtout des éternuements, les yeux qui piquent et le nez qui coule ?",
+  "An OTC antihistamine per label usually helps seasonal allergies.":"Un antihistaminique sans ordonnance, selon la notice, aide en général pour les allergies saisonnières.",
+  "Reduce exposure — close windows on high-pollen days, shower after being outdoors.":"Réduisez l'exposition : fermez les fenêtres les jours de pollen et douchez-vous après avoir été dehors.",
+  "Allergies that don't respond to OTC treatment are worth a clinician visit.":"Des allergies qui résistent aux médicaments sans ordonnance justifient une consultation.",
+  "Any throat swelling or breathing trouble is an emergency — call 911.":"Une gorge qui gonfle ou du mal à respirer est une urgence : appelez le 911.",
+  "stress, anxiety or low mood":"stress, anxiété ou moral bas",
+  "Any thoughts of harming yourself or others?":"Avez-vous pensé à vous faire du mal ou à faire du mal à quelqu'un ?",
+  "Is this making it hard to work, sleep, or function for more than two weeks?":"Avez-vous du mal à travailler, à dormir ou à fonctionner depuis plus de deux semaines ?",
+  "Are you having panic attacks or near-constant worry?":"Avez-vous des crises de panique ou une inquiétude presque constante ?",
+  "Steady sleep, daily movement, and limiting caffeine and alcohol genuinely help.":"Un sommeil régulier, bouger chaque jour et limiter la caféine et l'alcool aident vraiment.",
+  "Talking to someone you trust, plus slow-breathing exercises, can ease acute stress.":"Parler à quelqu'un de confiance et respirer lentement peuvent apaiser un stress aigu.",
+  "Persistent anxiety or low mood is very treatable — a clinician or therapist can help.":"Une anxiété ou un moral bas qui dure se soigne bien : un médecin ou un thérapeute peut vous aider.",
+  "If you ever have thoughts of harming yourself, call or text 988 (Suicide & Crisis Lifeline) right away.":"Si vous pensez à vous faire du mal, appelez ou envoyez un texto au 988 (ligne de prévention du suicide et de crise) tout de suite.",
+  "a recent injury":"une blessure récente",
+  "Any loss of consciousness, confusion, repeated vomiting, or a hard head hit?":"Y a-t-il eu une perte de connaissance, de la confusion, des vomissements répétés ou un choc violent à la tête ?",
+  "Visible deformity, bone through skin, or can't bear weight or use the limb?":"Y a-t-il une déformation visible, un os qui traverse la peau, ou est-il impossible de s'appuyer sur le membre ou de l'utiliser ?",
+  "A deep cut that won't stop bleeding or gapes open?":"Une coupure profonde qui n'arrête pas de saigner ou qui reste ouverte ?",
+  "Just a minor scrape or bruise?":"Juste une petite éraflure ou un bleu ?",
+  "Clean minor cuts and scrapes, press firmly to stop bleeding, and cover.":"Nettoyez les petites coupures et éraflures, appuyez fermement pour arrêter le saignement, puis couvrez.",
+  "Rest, ice, compression, and elevation for minor sprains and bruises.":"Repos, glace, compression et surélévation pour les petites entorses et les bleus.",
+  "Possible fractures, deep cuts, and head injuries need prompt evaluation.":"Les fractures possibles, les coupures profondes et les blessures à la tête doivent être examinées rapidement.",
+  "Any head injury with confusion, vomiting, or fainting is an emergency — go now.":"Toute blessure à la tête avec confusion, vomissements ou évanouissement est une urgence : allez-y maintenant.",
+  "dizziness or feeling faint":"vertiges ou sensation de malaise",
+  "Along with chest pain, trouble speaking, face droop, or one-sided weakness?":"Avec une douleur à la poitrine, du mal à parler, le visage qui tombe ou une faiblesse d'un côté ?",
+  "Did you actually pass out, or nearly pass out?":"Vous êtes-vous évanoui, ou presque ?",
+  "Room-spinning vertigo with vomiting that won't settle?":"La pièce tourne-t-elle, avec des vomissements qui ne passent pas ?",
+  "Sit or lie down until it passes, then stand up slowly.":"Asseyez-vous ou allongez-vous jusqu'à ce que ça passe, puis levez-vous lentement.",
+  "Hydrate and eat something if you might be low on food or fluids.":"Buvez et mangez quelque chose si vous n'avez pas assez bu ou mangé.",
+  "Recurring dizziness or fainting should be evaluated.":"Des vertiges ou des évanouissements répétés doivent être examinés.",
+  "Dizziness with any stroke sign or chest pain is an emergency — call 911.":"Des vertiges avec un signe d'AVC ou une douleur à la poitrine sont une urgence : appelez le 911.",
+  "feeling generally unwell":"sensation générale de malaise",
+  "Is your fever over 103°F (39.4°C) or lasting more than 3 days?":"Votre fièvre dépasse-t-elle 39,4 °C (103 °F) ou dure-t-elle depuis plus de 3 jours ?",
+  "Any trouble breathing, chest pain, or confusion?":"Avez-vous du mal à respirer, une douleur à la poitrine ou de la confusion ?",
+  "Have symptoms lasted more than two weeks?":"Les symptômes durent-ils depuis plus de deux semaines ?",
+  "Rest, fluids, and monitor your temperature.":"Reposez-vous, buvez et surveillez votre température.",
+  "OTC fever reducers per label can help you feel better.":"Les médicaments sans ordonnance contre la fièvre, selon la notice, peuvent vous soulager.",
+  "Symptoms that linger beyond two weeks or keep worsening should be checked.":"Des symptômes qui durent plus de deux semaines ou qui s'aggravent doivent être examinés."
+};
+const TRANSLATIONS={es:ES,fr:FR};
+/* Spanish and French words that point to each category. */
 const MATCH_ES={
   respiratory:["tos","garganta","mocos","congestion","congestionado","congestionada","estornud","resfriado","resfrio","gripe","gripa"],
   gi:["nausea","vomit","diarrea","estomago","panza","barriga","vientre","abdomen","colico"],
@@ -661,6 +804,22 @@ const MATCH_ES={
   dizziness:["mareo","mareado","mareada","vertigo","todo me da vueltas"],
   general:["cansado","cansada","cansancio","fatiga","fiebre","calentura","escalofrios","debil","malestar","me siento mal"]
 };
+const MATCH_FR={
+  respiratory:["toux","tousse","gorge","rhume","enrhume","nez qui coule","nez bouche","eternu","grippe"],
+  gi:["nausee","vomi","diarrhee","ventre","estomac","gastro","crampe","envie de vomir"],
+  head:["mal de tete","maux de tete","mal a la tete","migraine"],
+  skin:["eruption","peau","boutons","grain de beaute","tache","plaie","coupure","demange","gonflement"],
+  urinary:["urine","uriner","pipi","vessie","brulure en urinant","cystite"],
+  musculoskeletal:["mal au dos","mal de dos","dos","genou","epaule","cheville","poignet","coude","hanche","articulation","muscle","entorse","mal au cou"],
+  eye:["oeil","yeux","vue","vision","vois flou","conjonctivite"],
+  ear:["oreille","otite","acouphene","entends mal"],
+  dental:["dent","dents","gencive","machoire"],
+  allergy:["allergie","allergique","pollen","rhume des foins"],
+  mentalHealth:["anxiete","anxieux","anxieuse","angoisse","depression","deprime","stresse","panique","triste","arrive pas a dormir"],
+  injury:["je suis tombe","chute","blessure","blesse","brule la main","me suis brule","me suis cogne","fracture","me suis casse","tordu"],
+  dizziness:["vertige","etourdi","tete qui tourne","tete tourne","malaise"],
+  general:["fatigue","epuise","fievre","frissons","courbatures","pas bien","malade"]
+};
 /* Short words must match whole ("ear" is not in "heart"); longer ones may be word starts. */
 function mentions(padded,word){
   const w=normalize(word);
@@ -668,9 +827,9 @@ function mentions(padded,word){
   return new RegExp(' '+w+'(s|es|ed|y|ing|ness)? ').test(padded);
 }
 function detectCluster(text){
-  const t=' '+normalize(text)+' ';let best=null,bh=0;
+  const t=' '+normalize(text.replace(/\b[cdjlmnst]['\u2019]/gi,' '))+' ';let best=null,bh=0;
   for(const k in CLUSTERS){
-    const h=[...CLUSTERS[k].match,...MATCH_ES[k]].filter(w=>mentions(t,w)).length;
+    const h=[...CLUSTERS[k].match,...MATCH_ES[k],...MATCH_FR[k]].filter(w=>mentions(t,w)).length;
     if(h>bh){bh=h;best=k;}
   }
   return {key:best,hits:bh};
@@ -683,12 +842,15 @@ function freshState(){return {phase:"intake",cluster:null,answers:[],qIndex:0,sc
 const CONTACT={name:"",phone:""};
 const PROFILE={age:null,conditions:[]};
 let LANG="en";
+const LOCALE={en:"en-US",es:"es-US",fr:"fr-FR"};
 let READ_ALOUD=false;
 
 const MISSION={en:`Hi, I'm Otto Grimes. I built HomeTriage because I wanted to help people live better lives through frictionless triage. This got personal for me early. My father survived hospice when I was young, and my grandfather is a doctor at UCSF. Watching both sides taught me that the scariest part of being sick is often not knowing how serious it is or what to do next. HomeTriage does not diagnose you and it does not replace your doctor. It is a calm first read that helps you act sooner. My hope is simple: I want you to feel less afraid and more in control of your own health.`,
-es:`Hola, soy Otto Grimes. Creé HomeTriage porque quería ayudar a las personas a vivir mejor con una orientación sencilla. Esto se volvió personal para mí desde temprano. Mi padre sobrevivió a los cuidados paliativos cuando yo era joven, y mi abuelo es médico en UCSF. Ver ambos lados me enseñó que lo que más asusta de estar enfermo suele ser no saber qué tan grave es ni qué hacer después. HomeTriage no le da un diagnóstico ni reemplaza a su médico. Es una primera orientación tranquila que le ayuda a actuar antes. Mi esperanza es sencilla: quiero que sienta menos miedo y más control sobre su propia salud.`};
+es:`Hola, soy Otto Grimes. Creé HomeTriage porque quería ayudar a las personas a vivir mejor con una orientación sencilla. Esto se volvió personal para mí desde temprano. Mi padre sobrevivió a los cuidados paliativos cuando yo era joven, y mi abuelo es médico en UCSF. Ver ambos lados me enseñó que lo que más asusta de estar enfermo suele ser no saber qué tan grave es ni qué hacer después. HomeTriage no le da un diagnóstico ni reemplaza a su médico. Es una primera orientación tranquila que le ayuda a actuar antes. Mi esperanza es sencilla: quiero que sienta menos miedo y más control sobre su propia salud.`,
+fr:`Bonjour, je suis Otto Grimes. J'ai créé HomeTriage parce que je voulais aider les gens à mieux vivre grâce à une orientation simple. C'est devenu personnel très tôt. Mon père a survécu aux soins palliatifs quand j'étais jeune, et mon grand-père est médecin à l'UCSF. Voir les deux côtés m'a appris que le plus effrayant, quand on est malade, est souvent de ne pas savoir si c'est grave ni quoi faire ensuite. HomeTriage ne pose pas de diagnostic et ne remplace pas votre médecin. C'est un premier avis, donné calmement, qui vous aide à agir plus tôt. Mon espoir est simple : que vous ayez moins peur et que vous vous sentiez plus maître de votre santé.`};
 const PRIVACY={en:`HomeTriage is not a HIPAA-covered service, and it is not a medical device. HomeTriage has no server of its own and does not save your symptoms, answers or health details after you close it. It remembers only your language, text size, read-aloud and dark mode choices, and keeps a copy of the app on your device so it works offline. In keyword mode, your answers are processed on your device. When the badge reads "AI reading on", the symptom description you type is sent to Claude to be read, and Claude's own privacy terms apply to that text. Your button answers and settings are not sent. If you use the microphone, your phone or browser may send the recording to its own provider to turn it into text. If you open a map, your maps service handles your search and location. Because it is a general wellness tool, the privacy protections of HIPAA do not apply here. Never enter information you would not be comfortable sharing, and always confirm anything here with a licensed clinician. In an emergency, call 911.`,
-es:`HomeTriage no es un servicio cubierto por HIPAA ni un dispositivo médico. HomeTriage no tiene un servidor propio y no guarda sus síntomas, respuestas ni datos de salud después de cerrarlo. Solo recuerda el idioma, el tamaño del texto, la lectura en voz alta y el modo oscuro, y guarda una copia de la aplicación en su dispositivo para que funcione sin conexión. En el modo de palabras clave, sus respuestas se procesan en su dispositivo. Cuando la etiqueta dice "lectura con IA activada", la descripción de síntomas que escribe se envía a Claude para que la lea, y a ese texto se le aplican las condiciones de privacidad de Claude. Las respuestas que da con botones y sus ajustes no se envían. Si usa el micrófono, su teléfono o navegador puede enviar la grabación a su propio proveedor para convertirla en texto. Si abre un mapa, su servicio de mapas maneja la búsqueda y la ubicación. Como es una herramienta de bienestar general, las protecciones de privacidad de HIPAA no se aplican aquí. No escriba información que no quiera compartir y confirme siempre todo con un médico. En una emergencia, llame al 911.`};
+es:`HomeTriage no es un servicio cubierto por HIPAA ni un dispositivo médico. HomeTriage no tiene un servidor propio y no guarda sus síntomas, respuestas ni datos de salud después de cerrarlo. Solo recuerda el idioma, el tamaño del texto, la lectura en voz alta y el modo oscuro, y guarda una copia de la aplicación en su dispositivo para que funcione sin conexión. En el modo de palabras clave, sus respuestas se procesan en su dispositivo. Cuando la etiqueta dice "lectura con IA activada", la descripción de síntomas que escribe se envía a Claude para que la lea, y a ese texto se le aplican las condiciones de privacidad de Claude. Las respuestas que da con botones y sus ajustes no se envían. Si usa el micrófono, su teléfono o navegador puede enviar la grabación a su propio proveedor para convertirla en texto. Si abre un mapa, su servicio de mapas maneja la búsqueda y la ubicación. Como es una herramienta de bienestar general, las protecciones de privacidad de HIPAA no se aplican aquí. No escriba información que no quiera compartir y confirme siempre todo con un médico. En una emergencia, llame al 911.`,
+fr:`HomeTriage n'est pas un service soumis à la loi HIPAA, ni un dispositif médical. HomeTriage n'a pas de serveur et ne garde ni vos symptômes, ni vos réponses, ni vos informations de santé une fois l'application fermée. Il retient seulement la langue, la taille du texte, la lecture à voix haute et le mode sombre, et garde une copie de l'application sur votre appareil pour fonctionner hors ligne. En mode mots-clés, vos réponses sont traitées sur votre appareil. Quand l'étiquette indique « lecture par IA activée », la description que vous écrivez est envoyée à Claude pour être lue, et les règles de confidentialité de Claude s'appliquent à ce texte. Vos réponses par bouton et vos réglages ne sont pas envoyés. Si vous utilisez le micro, votre téléphone ou votre navigateur peut envoyer l'enregistrement à son propre fournisseur pour le transformer en texte. Si vous ouvrez une carte, votre service de cartes gère la recherche et votre position. Comme il s'agit d'un outil de bien-être général, les protections de la loi HIPAA ne s'appliquent pas ici. N'écrivez rien que vous ne voudriez pas partager, et confirmez toujours avec un médecin. En cas d'urgence, appelez le 911.`};
 
 /* ---------------------- tiny i18n for the app frame ---------------------- */
 const STR={
@@ -765,7 +927,44 @@ const STR={
     install:"Úselo sin conexión",installText:"En iPhone, abra esta página en Safari, toque Compartir y luego Agregar a pantalla de inicio. En Android, abra el menú del navegador y toque Agregar a pantalla de inicio o Instalar. Ábrala una vez con conexión y las preguntas funcionarán después sin internet. La lectura con IA y los mapas siguen necesitando internet.",
     qsCare:"Buscar atención cerca",carePrompt:"¿Qué busca? Se abrirá un mapa y puede pedirle su ubicación. Si es una emergencia, llame al 911.",findPharm:"Farmacia más cercana",sumNote:"Nota: HomeTriage orienta sobre la urgencia, no da un diagnóstico. Confirme con un médico.",
     phName:"p. ej. Mamá, Abuelo, Juana",phPhone:"p. ej. 5551234567",phAge:"p. ej. 41",
-    c_immune:"Sistema inmunitario debilitado",c_lung:"Asma / EPOC",c_heart:"Enfermedad del corazón",c_diabetes:"Diabetes",c_pregnant:"Embarazo"}
+    c_immune:"Sistema inmunitario debilitado",c_lung:"Asma / EPOC",c_heart:"Enfermedad del corazón",c_diabetes:"Diabetes",c_pregnant:"Embarazo"},
+  fr:{tagline:"Savoir quand consulter",keyword:"mode mots-clés",ai:"lecture par IA activée",
+    settings:"Réglages",setHint:"La langue, la taille du texte, la lecture à voix haute et le mode sombre sont gardés sur cet appareil. Tout le reste est effacé quand vous fermez l'application.",
+    language:"Langue",aloud:"Lire à voix haute",contact:"Personne de confiance",
+    contactHint:"Ajoutez une personne de confiance. Pour les résultats urgents, vous pourrez l'appeler ou lui écrire d'un geste.",
+    name:"Nom",phone:"Numéro de téléphone",about:"À propos de vous (facultatif)",
+    aboutHint:"Quelques informations aident à mieux évaluer l'urgence. Facultatif.",age:"Âge",cond:"Problèmes de santé",
+    mission:"Notre mission",privacy:"Confidentialité et sécurité",save:"Enregistrer",placeholder:"Décrivez vos symptômes…",
+    greeting:"Bonjour, je suis votre guide HomeTriage. Dites-moi avec vos mots comment vous vous sentez, ou touchez un bouton ci-dessous. Je vous aiderai à savoir quand consulter.",
+    disclaimer:"Ceci est un premier avis, pas un diagnostic, et ne remplace pas votre médecin. En cas d'urgence, appelez le 911.",
+    pickPrompt:"Qu'est-ce qui ressemble le plus à votre problème ?",
+    yes:"Oui",no:"Non",unsure:"Je ne sais pas",restart:"Recommencer",condQ:"Avant de vous conseiller, une question importante : avez-vous un problème de santé chronique (système immunitaire affaibli, maladie du cœur ou des poumons, diabète), ou êtes-vous enceinte ? Cela peut changer l'urgence.",condYesSum:"A répondu oui à un problème de santé chronique ou une grossesse",condYes:"Oui, j'en ai un",condNo:"Non, ou je ne sais pas",condAdj:" (ajusté selon vos informations de santé)",
+    qsPain:"Douleur ou blessure",qsMSK:"Muscle, articulation ou dos",qsMind:"Santé mentale",
+    qsResp:"Toux ou rhume",qsGI:"Ventre ou nausées",qsElse:"Autre chose, je l'écris",
+    intro:"On dirait :",askIntro:"Je vais vous poser quelques questions rapides pour évaluer l'urgence.",
+    call911:"Appeler le 911",callName:"Appeler",textSummary:"Envoyer le résumé",addContact:"Ajouter une personne de confiance",
+    summaryBtn:"Résumé pour mon médecin",findUrgent:"Soins urgents les plus proches",findER:"Urgences les plus proches",whatToDo:"Que faire",watchFor:"À surveiller",
+    er911:"Appelez le 911 maintenant",seeUrgent:"Consultez d'urgence aujourd'hui",seeSoon:"Consultez bientôt",selfcare:"Vous pouvez vous soigner chez vous",
+    headUrgent:"Faites-vous examiner rapidement",headSoon:"Un avis médical est conseillé",headSelf:"Vous pouvez sans doute gérer cela chez vous",headEr:"Ces signes nécessitent des soins d'urgence",
+    leadUrgent:"Une de vos réponses peut être le signe de quelque chose de grave. Allez dans un centre de soins urgents ou aux urgences aujourd'hui, ou appelez tout de suite la ligne d'urgence de votre médecin.",
+    leadSoon:"Cela ne ressemble pas à une urgence, mais il faut plus que des soins à la maison. Prenez rendez-vous, sur place ou en téléconsultation, d'ici un ou deux jours, plus tôt si cela s'aggrave.",
+    leadSelf:"Rien dans vos réponses n'indique une urgence. Soignez-vous chez vous et surveillez l'évolution.",
+    watchLine:"<b>Appelez le 911 ou allez aux urgences</b> en cas de douleur à la poitrine, de mal à respirer, de confusion, d'évanouissement, de nuque raide avec de la fièvre, ou de symptômes qui s'aggravent soudainement.",
+    pkHead:"Mal de tête",pkSkin:"Peau / éruption / plaie",pkEye:"Yeux / vue",pkEar:"Oreille / audition",pkDental:"Dents / bouche",pkAllergy:"Allergies",pkDizzy:"Vertiges / malaise",pkUrinary:"Urine / brûlures",pkGeneral:"Je ne me sens pas bien",
+    erYes:"Vous avez répondu oui à un signe d'alerte qui nécessite des soins d'urgence.",erAI:"Votre description correspond à quelque chose qui peut être grave.",
+    erWhy:"Cela correspond à une des règles d'urgence de l'application. C'est toujours vous qui touchez le bouton ; l'application n'appelle jamais toute seule.",
+    resWhy:"Ceci vous aide à savoir quand consulter ; ce n'est pas un diagnostic. Score d'urgence",
+    call988:"Appeler le 988 (ligne de crise)",text988:"Texto au 988",useButtons:"Compris. Utilisez les boutons ci-dessus pour répondre.",
+    sumTitle:"Résumé pour votre médecin",sumHint:"Montrez-le à la clinique ou envoyez-le. Rien n'est envoyé sans votre accord.",close:"Fermer",copy:"Copier",copied:"Copié",
+    sumCheck:"Bilan HomeTriage",sumTime:"Date et heure",sumWords:"Avec ses propres mots",sumLevel:"HomeTriage a suggéré",sumArea:"Sujet",sumYes:"A répondu oui",sumUnsure:"Ne sait pas",sumNo:"A répondu non",sumAbout:"À propos de la personne",sumNotes:"Notes",
+    notesLabel:"Quelque chose à ajouter ?",notesPh:"Début des symptômes, médicaments, allergies…",print:"Imprimer",share:"Partager",emergencySign:"Signe d'urgence",
+    size:"Taille du texte",sizeNormal:"Normale",sizeLarge:"Grande",sizeXL:"Très grande",dark:"Mode sombre",aloudOn:"La lecture à voix haute est activée.",
+    mic:"Dites vos symptômes",listening:"J'écoute…",micFail:"Le micro n'a pas fonctionné ici. Vous pouvez utiliser le micro de votre clavier.",send:"Envoyer",
+    offline:"Vous êtes hors ligne. Les questions fonctionnent, mais les cartes ont besoin d'internet.",
+    install:"Utiliser sans connexion",installText:"Sur iPhone, ouvrez cette page dans Safari, touchez Partager, puis Sur l'écran d'accueil. Sur Android, ouvrez le menu du navigateur et touchez Ajouter à l'écran d'accueil ou Installer. Ouvrez-la une fois en ligne, et les questions fonctionneront ensuite sans internet. La lecture par IA et les cartes ont toujours besoin d'internet.",
+    qsCare:"Trouver des soins près de moi",carePrompt:"Que cherchez-vous ? Une carte va s'ouvrir et peut demander votre position. En cas d'urgence, appelez le 911.",findPharm:"Pharmacie la plus proche",sumNote:"Note : HomeTriage aide à évaluer l'urgence et ne donne pas de diagnostic. Confirmez avec un médecin.",
+    phName:"ex. Maman, Papi, Jeanne",phPhone:"ex. 5551234567",phAge:"ex. 41",
+    c_immune:"Système immunitaire affaibli",c_lung:"Asthme / BPCO",c_heart:"Maladie du cœur",c_diabetes:"Diabète",c_pregnant:"Enceinte"}
 };
 function T(k){return (STR[LANG]&&STR[LANG][k])||STR.en[k];}
 
@@ -787,7 +986,7 @@ function speak(html){
   if(!text)return;
   try{
     const u=new SpeechSynthesisUtterance(text);
-    u.lang=LANG==='es'?'es-US':'en-US';u.rate=.95;
+    u.lang=LOCALE[LANG];u.rate=.95;
     window.speechSynthesis.speak(u); // waits for the message before it
   }catch(e){}
 }
@@ -837,7 +1036,7 @@ function refreshBadge(){
   else{b.textContent='⌨ '+T('keyword');b.classList.remove('ai');}
 }
 /* Cluster text in the chosen language. */
-function tr(text){return LANG==='es'?(ES[text]||text):text;}
+function tr(text){return TRANSLATIONS[LANG]?.[text]||text;}
 /* say(): typing indicator -> delay -> render */
 async function say(html,opts){
   const t=showTyping();
@@ -855,7 +1054,7 @@ Rules:
 - Set "emergency" true if the text suggests ANY potentially life-threatening red flag: chest pain or pressure; stroke signs; severe trouble breathing; anaphylaxis or throat/lip/tongue swelling; uncontrolled bleeding; coughing or vomiting blood; sudden worst-ever headache; stiff neck with fever; seizure, fainting, or unresponsiveness; or any thoughts of self-harm. When in doubt about danger, set it true.
 - "category" MUST be exactly one of: ${CATEGORY_KEYS.join(', ')}. If nothing fits, use "unknown".
 - "restated" is a short, neutral one-line restatement of the complaint (no diagnosis).
-- Write "restated" and "emergencyReason" in ${LANG==='es'?'Spanish':'English'}.
+- Write "restated" and "emergencyReason" in ${{en:'English',es:'Spanish',fr:'French'}[LANG]}.
 Bias toward caution. Output JSON only.
 
 Patient description: """${text}"""`;
@@ -1049,7 +1248,7 @@ function summarySections(st,notes){
   const said=v=>st.answers.filter(a=>a.val===v).map(a=>tr(a.q));
   const about=[PROFILE.age!=null?T('age')+': '+PROFILE.age:'',...PROFILE.conditions.map(c=>T('c_'+c)),st.condBump?T('condYesSum'):''].filter(Boolean);
   return [
-    [T('sumTime'),st.time.toLocaleString(LANG==='es'?'es-US':'en-US',{dateStyle:'medium',timeStyle:'short'})],
+    [T('sumTime'),st.time.toLocaleString(LOCALE[LANG],{dateStyle:'medium',timeStyle:'short'})],
     [T('sumLevel'),st.result?T(st.result):'','level'],
     [T('sumWords'),st.words.join('\n')],
     [T('sumArea'),st.cluster?tr(CLUSTERS[st.cluster].label):''],
@@ -1081,11 +1280,11 @@ async function send(){
   if(!state||state.phase!=='follow')lockOptions();
   if(!state||state.phase==="done")state=freshState();
   hush();
-  if(!['yes','no','si'].includes(normalize(text)))state.words.push(text);
+  if(!['yes','no','si','oui','non'].includes(normalize(text)))state.words.push(text);
   if(state.phase==="intake"||state.phase==="clarify"){handleIntake(text);}
   else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why,rf.selfHarm);return;}
     const a=normalize(text);
-    if(state.phase==='follow'&&state.qIndex<CLUSTERS[state.cluster].follow.length&&stream.querySelector('.opt:not(:disabled)')&&['yes','no','si'].includes(a)){lockOptions();answer(a!=='no',true);return;}
+    if(state.phase==='follow'&&state.qIndex<CLUSTERS[state.cluster].follow.length&&stream.querySelector('.opt:not(:disabled)')&&['yes','no','si','oui','non'].includes(a)){lockOptions();answer(a!=='no'&&a!=='non',true);return;}
     await say(T('useButtons'));}
 }
 sendBtn.onclick=send;
@@ -1108,7 +1307,7 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
   recog.onerror=ev=>{stop();if(!['no-speech','aborted'].includes(ev.error))say(T('micFail'));};
   micBtn.onclick=()=>{
     if(on){recog.stop();return;}
-    hush();before=input.value.trim();recog.lang=LANG==='es'?'es-US':'en-US';
+    hush();before=input.value.trim();recog.lang=LOCALE[LANG];
     try{recog.start();on=true;micBtn.classList.add('rec');input.placeholder=T('listening');}catch(e){stop();}
   };
 })();
@@ -1118,7 +1317,8 @@ let DARK=false,SIZE='1';
 function loadPrefs(){
   let p={};
   try{p=JSON.parse(localStorage.getItem('hometriage-display'))||{};}catch(e){}
-  LANG=STR[p.lang]?p.lang:((navigator.language||'').startsWith('es')?'es':'en');
+  const phone=(navigator.language||'').slice(0,2);
+  LANG=STR[p.lang]?p.lang:STR[phone]?phone:'en';
   SIZE=['1','1.25','1.5'].includes(p.size)?p.size:'1';
   READ_ALOUD=!!p.aloud;DARK=!!p.dark;
 }

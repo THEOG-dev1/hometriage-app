@@ -50,10 +50,33 @@ test('keeps every phrase from the first release', () => {
   }
 });
 
+const FRENCH = {
+  'chest-pain': ["J'ai mal à la poitrine", 'douleur dans la poitrine'],
+  breathing: ["Je n’arrive pas à respirer", "j'ai du mal à respirer", 'je suis essoufflée', "J'étouffe"],
+  stroke: ["elle n'arrive plus à parler", 'son visage est paralysé'],
+  'severe-headache': ['le pire mal de tête de ma vie'],
+  'severe-bleeding': ["ça n'arrête pas de saigner", 'il perd beaucoup de sang'],
+  'self-harm': ["j'ai envie de mourir", 'je veux me faire du mal'],
+  'loss-of-consciousness': ["il s'est évanoui", "elle a perdu connaissance"],
+  anaphylaxis: ['ma gorge se ferme', 'mes lèvres gonflent'],
+  'blood-cough-vomit': ['je crache du sang', 'il vomit du sang'],
+  'stiff-neck': ['fièvre et nuque raide'],
+  'poisoning-overdose': ["j'ai pris trop de médicaments", 'surdose'],
+};
+
+test('French phrases trigger the right rule', () => {
+  assert.deepEqual(Object.keys(FRENCH).sort(), [...RULE_IDS].sort());
+  for (const [id, texts] of Object.entries(FRENCH)) {
+    for (const text of texts) assert.ok(checkEmergency(text).matches.some((m) => m.id === id), text);
+  }
+  assert.match(checkEmergency('mal à la poitrine', { lang: 'fr' }).matches[0].message, /cardiaque/);
+});
+
 test('everyday complaints do not trigger', () => {
   for (const text of [
     'I have a mild cough and a runny nose', 'my knee is sore after running', 'I have a small itchy rash',
     'toothache since yesterday', 'pain on one side of my face', 'my ears feel blocked', 'tengo tos y mocos', 'me duele la rodilla', 'dolor de cabeza leve',
+    "j'ai un rhume", 'mal au genou', 'léger mal de tête', 'je tousse un peu',
   ]) {
     assert.deepEqual(checkEmergency(text), { emergency: false, matches: [] }, text);
   }
@@ -70,7 +93,7 @@ test('reports every warning sign in the text', () => {
 
 test('lang sets the message language and falls back to English', () => {
   assert.match(checkEmergency('chest pain', { lang: 'es' }).matches[0].message, /pecho/);
-  assert.match(checkEmergency('chest pain', { lang: 'fr' }).matches[0].message, /heart attack/);
+  assert.match(checkEmergency('chest pain', { lang: 'de' }).matches[0].message, /heart attack/);
 });
 
 test('empty or missing text is not an emergency', () => {

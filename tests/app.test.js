@@ -10,17 +10,20 @@ const between = (from, to) => html.slice(html.indexOf(from), html.indexOf(to));
 const code =
   between('const {checkEmergency,normalize}', '/* ---------------------- app state') +
   between('const STR={', 'function T(k)') +
-  '\n({ CLUSTERS, ES, MATCH_ES, STR, detectCluster });';
-const { CLUSTERS, ES, MATCH_ES, STR, detectCluster } = vm.runInNewContext(code);
+  '\n({ CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, detectCluster });';
+const { CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, detectCluster } = vm.runInNewContext(code);
 
-test('every question and piece of advice has a Spanish version', () => {
+test('every question and piece of advice has a Spanish and French version', () => {
   for (const c of Object.values(CLUSTERS)) {
     for (const text of [c.label, ...c.follow.map((f) => f.q), ...c.selfcare, ...c.soon]) {
       assert.ok(ES[text], `missing Spanish for: ${text}`);
+      assert.ok(FR[text], `missing French for: ${text}`);
     }
   }
   assert.deepEqual(Object.keys(MATCH_ES).sort(), Object.keys(CLUSTERS).sort());
+  assert.deepEqual(Object.keys(MATCH_FR).sort(), Object.keys(CLUSTERS).sort());
   assert.deepEqual(Object.keys(STR.es).sort(), Object.keys(STR.en).sort());
+  assert.deepEqual(Object.keys(STR.fr).sort(), Object.keys(STR.en).sort());
 });
 
 test('every emergency question sends a yes to the emergency screen', () => {
@@ -30,19 +33,19 @@ test('every emergency question sends a yes to the emergency screen', () => {
 });
 
 const CASES = {
-  respiratory: ['I have a cough', 'sore throat and stuffy nose', 'tengo tos', 'me duele la garganta'],
-  gi: ['my stomach hurts', 'náuseas y vómito'],
-  head: ['I have a migraine', 'me duele la cabeza'],
+  respiratory: ['I have a cough', 'sore throat and stuffy nose', 'tengo tos', 'me duele la garganta', 'je tousse', "j'ai mal à la gorge"],
+  gi: ['my stomach hurts', 'náuseas y vómito', 'mal au ventre'],
+  head: ['I have a migraine', 'me duele la cabeza', "j'ai mal à la tête"],
   skin: ['an itchy rash', 'tengo un sarpullido'],
   urinary: ['it burns when I pee', 'ardor al orinar'],
-  musculoskeletal: ['my knees hurt', 'me duele la espalda'],
-  eye: ['my eyes are red', 'veo borroso'],
-  ear: ['my ear hurts', 'me duele el oído'],
-  dental: ['toothache', 'me duele una muela'],
+  musculoskeletal: ['my knees hurt', 'me duele la espalda', 'mal au dos'],
+  eye: ['my eyes are red', 'veo borroso', "mal à l'œil"],
+  ear: ['my ear hurts', 'me duele el oído', "mal à l'oreille"],
+  dental: ['toothache', 'me duele una muela', 'mal aux dents'],
   mentalHealth: ['I feel anxious', 'tengo mucha ansiedad'],
-  injury: ['I burned my hand', 'me caí ayer'],
-  dizziness: ['I feel dizzy', 'estoy mareada'],
-  general: ['I am so tired', 'tengo fiebre'],
+  injury: ['I burned my hand', 'me caí ayer', 'je suis tombée hier'],
+  dizziness: ['I feel dizzy', 'estoy mareada', "j'ai des vertiges"],
+  general: ['I am so tired', 'tengo fiebre', "j'ai de la fièvre"],
 };
 for (const [key, texts] of Object.entries(CASES)) {
   for (const text of texts) {
