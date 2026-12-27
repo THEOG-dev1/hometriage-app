@@ -768,3 +768,15 @@ test('a message taller than the screen is shown from its top', async ({ page }) 
   await expect(option(page, 'Just feel unwell')).toBeAttached();
   await expect(page.getByText('If it could be an emergency, call 911 now.')).toBeInViewport({ ratio: 1 });
 });
+
+test('the keyboard and screen reader keep their place after an answer', async ({ page }) => {
+  await open(page);
+  await type(page, 'cough');
+  await answer(page, 'No');
+  const answers = page.getByRole('group').last();
+  await expect(answers).toContainText('Change last answer');
+  await expect(answers).toBeFocused();
+  await type(page, 'chest pain');
+  await expect(page.locator('.card.red .tier')).toBeFocused();
+  await expect(page.getByRole('img', { name: 'You' }).last()).toBeVisible();
+});
