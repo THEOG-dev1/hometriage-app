@@ -93,6 +93,15 @@ test('thoughts of self-harm show 988 as well', async ({ page }) => {
   await expect(page.locator('.card a[href^="sms:988"]')).toBeVisible();
 });
 
+for (const [name, words] of [['rash', 'an itchy rash'], ['tooth', 'toothache'], ['eye', 'my eyes are red']]) {
+  test(`a yes to the first ${name} question opens the 911 screen`, async ({ page }) => {
+    await open(page);
+    await type(page, words);
+    await option(page, /^Yes$/).tap();
+    await expect(page.locator('.card')).toContainText(/call 911 now/i);
+  });
+}
+
 test('an emergency typed in the middle of the questions stops them', async ({ page }) => {
   await open(page);
   await type(page, 'I feel dizzy');
