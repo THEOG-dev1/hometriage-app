@@ -326,6 +326,26 @@ test('printing shows the summary when it is open, and otherwise the conversation
   await expect(page.locator('#sumPrint')).toBeHidden();
 });
 
+test('Back closes an open screen and keeps the visit', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  await answer(page, /^No$/);
+  await page.tap('#setBtn');
+  await page.evaluate(() => history.back());
+  await expect(page.locator('#setModal')).toBeHidden();
+  expect(await page.evaluate('state.answers.length')).toBe(1);
+
+  // Closing with the button leaves nothing behind for Back to undo.
+  const before = await page.evaluate(() => history.state);
+  await page.tap('#setBtn');
+  await page.tap('#setClose');
+  await expect.poll(() => page.evaluate(() => history.state)).toEqual(before);
+  await page.tap('#setBtn');
+  await expect(page.locator('#setModal')).toBeVisible();
+  await page.evaluate(() => history.back());
+  await expect(page.locator('#setModal')).toBeHidden();
+});
+
 test('the keyboard stays inside an open dialog and returns when it closes', async ({ page }) => {
   await open(page);
   await page.focus('#setBtn');
