@@ -487,6 +487,50 @@ tomo cerveza
 corto de vista
 la herida pica
 dolor en la planta del pie
+
+j'ai la gorge qui gratte et la poitrine encombrée
+mal au dos et au ventre
+mes lèvres sont sèches et ma cheville est enflée
+cheville gonflée
+genou gonflé
+gencives gonflées
+j'ai une prise de sang demain
+tension artérielle un peu haute
+je tousse et j'ai fait une prise de sang
+j'ai bu trop de café
+j'ai bu du lait
+j'ai pris un médicament pour la tête
+mal de tête léger
+j'ai mal à la jambe
+ma jambe me gratte
+bouche sèche
+boutons sur le visage
+visage sec
+difficile de dormir
+du mal à dormir
+mauvaise haleine
+le pire rhume de ma vie
+je me suis cogné le bras
+bras fatigué
+mal à la mâchoire
+j'ai du mal à marcher
+oeil gonflé
+paupière gonflée
+j'ai perdu l'appétit
+j'ai perdu du poids
+brûlure au doigt
+brûlures d'estomac
+pression dans les sinus
+je suis serré dans mes chaussures
+toux grasse
+toux la nuit
+il a mangé trop de chocolat
+je me réveille plus tôt
+je me réveille pas bien
+amygdales gonflées, mal de gorge
+bouger le bras me fait un peu mal
+j'ai mal en respirant par le nez
+mon enfant a bu trop de jus
 me pica el pecho
 tengo un grano en la cara
 me sangran un poco las encías
@@ -528,6 +572,105 @@ se me quebró un diente
 me siento triste
 sangre en la encía al cepillarme
 me saqué sangre para un examen
+j'ai un rhume
+j'ai le nez bouché
+mal au genou en courant
+mon doigt a gonflé après une piqûre de moustique
+j'ai mal au crâne après le travail
+petite migraine
+je saigne un peu du nez
+j'ai mal à la gorge
+j'ai mal au dos
+je suis fatigué
+j'ai la diarrhée
+j'ai trop mangé
+je me suis coupé en cuisinant
+j'ai des courbatures
+j'ai mal aux dents
+je dors mal
+j'ai pris un doliprane
+j'ai chaud et froid
+mon oreille est bouchée
+les yeux qui piquent
+j'ai des boutons
+je n'ai pas faim
+la nuque un peu fatiguée
+mon fils tousse
+je me sens triste
+j'ai un bleu sur la jambe
+j'ai une ampoule au pied
+j'ai mal au ventre avant mes règles
+j'ai soif tout le temps
+un torticolis
+ça me serre le ventre
+j'ai mangé et pris mes médicaments
+je prends mes cachets en même temps
+il a le visage gonflé de sommeil
+j'ai la grippe
+j'ai le nez qui coule
+j'ai vomi une fois ce matin
+je meurs de faim
+je suis mort de fatigue
+ce boulot me tue
+mes pieds me tuent
+j'ai mes règles abondantes
+je saigne depuis 5 jours, mes règles
+j'ai des bleus facilement
+j'ai la poitrine encombrée
+crampe à la jambe
+mon jean me serre le ventre
+mes chaussures me serrent
+pression dans les oreilles en avion
+j'arrête pas d'éternuer
+je tousse toute la nuit
+j'ai du mal à m'endormir
+j'ai du mal à avaler, gorge irritée
+je ne sens plus les odeurs
+j'ai perdu le goût
+j'ai le visage rouge à cause du soleil
+la gencive endormie après le dentiste
+j'ai des fourmis dans la main
+je me suis foulé le poignet
+je me suis cogné l'orteil
+je me suis brûlé un peu avec le fer
+ongle incarné
+j'ai un ganglion
+j'ai les gencives gonflées
+j'ai les pieds gonflés après l'avion
+j'ai un bouton de fièvre sur la lèvre
+je me suis mordu la langue
+j'ai un aphte sur la langue
+je prends des médicaments pour la tension
+j'ai oublié de prendre mon cachet
+je n'ai plus de médicaments
+je déprime depuis ma rupture
+je stresse pour un examen
+je pleure beaucoup
+je suis débordé
+j'ai la gueule de bois
+j'ai trop bu hier soir
+je ronfle
+je suis constipé
+j'ai des hémorroïdes
+infection urinaire
+sueurs nocturnes
+j'ai maigri
+je perds mes cheveux
+une araignée m'a piqué, ça gratte
+le chat m'a griffé
+toux sèche depuis deux semaines
+mon genou lâche
+je me suis froissé un muscle au sport
+je n'ai plus de voix
+je manque d'énergie
+j'ai mal au dos quand je respire fort après le sport
+ma fille est tombée de vélo et s'est éraflée
+je me suis cogné la tête, juste une bosse
+je saigne un peu quand je me brosse les dents
+j'ai le ventre gonflé
+j'ai une dent sensible au froid
+mort de rire mais mal au ventre
+j'ai coupé mon doigt avec du papier
 tengo gripa y mocos
 me duele la panza después de comer
 vomité una vez en la mañana
@@ -646,6 +789,26 @@ Me sangró la nariz y empapé un pañuelo
 No puedo agarrar el sueño
 Se me atoró la comida entre los dientes
 Tengo la cara hinchada por una muela
+Mon père reste assis toute la journée et il a mal au dos
+Ma femme a des chaussures trop serrées
+Ma fille ne peut manger que des choses molles à cause d'une dent
+Papi ne trouve plus ses lunettes
+Mon mari n'arrive plus à se retenir d'uriner
+Ma mère a un bouton de fièvre sur la lèvre
+Ma sœur s'est coupé les cheveux et son cuir chevelu gratte
+Mamie est fatiguée et veut dormir
+Mon petit a attrapé un rhume
+Mon frère a pris un Doliprane pour son mal de tête
+Mon fils tousse de temps en temps
+Mon mari ronfle beaucoup
+Ma fille a de la fièvre et ne veut pas se lever
+Sa cheville a gonflé au foot
+J'ai du mal à me réveiller le matin
+Le bruit me réveille la nuit
+J'ai avalé de travers et j'ai toussé
+Mon fils s'est coupé les ongles trop court
+J'ai coincé mon doigt dans la porte
+Ce formulaire n'a aucun sens et j'ai la grippe
 Me desperté en la noche para ir al baño
 Me aprieta el cinturón
 Se me durmió el pie por estar sentado

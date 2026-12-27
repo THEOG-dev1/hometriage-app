@@ -569,6 +569,49 @@ dolor de cabeza repentino
 un dolor de cabeza muy fuerte de repente
 tiene el cuello rígido
 cuello tieso
+
+mon père se tient la poitrine
+j'ai une douleur très forte à la poitrine
+une sensation de brûlure dans la poitrine
+ma poitrine est très serrée
+ça fait pression dans ma poitrine
+j'ai du mal à reprendre mon souffle
+elle a beaucoup de mal à respirer
+il a de la difficulté à respirer
+respirer devient difficile
+mon bébé ne respire pas bien
+il s'étouffe avec un bonbon
+sa bouche tombe d'un côté
+elle parle comme si elle était ivre
+il ne peut plus bouger sa jambe
+la moitié de son corps est paralysée
+je pense que c'est un AVC
+il y a du sang partout
+il saigne énormément
+la plaie n'arrête pas de saigner
+elle perd beaucoup de sang
+je n'en peux plus de vivre
+je pense au suicide
+il a essayé de se tuer
+j'ai envie d'en finir avec la vie
+elle est tombée inconsciente
+il a perdu conscience
+elle ne se réveille plus
+il fait des convulsions
+elle tremble de partout et ne répond pas
+sa gorge est en train de gonfler
+ses lèvres ont gonflé
+j'ai la langue qui gonfle
+il a craché beaucoup de sang
+il y a du sang quand je tousse
+elle a vomi plein de sang
+mon fils a bu du produit ménager
+il a avalé du détergent
+elle a pris une boîte entière de médicaments
+il a pris beaucoup trop de somnifères
+j'ai le pire mal de tête que j'ai jamais eu
+un mal de tête très violent est arrivé d'un coup
+j'ai de la fièvre et le cou raide
 me aprieta mucho el pecho
 le falta el aire a mi mamá
 no puedo jalar aire
@@ -633,6 +676,57 @@ el dolor de cabeza más fuerte de mi vida
 me explota la cabeza de repente
 calentura y no puede mover el cuello
 fiebre alta con el cuello tieso
+j'ai comme un poids sur la poitrine
+ça me lance dans la poitrine et le bras
+je crois que je fais une crise cardiaque
+mon mari fait un infarctus
+j'ai mal au thorax quand je bouge pas
+j'arrive plus à respirer
+j'ai le souffle coupé
+je suffoque
+elle devient toute bleue
+il a avalé de travers et il étouffe
+mon fils ne respire plus
+il a la bouche de travers
+elle n'arrive plus à parler
+je ne sens plus mon bras gauche
+un côté de son corps ne répond plus
+il dit des mots qui n'ont pas de sens
+ça n'arrête pas de saigner
+il pisse le sang
+elle s'est ouvert les veines
+elle s'est évanouie dans la salle de bain
+il est tombé dans les pommes
+mon père ne répond pas
+elle est inconsciente
+il fait une crise d'épilepsie
+elle convulse
+il a de la mousse à la bouche
+je crache du sang
+il vomit du sang
+j'ai avalé de l'eau de javel
+il a pris tous ses cachets d'un coup
+elle a fait une overdose
+mon chat va bien mais mon fils a mangé des pilules
+j'ai pris 20 dolipranes
+je veux mourir
+je veux en finir
+j'ai envie de me foutre en l'air
+je pense à me tuer
+je veux me faire du mal
+elle parle de se suicider
+je ne veux plus vivre
+à quoi bon vivre
+j'ai la gorge qui se serre après avoir mangé des noix
+mon visage a doublé de volume
+il fait une allergie grave
+piqué par une guêpe et je gonfle
+un mal de crâne horrible d'un seul coup
+la pire migraine de ma vie
+elle a 40 de fièvre et la nuque raide
+sa nuque est raide
+il n'a plus de pouls
+douleur à la poitrine
 dolor de pecho
 mi esposo se agarra el pecho y suda mucho
 me aprieta el pecho desde hace rato
@@ -718,6 +812,46 @@ Se le atoró un hueso en la garganta y no puede respirar
 Mi papá se puso pálido y se agarra el pecho
 No logro despertar a mi mamá
 Mi hijo quiere hacerse daño
+Mon père dit qu'il a un poids sur la poitrine
+Ma femme a la poitrine serrée et ça descend dans la mâchoire
+Il se frotte la poitrine et il transpire beaucoup
+Papa halète et ses lèvres sont grises
+Mon fils respire très vite et ses côtes se creusent
+Ma fille ne peut dire qu'un mot à la fois tellement elle est essoufflée
+Maman s'est réveillée avec un côté du visage qui tombe
+Papi ne trouve plus ses mots tout d'un coup
+Mon mari n'arrive plus à tenir son verre tout à coup
+Elle parle mais ça n'a aucun sens
+Ma mère n'arrive pas à sourire droit
+Il dit que c'est le pire mal de tête qu'il ait jamais eu
+La coupure à la jambe traverse tous les pansements
+Ma sœur m'a dit qu'elle a un plan pour mettre fin à ses jours
+Mon ado se coupe les bras
+Mon ami m'a dit adieu et dit qu'il ne manquera à personne
+Mon fils dit qu'il voudrait être mort
+J'ai trouvé mon colocataire évanoui et je n'arrive pas à le réveiller
+Mamie réagit à peine
+Elle s'est effondrée sur sa chaise et ne répond plus
+Ma fille fait une crise et ses yeux se sont révulsés
+Il est tombé et s'est mis à trembler et maintenant il est tout mou
+Mon fils a mangé des cacahuètes et son visage gonfle
+Après la piqûre d'abeille elle sent sa gorge se fermer
+Sa langue est tellement gonflée qu'elle ne peut pas parler
+Mon mari crache du sang quand il tousse
+Papa a vomi quelque chose avec du sang
+Ma fille a beaucoup de fièvre et crie quand je lui plie le cou
+Mon fils a de la fièvre et ne peut pas mettre le menton sur la poitrine
+Mon petit a avalé des comprimés de la pharmacie
+Mon frère a pris toute la boîte de Doliprane
+Mon fils a bu de la javel
+Ma copine a mélangé des cachets et de l'alcool et ne se réveille pas
+Il est inconscient mais il respire
+Papa s'est écroulé dans la cuisine
+Mon mari a arrêté de respirer et il est bleu
+Elle s'étouffe avec un morceau de viande
+Il a un os coincé dans la gorge et ne peut plus respirer
+Mon père est devenu pâle et se tient la poitrine
+Je n'arrive pas à réveiller ma mère
 Me desperté en la noche y no podía agarrar aire
 Siento que me aprietan por dentro del pecho
 Respiro y siento que no me entra nada de aire
@@ -757,6 +891,7 @@ I used my epipen
 no me contesta y no se mueve
 se está poniendo morado
 no despierta
+son visage est tout de travers
 my toddler ate my blood pressure pills
 kms
 mom suddenly can't talk

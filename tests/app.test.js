@@ -11,16 +11,18 @@ const code =
   between('const {checkEmergency,normalize}', '/* ---------------------- app state') +
   between('const MISSION=', '/* ---------------------- tiny i18n') +
   between('const STR={', 'function T(k)') +
-  '\n({ CLUSTERS, ES, MATCH_ES, STR, MISSION, PRIVACY, WHO, WATCH, detectCluster, questionsFor, adviceFor });';
-const { CLUSTERS, ES, MATCH_ES, STR, MISSION, PRIVACY, WHO, WATCH, detectCluster, questionsFor, adviceFor } = vm.runInNewContext(code);
+  '\n({ CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, MISSION, PRIVACY, WHO, WATCH, detectCluster, questionsFor, adviceFor });';
+const { CLUSTERS, ES, FR, MATCH_ES, MATCH_FR, STR, MISSION, PRIVACY, WHO, WATCH, detectCluster, questionsFor, adviceFor } = vm.runInNewContext(code);
 
-test('every question and piece of advice has a Spanish version', () => {
+test('every question and piece of advice has a Spanish and French version', () => {
   for (const c of Object.values(CLUSTERS)) {
     for (const text of [c.label, ...c.follow.map((f) => f.q), ...c.selfcare, ...c.soon]) {
       assert.ok(ES[text], `missing Spanish for: ${text}`);
+      assert.ok(FR[text], `missing French for: ${text}`);
     }
   }
   assert.deepEqual(Object.keys(MATCH_ES).sort(), Object.keys(CLUSTERS).sort());
+  assert.deepEqual(Object.keys(MATCH_FR).sort(), Object.keys(CLUSTERS).sort());
 });
 
 test('every language has the whole app, including the intro and privacy note', () => {
@@ -55,25 +57,37 @@ test('trouble breathing, a swelling throat and sudden vision loss open the 911 s
 });
 
 const CASES = {
-  respiratory: ['I have a cough', 'sore throat and stuffy nose', 'tengo tos', 'me duele la garganta'],
-  gi: ['my stomach hurts', 'náuseas y vómito'],
-  head: ['I have a migraine', 'me duele la cabeza'],
+  respiratory: ['I have a cough', 'sore throat and stuffy nose', 'tengo tos', 'me duele la garganta', 'je tousse', "j'ai mal à la gorge"],
+  gi: ['my stomach hurts', 'náuseas y vómito', 'mal au ventre'],
+  head: ['I have a migraine', 'me duele la cabeza', "j'ai mal à la tête"],
   skin: ['an itchy rash', 'tengo un sarpullido'],
   urinary: ['it burns when I pee', 'ardor al orinar'],
-  musculoskeletal: ['my knees hurt', 'me duele la espalda'],
-  eye: ['my eyes are red', 'veo borroso'],
-  ear: ['my ear hurts', 'me duele el oído'],
-  dental: ['toothache', 'me duele una muela'],
+  musculoskeletal: ['my knees hurt', 'me duele la espalda', 'mal au dos'],
+  eye: ['my eyes are red', 'veo borroso', "mal à l'œil"],
+  ear: ['my ear hurts', 'me duele el oído', "mal à l'oreille"],
+  dental: ['toothache', 'me duele una muela', 'mal aux dents'],
   mentalHealth: ['I feel anxious', 'tengo mucha ansiedad'],
-  injury: ['I burned my hand', 'me caí ayer'],
-  dizziness: ['I feel dizzy', 'estoy mareada'],
-  general: ['I am so tired', 'tengo fiebre'],
+  injury: ['I burned my hand', 'me caí ayer', 'je suis tombée hier'],
+  dizziness: ['I feel dizzy', 'estoy mareada', "j'ai des vertiges"],
+  general: ['I am so tired', 'tengo fiebre', "j'ai de la fièvre"],
 };
 for (const [key, texts] of Object.entries(CASES)) {
   for (const text of texts) {
     test(`${key}: ${text}`, () => assert.equal(detectCluster(text).key, key));
   }
 }
+
+test('everyday French reaches the right questions', () => {
+  for (const [text, key] of [
+    ['je suis constipé', 'gi'], ["brûlures d'estomac", 'gi'], ['une crampe au mollet', 'musculoskeletal'],
+    ["j'ai mal au bras", 'musculoskeletal'], ['mal au pied', 'musculoskeletal'], ["piqûre d'abeille sur le bras", 'skin'],
+    ['un bleu sur la jambe', 'skin'], ['coup de soleil', 'skin'], ['infection urinaire', 'urinary'], ['un aphte', 'dental'],
+    ['rhume des foins', 'allergy'], ['je me suis coupé le doigt', 'injury'], ['je me suis tordu la cheville', 'injury'],
+    ["j'ai perdu ma voix", 'respiratory'], ['bonjour', null], ['merci beaucoup', null],
+  ]) {
+    assert.equal(detectCluster(text).key, key, text);
+  }
+});
 
 test('short words do not match inside longer ones', () => {
   assert.equal(detectCluster('I had this last year').key, null);
@@ -111,20 +125,36 @@ test('a body part alone never beats a clearer word', () => {
   }
 });
 
+test('French descriptions reach the right questions', () => {
+  for (const [text, key] of [
+    ["j'ai mal au dos", 'musculoskeletal'], ["j'ai mal au genou", 'musculoskeletal'], ["une éruption sur le bras", 'skin'],
+    ["j'ai mal à la tête", 'head'], ["mal à l'oreille", 'ear'], ['une coupure au pied', 'skin'], ["j'ai de la fièvre", 'general'],
+    ['tengo fiebre hace dos días', 'general'],
+  ]) {
+    assert.equal(detectCluster(text).key, key, text);
+  }
+});
+
 test('small talk does not pick a category', () => {
   for (const text of ['hello', 'thank you', 'what can you do', 'who made this', 'hola', 'it hurts']) {
     assert.equal(detectCluster(text).key, null, text);
   }
 });
 
-test('every new medical question and warning sign has a source and Spanish', () => {
+test('every new medical question and warning sign has a source, Spanish and French', () => {
   for (const { ask = [] } of Object.values(WHO)) {
-    for (const f of ask) assert.ok(f.src.length && f.es && ES[f.q] === f.es, f.q);
+    for (const f of ask) assert.ok(f.src.length && f.es && ES[f.q] === f.es && f.fr && FR[f.q] === f.fr, f.q);
   }
   for (const key of Object.keys(CLUSTERS)) {
     assert.ok(WATCH[key].src.length, key);
     assert.equal(WATCH[key].en.length, WATCH[key].es.length, key);
+    assert.equal(WATCH[key].en.length, WATCH[key].fr.length, key);
   }
+});
+
+test('French has no leftover or missing questions', () => {
+  assert.deepEqual(Object.keys(FR).sort(), Object.keys(ES).sort());
+  assert.deepEqual(Object.keys(STR.fr).sort(), Object.keys(STR.en).sort());
 });
 
 test('trouble breathing, a swelling throat and sudden vision loss open the 911 screen in every category', () => {

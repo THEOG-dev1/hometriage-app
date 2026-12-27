@@ -59,7 +59,7 @@ safer and more useful problem.
 
 ## Status
 
-Working prototype. Covers 14 symptom categories, in English and Spanish. Roadmap: real image analysis for
+Working prototype. Covers 14 symptom categories, in English, Spanish and French. Roadmap: real image analysis for
 photos, a vetted medical knowledge base, and a way to measure accuracy without collecting what people type.
 
 ## Help improve it

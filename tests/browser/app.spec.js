@@ -789,6 +789,38 @@ for (const dark of [false, true]) {
   });
 }
 
+test('French leaves no English behind', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'fr', size: '1' })));
+  await page.goto('/');
+  await expect(option(page, 'Santé mentale')).toBeVisible();
+  await type(page, 'je tousse');
+  await answer(page, /^Adulte$/);
+  await expect(option(page, /^Non$/)).toBeVisible();
+  for (let i = 0; i < 4; i++) await answer(page, /^Non$/);
+  await option(page, 'Non, ou').tap();
+  await expect(page.locator('.card').first()).toBeVisible();
+  await expect(stream(page)).not.toContainText(/\b(the|your|with|and)\b/i);
+});
+
+test('the questions for a baby are in French', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'fr', size: '1' })));
+  await page.goto('/');
+  await expect(option(page, 'Santé mentale')).toBeVisible();
+  await type(page, 'fièvre');
+  await answer(page, /^Bébé de moins de 3 mois$/);
+  for (let i = 0; i < 2; i++) await answer(page, /^Non$/);
+  await expect(stream(page)).toContainText('38 °C');
+  await expect(stream(page)).not.toContainText(/\b(the|your|with|and)\b/i);
+});
+
+test('"je n’arrive pas à respirer" opens the 911 screen in French', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'fr', size: '1' })));
+  await page.goto('/');
+  await expect(option(page, 'Santé mentale')).toBeVisible();
+  await type(page, 'je n’arrive pas à respirer');
+  await expect(page.locator('.card a.callbtn[href="tel:911"]')).toBeInViewport({ ratio: 1 });
+});
+
 test('the package demo shows the result as someone types', async ({ page }) => {
   await page.goto('/packages/emergency-red-flags/demo.html');
   const result = page.locator('#result');
@@ -852,4 +884,9 @@ test('the app answers in the language someone types', async ({ page }) => {
   await expect(page.getByText('Cambié a español.')).toHaveCount(0);
   await type(page, 'I have a cough since Monday');
   await expect(page.getByText("I've switched to English.")).toBeVisible();
+  await page.reload();
+  await expect(option(page, 'Mental health')).toBeVisible();
+  await type(page, "je n'arrive plus à respirer");
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('.card.red')).toBeVisible();
 });

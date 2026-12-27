@@ -25,6 +25,6 @@ export interface Result {
   matches: Match[];
 }
 
-export function checkEmergency(text: string, options?: { lang?: 'en' | 'es' }): Result;
+export function checkEmergency(text: string, options?: { lang?: 'en' | 'es' | 'fr' }): Result;
 
 export const RULE_IDS: RuleId[];
