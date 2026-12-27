@@ -352,6 +352,49 @@ dolor de cabeza repentino
 un dolor de cabeza muy fuerte de repente
 tiene el cuello rígido
 cuello tieso
+
+mon père se tient la poitrine
+j'ai une douleur très forte à la poitrine
+une sensation de brûlure dans la poitrine
+ma poitrine est très serrée
+ça fait pression dans ma poitrine
+j'ai du mal à reprendre mon souffle
+elle a beaucoup de mal à respirer
+il a de la difficulté à respirer
+respirer devient difficile
+mon bébé ne respire pas bien
+il s'étouffe avec un bonbon
+sa bouche tombe d'un côté
+elle parle comme si elle était ivre
+il ne peut plus bouger sa jambe
+la moitié de son corps est paralysée
+je pense que c'est un AVC
+il y a du sang partout
+il saigne énormément
+la plaie n'arrête pas de saigner
+elle perd beaucoup de sang
+je n'en peux plus de vivre
+je pense au suicide
+il a essayé de se tuer
+j'ai envie d'en finir avec la vie
+elle est tombée inconsciente
+il a perdu conscience
+elle ne se réveille plus
+il fait des convulsions
+elle tremble de partout et ne répond pas
+sa gorge est en train de gonfler
+ses lèvres ont gonflé
+j'ai la langue qui gonfle
+il a craché beaucoup de sang
+il y a du sang quand je tousse
+elle a vomi plein de sang
+mon fils a bu du produit ménager
+il a avalé du détergent
+elle a pris une boîte entière de médicaments
+il a pris beaucoup trop de somnifères
+j'ai le pire mal de tête que j'ai jamais eu
+un mal de tête très violent est arrivé d'un coup
+j'ai de la fièvre et le cou raide
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
@@ -374,4 +417,5 @@ no puede levantar el brazo y habla raro
 se está poniendo morado
 no despierta
 no puede doblar el cuello
+son visage est tout de travers
 `.trim().split(/\n+/);
