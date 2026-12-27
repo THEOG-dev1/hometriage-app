@@ -16,6 +16,7 @@ const EMERGENCIES = {
   'blood-cough-vomit': ['coughing up blood', 'throwing up blood', 'estoy vomitando sangre', 'tos con sangre'],
   'stiff-neck': ['fever and a stiff neck', 'fiebre y cuello rígido'],
   'poisoning-overdose': ['I took too many pills', 'I think he overdosed', 'tomé demasiadas pastillas', 'sobredosis'],
+  'major-injury': ['he was stabbed', 'she got an electric shock', 'lo apuñalaron', 'inhaló humo'],
 };
 
 test('every rule has examples', () => {
@@ -64,6 +65,7 @@ const FRENCH = {
   'blood-cough-vomit': ['je crache du sang', 'il vomit du sang'],
   'stiff-neck': ['fièvre et nuque raide'],
   'poisoning-overdose': ["j'ai pris trop de médicaments", 'surdose'],
+  'major-injury': ["il s'est fait poignarder", "elle a été renversée par une voiture", "il a failli se noyer", 'elle a reçu une décharge électrique', "il est tombé et ne sent plus ses jambes", "j'ai un os qui sort"],
 };
 
 test('French phrases trigger the right rule', () => {

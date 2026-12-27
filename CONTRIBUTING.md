@@ -32,8 +32,9 @@ already listed.
 2. The emergency check runs before anything else, and it prefers a false alarm to a miss.
 3. AI may read a message and flag an emergency. It never sets the urgency level.
 4. Symptoms and answers are never saved or sent to a server of ours.
-5. Changes to questions, urgency levels or advice need a published source, and a clinician's
-   review before they go live. New languages need a fluent speaker's review.
+5. Questions and urgency levels follow published US health guidance (CDC, NIH and MedlinePlus). Each one names
+   its source in `src`, and `note` says what the source leaves open. Run `node scripts/medical-sources.mjs`
+   after a change. No clinician has reviewed them, so never write that one has.
 6. Text for the user goes in every language the app supports.
 
 ## Set up
@@ -46,6 +47,7 @@ dependencies: open `index.html` in a browser.
 | `index.html` | The whole app: styles, questions, translations and logic |
 | `packages/emergency-red-flags/` | The emergency check. **Edit it here**, not in `index.html` |
 | `scripts/sync-app.mjs` | Copies the emergency check into `index.html` |
+| `scripts/medical-sources.mjs` | Writes `docs/medical-sources.md` from the rules in `index.html` |
 | `sw.js` | Offline support |
 | `tests/` | Tests of the questions, translations and category matching |
 | `tests/browser/` | Tests that use the app on a phone-sized screen |

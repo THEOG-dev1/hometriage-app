@@ -9,7 +9,8 @@ export type RuleId =
   | 'anaphylaxis'
   | 'blood-cough-vomit'
   | 'stiff-neck'
-  | 'poisoning-overdose';
+  | 'poisoning-overdose'
+  | 'major-injury';
 
 export interface Match {
   id: RuleId;

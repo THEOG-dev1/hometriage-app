@@ -229,6 +229,16 @@ it looks odd on my skin
 I got sore from passing out flyers
 I pulled the splinter off myself
 I have 20 pills left
+I got my shot in the arm and it's sore
+my arm hurts after a flu shot
+static shock from the doorknob
+I bumped my head on a shelf
+the car door hit my knee
+I fell and scraped my hand
+I inhaled some dust
+I got a splinter from the fence
+my back hurts after gardening
+I cut my finger a little while cooking
 my nose is running nonstop
 sneezing all day
 I burned my tongue on coffee

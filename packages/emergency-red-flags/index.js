@@ -39,7 +39,7 @@ const RULES = [
   {
     id: 'stroke',
     phrases: {
-      en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'speech slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my face numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke', 'face looks droop', 'he cant talk', 'she cant talk', 'cant talk right', 'words are coming out wrong', 'arm is weak', 'left side went numb', 'right side went numb', 'left side is numb', 'right side is numb', 'half my face is numb', 'cant feel my left side', 'cant feel my right side', 'cant feel one side', 'cant move one side', 'cant move my right side', 'cant move my left side', 'cant smile', 'get his words out', 'get her words out', 'get my words out', 'get the words out', 'speech is messed up', 'speech is garbled', 'speech is weird'],
+      en: ['stroke symptoms', 'this a stroke', 'face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'speech slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my face numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke', 'face looks droop', 'he cant talk', 'she cant talk', 'cant talk right', 'words are coming out wrong', 'arm is weak', 'left side went numb', 'right side went numb', 'left side is numb', 'right side is numb', 'half my face is numb', 'cant feel my left side', 'cant feel my right side', 'cant feel one side', 'cant move one side', 'cant move my right side', 'cant move my left side', 'cant smile', 'get his words out', 'get her words out', 'get my words out', 'get the words out', 'speech is messed up', 'speech is garbled', 'speech is weird'],
       es: ['cara caida', 'cayo un lado de la cara', 'no puedo mover un lado', 'no puede mover un lado', 'un lado dormido', 'durmio la cara', 'durmio un lado', 'arrastrando las palabras', 'dando un derrame', 'embolia', 'no siento un lado', 'cara torcida', 'no puedo hablar', 'no puede hablar', 'arrastro las palabras', 'arrastra las palabras', 'debilidad en un lado', 'debil de un lado', 'entumecido un lado', 'dormido un lado', 'debilidad en un brazo', 'debilidad en el brazo', 'no puedo mover el brazo', 'no puede mover el brazo', 'se me durmio la cara', 'derrame cerebral'],
       fr: ['visage qui tombe', 'bouche est de travers', 'arrive pas a parler', 'arrive plus a parler', 'peux plus parler', 'peut pas parler', 'peux pas bouger le bras', 'peux plus bouger le bras', 'peut pas bouger le bras', 'peut plus bouger le bras', 'visage tombe', 'visage paralyse', 'visage est paralyse', 'bouche de travers', 'narrive pas a parler', 'narrive plus a parler', 'ne peux pas parler', 'ne peut plus parler', 'mal a parler', 'faiblesse dun cote', 'engourdi dun cote', 'paralyse dun cote', 'faiblesse dans un bras', 'faiblesse dans le bras', 'fait un avc', 'faire un avc', 'visage est tombe', 'bouche est tordue', 'bouche tordue', 'parle bizarrement', 'ne sens plus mon bras', 'moitie de mon visage', 'moitie du visage', 'bouger un cote', 'ne sens plus un cote', 'cest un avc', 'avoir un avc', 'plus bouger bras', 'plus bouger jambe', 'pas bouger bras', 'pas bouger jambe', 'dit nimporte quoi', 'parle de travers'],
     },
@@ -151,6 +151,19 @@ const RULES = [
       en: 'A possible poisoning or overdose needs emergency care right away.',
       es: 'Una posible intoxicación o sobredosis necesita atención de emergencia de inmediato.',
       fr: "Un empoisonnement ou une surdose possible nécessite des soins d'urgence tout de suite.",
+    },
+  },
+  {
+    id: 'major-injury',
+    phrases: {
+      en: ['gunshot', 'got shot by', 'been shot', 'was shot', 'shot me', 'stabbed', 'stab wound', 'electrocuted', 'electric shock', 'struck by lightning', 'smoke inhalation', 'inhaled smoke', 'breathed in smoke', 'almost drowned', 'nearly drowned', 'near drowning', 'hit by a car', 'hit by a truck', 'hit by a bus', 'bone is sticking out', 'bone sticking out', 'bone through the skin', 'broke my neck', 'broke my back', 'cut off my finger', 'cut my finger off'],
+      es: ['herida de bala', 'dispararon', 'balazo', 'apunalaron', 'apunalad', 'electrocut', 'descarga electrica', 'cayo un rayo', 'inhalo humo', 'inhale humo', 'casi se ahoga', 'me atropell', 'lo atropell', 'la atropell', 'hueso salido', 'se le sale el hueso', 'hueso expuesto', 'me corte el dedo por completo'],
+      fr: ['blessure par balle', 'recu une balle', 'pris une balle', 'fait tirer dessus', 'lui a tire dessus', 'ma tire dessus', 'poignarde', 'recu un coup de couteau', 'coups de couteau', 'decharge electrique', 'electrocute', 'frappe par la foudre', 'foudroye', 'inhale de la fumee', 'respire de la fumee', 'failli se noyer', 'failli me noyer', 'presque noye', 'renverse par une voiture', 'renversee par une voiture', 'renverse par un camion', 'renverse par un bus', 'percute par une voiture', 'os qui sort', 'os qui depasse', 'fracture ouverte', 'casse la nuque', 'coupe le doigt en entier', 'doigt sectionne'],
+    },
+    message: {
+      en: 'An injury like this can be life-threatening, even if it does not look serious.',
+      es: 'Una lesión así puede poner en peligro la vida, aunque no parezca grave.',
+      fr: 'Une blessure comme celle-ci peut mettre la vie en danger, même si elle ne semble pas grave.',
     },
   },
 ];
@@ -303,6 +316,11 @@ const PAIRS = {
     ['cough*|vomit*|throw*|threw|spit*|puk*|tos*|escup*|echo', 'blood|sangre', 3],
     ['blood|sangre', 'cough*|vomit*|threw|toser|tos', 2],
   ],
+  'major-injury': [
+    ['fell|fall|crash|accident', 'cant feel legs|cant move legs|cant feel arms|cant move arms|cant move neck|cant feel anything', 6],
+    ['hit|banged', 'confused|passed|vomiting', 5],
+    ['bone', 'sticking|poking', 1],
+  ],
   'poisoning-overdose': [
     ['tomo|tome|bebio|bebi|trago|trague', 'anticongelante|aguarras|thinner|gasolina|veneno|insecticida', 1],
     ['mezclo pastillas|mezcle pastillas|mezclo medicinas|mezcle medicinas', 'alcohol', 2],
@@ -387,6 +405,10 @@ const PAIRS_FR = {
     ['vomi|vomit|vomis', 'sang', 4],
     ['crach*|touss*|vomi*', 'sang', 3],
     ['sang', 'tousse*|vomi*', 2],
+  ],
+  'major-injury': [
+    ['tombe|tombee|chute|accident', 'sens plus jambes|sent plus jambes|sens plus bras|sent plus bras|peux plus bouger|peut plus bouger', 6],
+    ['coup|cogne|cognee|choc', 'tete vomit|tete vomi|tete confus|tete confuse|tete evanoui|tete evanouie', 2],
   ],
   'poisoning-overdose': [
     ['pris|avale', 'toute boite|tout flacon|tout tube|toute plaquette', 1],
