@@ -8,6 +8,12 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="HomeTriage">
 <meta name="theme-color" content="#2563eb">
+<meta name="description" content="Describe how you feel and find out how soon to get care. In English and Spanish. Not a diagnosis. In an emergency, call 911.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HomeTriage: know how soon to get care">
+<meta property="og:description" content="Describe how you feel and find out how soon to get care. Not a diagnosis. In an emergency, call 911.">
+<meta property="og:url" content="https://theog-dev1.github.io/hometriage-app/">
+<meta property="og:image" content="https://theog-dev1.github.io/hometriage-app/icons/icon-512.png">
 <title>HomeTriage — by Can't Kill Spencer</title>
 <style>
   :root{
@@ -1418,20 +1424,24 @@ function closeDialog(bg,wentBack){
 
 /* ---------------------- display choices (the only thing remembered) ---------------------- */
 let DARK=false,SIZE='1';
+const phoneIsDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function loadPrefs(){
   let p={};
   try{p=JSON.parse(localStorage.getItem('hometriage-display'))||{};}catch(e){}
   const phone=(navigator.language||'').slice(0,2);
   LANG=STR[p.lang]?p.lang:STR[phone]?phone:'en';
   SIZE=['1','1.25','1.5'].includes(p.size)?p.size:'1';
-  READ_ALOUD=!!p.aloud;DARK=!!p.dark;
+  READ_ALOUD=!!p.aloud;
+  DARK=p.dark??phoneIsDark();
 }
 function savePrefs(){
-  try{localStorage.setItem('hometriage-display',JSON.stringify({lang:LANG,size:SIZE,aloud:READ_ALOUD,dark:DARK}));}catch(e){}
+  const dark=DARK===phoneIsDark()?undefined:DARK; // the same as the phone: keep following it
+  try{localStorage.setItem('hometriage-display',JSON.stringify({lang:LANG,size:SIZE,aloud:READ_ALOUD,dark}));}catch(e){}
 }
 const aloudBtn=document.getElementById('aloudBtn');
 function applyDisplay(){
   document.documentElement.setAttribute('data-theme',DARK?'dark':'light');
+  document.querySelector('meta[name="theme-color"]').content=DARK?'#16202e':'#2563eb';
   document.documentElement.style.setProperty('--fs',SIZE);
   aloudBtn.setAttribute('aria-pressed',READ_ALOUD);
 }
