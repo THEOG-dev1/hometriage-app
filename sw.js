@@ -19,6 +19,14 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(respond(request, network));
 });
 
+// Tells an open app when the newest version was published, after saving that version.
+self.addEventListener('message', (event) => {
+  if (event.data !== 'newest') return;
+  event.waitUntil(download(new Request('./'))
+    .then((response) => event.ports[0].postMessage(response.ok ? response.headers.get('last-modified') : null))
+    .catch(() => {}));
+});
+
 async function download(request) {
   const response = await fetch(request, { cache: 'no-cache' });
   if (response.ok) await (await caches.open(CACHE)).put(request, response.clone());
