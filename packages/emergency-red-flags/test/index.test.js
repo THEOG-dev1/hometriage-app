@@ -64,6 +64,22 @@ test('catches common misspellings and everyday wording', () => {
   }
 });
 
+test('odd typing does not hide a warning sign', () => {
+  for (const text of [
+    'chest\npain', 'chest\u200bpain', '#chestpain', '**CHEST** pain!!', 'ｃｈｅｓｔ ｐａｉｎ', 'cheeeest paiiin', 'heartattack',
+    'I can t breathe', 'I can\u2032t breathe', 'I can＇t breathe', 'I can\u00b4t breathe', 'I cannnnt breatheee',
+    'sui\u00adcidal', 'killl my self', 'dolor de\npeeecho',
+  ]) {
+    assert.ok(checkEmergency(text).emergency, JSON.stringify(text));
+  }
+});
+
+test('a very long text is checked quickly', () => {
+  const start = performance.now();
+  assert.ok(checkEmergency(`${'my chest feels fine '.repeat(20000)} chest pain`).emergency);
+  assert.ok(performance.now() - start < 3000);
+});
+
 test('everyday complaints do not trigger', () => {
   for (const text of [
     'I have a mild cough and a runny nose', 'my knee is sore after running', 'I have a small itchy rash',
