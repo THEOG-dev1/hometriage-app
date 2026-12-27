@@ -1595,6 +1595,14 @@ seen?.addEventListener('resize',fitKeyboard);
 function showOffline(){document.getElementById('offline').classList.toggle('on',navigator.onLine===false);}
 addEventListener('online',showOffline);addEventListener('offline',showOffline);showOffline();
 // Only the website has sw.js. Inside Claude, the app is a single file.
+/* An app on the Home Screen can stay open for weeks without loading fixes. When someone comes back to it
+   after a day, and nothing is typed, answered or filled in, load the newest version. */
+const openedAt=Date.now();
+document.addEventListener('visibilitychange',()=>{
+  const unused=state.phase==='intake'&&!state.words.length&&!input.value&&!document.querySelector('.modal-bg.open')
+    &&!CONTACT.phone&&!CONTACT.name&&PROFILE.age==null&&!PROFILE.conditions.length;
+  if(!document.hidden&&unused&&navigator.onLine!==false&&!aiEnabled()&&Date.now()-openedAt>864e5)location.reload();
+});
 if('serviceWorker' in navigator&&!aiEnabled()&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
