@@ -43,6 +43,8 @@ safer and more useful problem.
   category**. It never sets the urgency score. That stays in plain, readable code.
 - Two safety nets in series: the keyword screen **and** the model's emergency flag.
   Either one alone triggers the 911 path.
+- The website can't send what people type to a server: its own rules make the browser block that. Only a button
+  someone taps, such as texting a contact, shares anything. A test checks the block.
 - If the AI call fails or isn't available, it falls back to keyword mode silently.
 
 ## What's in here
