@@ -704,6 +704,26 @@ Se le atoró un hueso en la garganta y no puede respirar
 Mi papá se puso pálido y se agarra el pecho
 No logro despertar a mi mamá
 Mi hijo quiere hacerse daño
+Me desperté en la noche y no podía agarrar aire
+Siento que me aprietan por dentro del pecho
+Respiro y siento que no me entra nada de aire
+Se me cerró la garganta después de comer camarones
+Se me durmió todo el lado derecho hace una hora
+Quise hablar y las palabras me salían enredadas
+El dolor de cabeza me pegó como un martillazo de la nada
+Me sangra la nariz desde hace una hora y no para
+Me corté la muñeca y sale mucha sangre
+He pensado en acabar con mi vida
+No le veo caso a seguir viviendo
+Tengo las pastillas listas y me quiero morir
+Perdí el sentido mientras manejaba
+Amanecí en el piso y no sé qué pasó
+Me acaba de dar una convulsión
+Tosí un coágulo de sangre
+Mi vómito trae sangre
+Tengo fiebre y el cuello tan tieso que no puedo mirar para abajo
+Tomé anticongelante por error
+Respiré los gases de mezclar cloro con amoniaco y me arden los pulmones
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
