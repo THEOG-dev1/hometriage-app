@@ -21,6 +21,7 @@ const type = async (page, text) => {
 };
 // Answers the question on screen, then waits until the app has moved on.
 const answer = async (page, name) => {
+  await expect(option(page, name)).toBeVisible();
   const before = await page.locator('.opt').count();
   await option(page, name).tap();
   await expect.poll(async () => (await page.locator('.opt').count()) > before
@@ -47,6 +48,7 @@ for (const text of ['my chest hurts', 'I can’t breathe', 'no puedo respirar'])
 test('thoughts of self-harm show 988 as well', async ({ page }) => {
   await open(page);
   await answer(page, 'Mental health');
+  await answer(page, /^Adult$/);
   await option(page, /^Yes$/).tap();
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
   await expect(page.locator('.card a[href="tel:988"]')).toBeVisible();
@@ -56,6 +58,7 @@ test('thoughts of self-harm show 988 as well', async ({ page }) => {
 test('an emergency typed in the middle of the questions stops them', async ({ page }) => {
   await open(page);
   await type(page, 'I feel dizzy');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   await type(page, 'I can’t breathe');
   await expect(page.locator('.card')).toContainText(/call 911 now/i);
@@ -65,6 +68,7 @@ test('an emergency typed in the middle of the questions stops them', async ({ pa
 test('a mild cough ends in self-care, with a summary to share', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await expect(option(page, /^No$/)).toBeVisible();
   for (let i = 0; i < 3; i++) await answer(page, /^No$/);
   await option(page, 'No, or').tap();
@@ -78,9 +82,28 @@ test('a mild cough ends in self-care, with a summary to share', async ({ page })
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
+  await answer(page, /^Adult$/);
   await option(page, /^No$/).evaluate((button) => { button.click(); button.click(); });
   await expect(option(page, /^No$/)).toBeVisible();
   expect(await page.evaluate('state.qIndex')).toBe(1);
+});
+
+test('a fever in a baby under 3 months leads to urgent care, with no medicine advice', async ({ page }) => {
+  await open(page);
+  await type(page, 'fever');
+  await answer(page, 'under 3');
+  for (const name of [/^No$/, /^Yes$/, /^No$/, /^No$/]) await answer(page, name);
+  await option(page, /^No$/).tap();
+  await expect(page.locator('.card').first()).toContainText(/urgent care today/i);
+  await expect(stream(page)).not.toContainText(/OTC/);
+});
+
+test('a fever with an emergency sign in pregnancy opens the 911 screen', async ({ page }) => {
+  await open(page);
+  await type(page, 'fever');
+  await answer(page, 'Pregnant');
+  await option(page, /^Yes$/).tap();
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
 });
 
 test('Spanish leaves no English behind', async ({ page }) => {
@@ -90,6 +113,7 @@ test('Spanish leaves no English behind', async ({ page }) => {
   await page.tap('#setSave');
   await expect(option(page, 'Salud mental')).toBeVisible();
   await type(page, 'tengo tos');
+  await answer(page, /^Adulto$/);
   await expect(option(page, /^No$/)).toBeVisible();
   for (let i = 0; i < 3; i++) await answer(page, /^No$/);
   await option(page, 'No, o').tap();
