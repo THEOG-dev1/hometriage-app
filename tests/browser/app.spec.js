@@ -32,6 +32,16 @@ const answer = async (page, name) => {
 const stream = (page) => page.locator('#stream');
 const widthFits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
+test('the 911 screen appears without waiting', async ({ page }) => {
+  await open(page);
+  const shown = await page.evaluate(() => {
+    document.getElementById('input').value = 'chest pain';
+    document.getElementById('sendBtn').click();
+    return !!document.querySelector('.card .callbtn');
+  });
+  expect(shown).toBe(true);
+});
+
 test('the 911 button and the page fit on a phone', async ({ page }) => {
   await open(page);
   await expect(page.locator('.call911')).toBeInViewport({ ratio: 1 });

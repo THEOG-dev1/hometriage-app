@@ -292,6 +292,7 @@ no one can help me, I want it to be over
 my daughter says she wants to die
 he's threatening to kill himself
 he has a fever and can't touch his chin to his chest
+chest pain
 
 mi papá se agarra el pecho
 me duele mucho el pecho y sudo

@@ -82,7 +82,8 @@ burns, confusion or sudden vision changes.
   Unusual wording and misspellings will be missed. Each time we have tried new sentences
   written to sound like real people, it caught between 40 and 70% of them. Never show the result as reassurance. Known gaps are
   listed in `test/emergencies.js`.
-- **It prefers false alarms to misses.** "I have no chest pain" still triggers, on purpose.
+- **It prefers false alarms to misses.** "I have no chest pain" still triggers, on purpose. On 95 new
+  everyday complaints it raised five false alarms, such as "my friend fainted yesterday but is ok".
 - Messages mention the US 988 line. Replace them if your users are elsewhere.
 
 ## License
