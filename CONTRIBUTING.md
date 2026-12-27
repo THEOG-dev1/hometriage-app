@@ -1,0 +1,71 @@
+# Contributing to HomeTriage
+
+Thank you for helping. You don't need to be a programmer: a phrase the app missed, a
+translation that sounds wrong, or a confusing screen are all useful to report.
+
+**If you or someone else may be having an emergency, call 911. Don't open an issue.**
+Issues are public, so never include names, health records or other personal details.
+
+## Good ways to help
+
+- **Report a missed emergency.** Send the exact words that should have opened the 911 screen.
+- **Check the Spanish.** Tell us what a native speaker would say instead.
+- **Review the medical wording.** If you are a clinician, tell us what is wrong or missing and
+  link to published guidance.
+- **Try it on your phone**, especially with VoiceOver, TalkBack, large text or a slow connection.
+- **Fix something.** For anything bigger than a small fix, open an issue first so we can agree on it.
+
+## Rules the app keeps
+
+1. It never names a disease. It only says how soon to get care.
+2. The emergency check runs before anything else, and it prefers a false alarm to a miss.
+3. AI may read a message and flag an emergency. It never sets the urgency level.
+4. Symptoms and answers are never saved or sent to a server of ours.
+5. Changes to questions, urgency levels or advice need a published source, and a clinician's
+   review before they go live. New languages need a fluent speaker's review.
+6. Text for the user goes in every language the app supports.
+
+## Set up
+
+You need [Node.js](https://nodejs.org) 22 or newer. The app itself has no build step and no
+dependencies: open `index.html` in a browser.
+
+| Where | What |
+| --- | --- |
+| `index.html` | The whole app: styles, questions, translations and logic |
+| `packages/emergency-red-flags/` | The emergency check. **Edit it here**, not in `index.html` |
+| `scripts/sync-app.mjs` | Copies the emergency check into `index.html` |
+| `sw.js` | Offline support |
+| `tests/` | Tests of the questions, translations and category matching |
+| `tests/browser/` | Tests that use the app on a phone-sized screen |
+
+## Test your change
+
+```sh
+node --test packages/emergency-red-flags/test/*.test.js
+node scripts/sync-app.mjs
+node --test tests/*.test.js
+```
+
+For anything a person can see or tap, run the browser tests too:
+
+```sh
+cd tests/browser
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The same tests run on every pull request.
+
+## Add a phrase to the emergency check
+
+1. Add it to the right rule in `packages/emergency-red-flags/index.js`, in lowercase and
+   without accents or apostrophes.
+2. Prefer phrases of two or more words. Matching looks inside the whole message, so a short
+   phrase can also match in the middle of other words.
+3. Add an example that should trigger to `test/index.test.js`. If your phrase could match an
+   everyday complaint, add that to "everyday complaints do not trigger".
+4. Run the commands above.
+
+By contributing, you agree that your work is shared under the [MIT license](LICENSE).
