@@ -872,10 +872,6 @@ Mi vómito trae sangre
 Tengo fiebre y el cuello tan tieso que no puedo mirar para abajo
 Tomé anticongelante por error
 Respiré los gases de mezclar cloro con amoniaco y me arden los pulmones
-`.trim().split(/\n+/);
-
-// Known gaps. If one of these starts to match, move it to the list above.
-export const STILL_MISSED = `
 I suddenly can't see out of one eye and my arm is numb
 my son is having a fit
 she's having an allergic reaction and her throat is tight
@@ -889,11 +885,9 @@ he can't lift his arm
 my head suddenly exploded with pain
 I used my epipen
 no me contesta y no se mueve
-se está poniendo morado
 no despierta
 son visage est tout de travers
 my toddler ate my blood pressure pills
-kms
 mom suddenly can't talk
 I can't see all of a sudden
 vomit looks like coffee grounds
@@ -904,4 +898,21 @@ Mom took her heart pills twice today and feels faint
 My left arm aches and I am sweating and sick to my stomach
 My vision went double and I can't walk straight all of a sudden
 I accidentally took my husband's medicine on top of mine
+suddenly I can't see anything
+grandma suddenly can't speak
+sudden vision loss in my right eye
+my baby swallowed a button battery
+de repente no veo nada
+I took my heart medicine twice by accident
+my left arm is numb and I'm sweating
+I used an epipen on my daughter
+my vomit is like coffee grounds
+she's having a fit and shaking
+my head just exploded with the worst pain
+`.trim().split(/\n+/);
+
+// Known gaps. If one of these starts to match, move it to the list above.
+export const STILL_MISSED = `
+se está poniendo morado
+kms
 `.trim().split(/\n+/);
