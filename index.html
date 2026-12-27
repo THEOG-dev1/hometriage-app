@@ -63,6 +63,7 @@
   .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .opt{background:var(--panel);border:1.5px solid var(--line);color:var(--accent);padding:8px 14px;border-radius:22px;
     font-size:calc(13.5px*var(--fs));font-weight:600;cursor:pointer;transition:.15s;text-align:left}
+  .opt.quiet{border-color:transparent;color:var(--mut)}
   .opt:hover{border-color:var(--accent);background:var(--bubbleUser)}
   .composer{border-top:1px solid var(--line);padding:12px 14px;background:var(--panel);display:flex;gap:8px;align-items:flex-end}
   .composer textarea{flex:1;resize:none;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);
@@ -737,7 +738,7 @@ const STR={
     disclaimer:"This is a calm first read, not a diagnosis, and not a replacement for your doctor. If this is an emergency, call 911.",
     babyNote:"<b>Not for children under 2.</b> HomeTriage isn't made for babies or toddlers yet. Call the child's doctor, or 911 in an emergency.",
     pickPrompt:"Which of these is closest to what you're dealing with?",
-    yes:"Yes",no:"No",unsure:"Not sure",restart:"Start over",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYesSum:"Said yes to an ongoing health condition or pregnancy",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
+    yes:"Yes",no:"No",unsure:"Not sure",restart:"Start over",undo:"Change last answer",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYesSum:"Said yes to an ongoing health condition or pregnancy",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
     qsPain:"Physical pain or injury",qsMSK:"Muscle, joint or back",qsMind:"Mental health",
     qsResp:"Cough or cold",qsGI:"Stomach or nausea",qsElse:"Something else — I'll type it",
     intro:"Sounds like",askIntro:"I'll ask a few quick questions to gauge how urgent this is.",
@@ -775,7 +776,7 @@ const STR={
     disclaimer:"Esto es una primera orientación, no un diagnóstico, y no reemplaza a su médico. Si es una emergencia, llame al 911.",
     babyNote:"<b>No es para niños menores de 2 años.</b> HomeTriage todavía no está hecho para bebés ni niños pequeños. Llame al médico del niño, o al 911 en una emergencia.",
     pickPrompt:"¿Cuál de estos se parece más a lo que tiene?",
-    yes:"Sí",no:"No",unsure:"No estoy seguro",restart:"Empezar de nuevo",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYesSum:"Respondió que sí a una condición de salud continua o embarazo",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
+    yes:"Sí",no:"No",unsure:"No estoy seguro",restart:"Empezar de nuevo",undo:"Cambiar la última respuesta",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYesSum:"Respondió que sí a una condición de salud continua o embarazo",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
     qsPain:"Dolor físico o lesión",qsMSK:"Músculo, articulación o espalda",qsMind:"Salud mental",
     qsResp:"Tos o resfriado",qsGI:"Estómago o náuseas",qsElse:"Otra cosa — la escribo",
     intro:"Parece",askIntro:"Le haré unas preguntas rápidas para medir qué tan urgente es.",
@@ -839,7 +840,7 @@ function bubbleBot(html,opts){
   m.querySelector('.bubble').innerHTML=html;
   if(opts&&opts.length){
     const wrap=document.createElement('div');wrap.className='opts';
-    opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.label;
+    opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o.quiet?' quiet':'');b.textContent=o.label;
       b.onclick=()=>{hush();if(!o.keepOpen){lockOptions();b.classList.add('picked');}o.onClick();};wrap.appendChild(b);});
     m.querySelector('.bubble').appendChild(wrap);
   }
@@ -876,10 +877,10 @@ function refreshBadge(){
 function tr(text){return LANG==='es'?(ES[text]||text):text;}
 /* say(): typing indicator -> delay -> render */
 async function say(html,opts){
-  const t=showTyping();
+  const s=state,t=showTyping();
   await delay(420+Math.random()*200);
   t.remove();
-  if(opts&&state.phase==='done')return; // an emergency came up while this question was loading
+  if(opts&&(state!==s||s.phase==='done'))return; // an emergency or a new check came up while this question was loading
   return bubbleBot(html,opts);
 }
 
@@ -903,10 +904,11 @@ Patient description: """${text}"""`;
 
 /* ---------------------- conversation flow ---------------------- */
 async function start(){
-  state=freshState();stream.innerHTML='';
+  const s=state=freshState();stream.innerHTML='';
   hush();
-  await say(T('greeting'));
-  await say(T('disclaimer')+'<br><br>'+T('babyNote'));
+  const busy=()=>state!==s||s.words.length>0; // they are already typing, so the greeting gets out of the way
+  await say(T('greeting'));if(busy())return;
+  await say(T('disclaimer')+'<br><br>'+T('babyNote'));if(busy())return;
   bubbleBot("", quickStarts());
   stream.scrollTop=0; // keep the greeting in view
 }
@@ -931,14 +933,18 @@ async function handleIntake(text){
   const rf=detectRedFlag(text);
   if(rf)return showEmergency(rf.why,rf.selfHarm);
   if(aiEnabled()){
+    const s=state,turn=s.turn=(s.turn||0)+1;
+    const old=()=>state!==s||s.phase==='done'||s.turn!==turn; // something newer happened while the AI was reading
     const t=showTyping();
     try{
       const r=await classifyWithLLM(text);t.remove();
+      if(old()&&!(r.emergency&&state===s&&s.phase!=='done'))return;
       if(r.emergency){const why=r.emergencyReason||T('erAI');return showEmergency(esc(why),!!detectRedFlag(why)?.selfHarm);}
       if(r.restated)await say(T('intro')+`: <i>${esc(r.restated)}</i>`);
+      if(old())return;
       if(r.category&&CLUSTERS[r.category])return pickCluster(r.category);
     }catch(e){
-      t.remove();
+      t.remove();if(old())return;
       const d=detectCluster(text);if(d.key&&d.hits>0)return pickCluster(d.key);
     }
   } else {
@@ -977,17 +983,32 @@ async function askNext(){
   await say(qText,[
     {label:T('yes'),onClick:()=>answer(true)},
     {label:T('no'),onClick:()=>answer(false)},
-    {label:T('unsure'),onClick:()=>answer(null)}
+    {label:T('unsure'),onClick:()=>answer(null)},
+    ...undoOption()
   ]);
 }
 function answer(val,typed){
   const c=CLUSTERS[state.cluster];const q=c.follow[state.qIndex];
   if(!typed)bubbleUser(val===true?T('yes'):val===false?T('no'):T('unsure'));
+  const before=state.score;
   if(val===true)state.score+=q.bump;
   if(val===null)state.score+=q.er?q.bump:Math.min(1,q.bump); // unsure about an emergency sign counts in full
-  state.answers.push({q:q.q,val});
+  state.answers.push({q:q.q,val,before});
   if(val===true&&q.er)return showEmergency(T('erYes'),q.er==='self-harm');
   state.qIndex++;askNext();
+}
+function undoOption(){return state.answers.length?[{label:'↩ '+T('undo'),quiet:true,onClick:undo}]:[];}
+function undo(){
+  const done=state.phase==='done',reask=done&&state.askedConditions;
+  if(done){ // take the old result away, so that only one is on screen
+    hush();[...stream.querySelectorAll('.msg.bot')].pop().remove();stream.querySelectorAll('.restart').forEach(b=>b.remove());
+    state={...state,phase:'follow',result:null,answers:[...state.answers]};
+  }
+  bubbleUser(T('undo'));
+  if(reask){state.askedConditions=false;state.condBump=0;return afterQuestions();}
+  state.score=state.answers.pop().before;state.qIndex--;
+  state.askedConditions=false;state.condBump=0;
+  askNext();
 }
 const SPECIFIC_COND=['respiratory','dizziness','general','skin','injury','gi','urinary'];
 function maxConditionBump(cluster){return Math.min(2,1+(SPECIFIC_COND.includes(cluster)?1:0));}
@@ -1004,7 +1025,8 @@ async function maybeAskConditions(){
     state.askedConditions=true;
     await say(T('condQ'),[
       {label:T('condYes'),onClick:()=>{state.condBump=maxConditionBump(cl);showResult();}},
-      {label:T('condNo'),onClick:()=>{showResult();}}
+      {label:T('condNo'),onClick:()=>{showResult();}},
+      ...undoOption()
     ]);
     return true;
   }
@@ -1075,9 +1097,13 @@ async function showResult(){
     +'<h3>'+T('watchFor')+'</h3><ul><li>'+watch+'</li></ul>'
     +showCaregiver+findCare+summaryButtonHTML()
     +'<div class="why">'+T('resWhy')+' '+score+((pb||state.condBump)?T('condAdj'):'')+'.</div></div>';
-  await say(html);addRestart();
+  await say(html);addRestart(true);
 }
-function addRestart(){
+function addRestart(canUndo){
+  if(canUndo){
+    const u=document.createElement('button');u.className='restart';u.textContent='↩ '+T('undo');
+    u.onclick=undo;stream.appendChild(u);
+  }
   const b=document.createElement('button');b.className='restart';b.textContent='↺ '+T('restart');
   b.onclick=start;stream.appendChild(b);
 }

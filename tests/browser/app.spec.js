@@ -98,6 +98,51 @@ test('a double tap answers only one question', async ({ page }) => {
   expect(await page.evaluate('state.qIndex')).toBe(1);
 });
 
+test('the last answer can be changed, before and after the result', async ({ page }) => {
+  await open(page);
+  await type(page, 'I have a cough');
+  await expect(option(page, /^No$/)).toBeVisible();
+  await expect(option(page, 'Change last answer')).toHaveCount(0);
+  await answer(page, 'Not sure');
+  const scoreAfterFirst = await page.evaluate('state.score');
+  await answer(page, 'Change last answer');
+  expect(await page.evaluate('[state.qIndex, state.answers.length].join()')).toBe('0,0');
+  expect(await page.evaluate('state.score')).toBeLessThan(scoreAfterFirst);
+  for (let i = 0; i < 3; i++) await answer(page, /^No$/);
+  await option(page, 'No, or').tap();
+  await expect(page.locator('.card')).toContainText(/self-care/i);
+
+  await page.locator('.restart', { hasText: 'Change last answer' }).tap();
+  await expect(page.locator('.card')).toHaveCount(0);
+  await option(page, 'Yes, I').tap();
+  await expect(page.locator('.card')).not.toContainText(/self-care/i);
+  await expect(page.locator('.card')).toHaveCount(1);
+});
+
+test('typing during the greeting is not talked over', async ({ page }) => {
+  await page.goto('/');
+  await type(page, 'chest pain');
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
+  await page.waitForTimeout(2000);
+  await expect(page.locator('.opt:enabled')).toHaveCount(0);
+  await expect(page.locator('.card .callbtn')).toBeInViewport({ ratio: 1 });
+});
+
+test('a slow AI answer never continues past an emergency', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.claude = { complete: () => new Promise((resolve) => { window.replyNow = () => resolve('{"emergency":false,"emergencyReason":"","category":"skin","restated":"a rash"}'); }) };
+  });
+  await open(page);
+  await type(page, 'something odd');
+  await page.waitForFunction(() => window.replyNow);
+  await type(page, 'I can’t breathe');
+  await expect(page.locator('.card')).toContainText(/call 911 now/i);
+  await page.evaluate(() => window.replyNow());
+  await page.waitForTimeout(2000);
+  await expect(page.locator('.opt:enabled')).toHaveCount(0);
+  expect(await page.evaluate('state.phase')).toBe('done');
+});
+
 test('Spanish leaves no English behind', async ({ page }) => {
   await open(page);
   await page.tap('#setBtn');
