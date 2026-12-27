@@ -334,6 +334,45 @@ theres no point in living
 feeling suicidal
 my friend said shes going to kill herself
 neck is so stiff i cant look down and i have a fever
+My father says there is a weight sitting on his chest
+My wife has chest tightness that spreads to her jaw
+He keeps rubbing his chest and he is sweating a lot
+Dad is gasping and his lips look gray
+My son is breathing very fast and his ribs are sucking in
+My daughter can only say one word at a time because she is so breathless
+Mom woke up and one side of her face is hanging
+Grandpa suddenly can't find his words
+My husband can't hold a cup in his right hand all of a sudden
+She is talking but it comes out as nonsense
+My mother cannot smile evenly
+He says it is the most painful headache he has ever had
+My partner got a sudden pounding headache and is throwing up
+The cut on his leg keeps bleeding through every bandage
+Blood is soaking through the towel
+My sister told me she has a plan to end her life
+My teenager is cutting herself
+My friend texted me goodbye and says nobody will miss him
+My son said he wishes he were dead
+I found my roommate passed out and I can't wake him
+Grandma is barely responsive
+She slumped over in her chair and won't answer
+My child is having a fit and her eyes rolled back
+He fell and started shaking all over and now he is limp
+My son ate peanuts and his face is puffing up and he is wheezing
+After the bee sting her throat feels like it is closing
+Her tongue is so swollen she can't talk
+My husband is bringing up blood when he coughs
+Dad vomited something with blood in it
+My daughter has a high fever and screams when I bend her neck
+My son has a fever and can't put his chin on his chest
+My toddler got into the medicine cabinet and swallowed pills
+My brother took a whole bottle of Tylenol
+My dog licked my face but my son drank bleach
+My girlfriend mixed pills with alcohol and I can't wake her up
+He is unconscious but breathing
+Dad collapsed in the kitchen
+My husband stopped breathing for a while in his sleep and is blue
+She is choking on food
 
 mi papá se agarra el pecho
 me duele mucho el pecho y sudo
@@ -630,4 +669,5 @@ vomit looks like coffee grounds
 headache like I got hit with a bat out of nowhere
 heart feels like its going to explode
 swallowed a battery
+Mom took her heart pills twice today and feels faint
 `.trim().split(/\n+/);
