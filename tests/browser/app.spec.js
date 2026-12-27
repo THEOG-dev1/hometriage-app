@@ -444,6 +444,7 @@ test('a second problem in the description gets its own check', async ({ page }) 
   await open(page);
   await type(page, 'I have a cough and a headache');
   const finish = async (cards) => {
+    await expect(option(page, /^No$/)).toBeVisible();
     for (let i = 0; i < 6 && await page.locator('.card').count() < cards; i++) {
       const before = await page.locator('.opt').count();
       await option(page, /^No$|^No, or/).tap();
