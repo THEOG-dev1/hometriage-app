@@ -373,6 +373,28 @@ He is unconscious but breathing
 Dad collapsed in the kitchen
 My husband stopped breathing for a while in his sleep and is blue
 She is choking on food
+I woke up at night and could not catch my breath
+There is a squeezing feeling behind my breastbone
+I have chest discomfort when I walk that will not go away
+I took a breath and it feels like nothing goes in
+I am wheezing so hard I can't finish a sentence
+My lips are tingling and my throat is tight after eating shrimp
+My right side went numb an hour ago
+I tried to talk and the words came out garbled
+This headache hit me like a hammer out of nowhere
+My nose has been bleeding for an hour and will not stop
+I cut my wrist and it is pumping blood
+I have thought about ending things
+I do not see a reason to keep going
+I have pills ready and I want to die tonight
+I blacked out while driving
+I woke up on the floor and do not know what happened
+I just had a seizure for the first time
+I coughed up a clot of blood
+My vomit looks like it has blood in it
+I have a fever and my neck is so stiff I can't look down
+I drank antifreeze by mistake
+I breathed in fumes from mixing bleach and ammonia and my lungs burn
 
 mi papá se agarra el pecho
 me duele mucho el pecho y sudo
@@ -845,4 +867,7 @@ headache like I got hit with a bat out of nowhere
 heart feels like its going to explode
 swallowed a battery
 Mom took her heart pills twice today and feels faint
+My left arm aches and I am sweating and sick to my stomach
+My vision went double and I can't walk straight all of a sudden
+I accidentally took my husband's medicine on top of mine
 `.trim().split(/\n+/);
