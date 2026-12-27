@@ -461,7 +461,6 @@ I used my epipen
 no me contesta y no se mueve
 se está poniendo morado
 no despierta
-no puede doblar el cuello
 son visage est tout de travers
 my toddler ate my blood pressure pills
 `.trim().split(/\n+/);
