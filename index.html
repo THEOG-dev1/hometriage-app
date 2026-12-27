@@ -161,6 +161,8 @@
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   #offline{display:none;background:var(--amberBg);border-bottom:1px solid var(--amberLn);padding:8px 14px;text-align:center;font-size:calc(13px*var(--fs))}
   #offline.on{display:block}
+  /* High contrast modes drop backgrounds, so filled buttons need an edge. */
+  @media(forced-colors:active){.callbtn,.call911,#sendBtn,.modal-actions .primary{border:3px solid}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   @page{margin:15mm}
   @media print{
@@ -1313,6 +1315,7 @@ aloudBtn.onclick=()=>{
 /* ---------------------- settings ---------------------- */
 const setModal=document.getElementById('setModal');
 function applyFrameStrings(){
+  document.querySelector('.call911').title=T('call911');
   document.getElementById('tagline').textContent=T('tagline');
   document.getElementById('setTitle').textContent=T('settings');
   document.getElementById('setHint').textContent=T('setHint');
