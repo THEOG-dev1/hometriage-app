@@ -247,6 +247,16 @@ test('an earlier summary keeps the health details it was made with', async ({ pa
   expect(await summary(1)).toContain('Age: 72');
 });
 
+test('the 911 buttons keep an edge in high contrast mode', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Safari has no forced colors mode');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await open(page);
+  await type(page, 'chest pain');
+  for (const selector of ['header .call911', '.card .callbtn']) {
+    await expect(page.locator(selector)).toHaveCSS('border-top-width', '3px');
+  }
+});
+
 test('a double tap answers only one question', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
