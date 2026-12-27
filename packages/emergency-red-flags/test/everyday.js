@@ -352,6 +352,35 @@ my insurance isnt making sense
 my knee is jerking
 my leg is jerking at night
 the app is not making sense
+My father sits on the couch all day with a sore back
+My wife has a tight hamstring
+My daughter can only eat soft food because of a sore tooth
+Grandpa can't find his glasses
+My husband can't hold his pee
+My mother has a cold sore on her lip
+He has a dull headache every evening
+My sister cut her hair and now her scalp itches
+My son said he wishes it were summer, and he has a runny nose
+I found a lump on my wrist
+Grandma is tired and wants to nap
+My child has a small bump on her forehead but is playing
+Her throat feels scratchy
+My daughter has a fever and wants to stay in bed
+My toddler got into the mud and has a rash
+My brother took one Tylenol for his headache
+Mom forgot her vitamin today
+She is coughing on and off
+My husband snores a lot
+I can't find the right medicine for my cold
+my jeans are cutting into my belly
+I kept shaking his hand and my wrist hurts
+my throat hurts and the store is closing soon
+I rubbed lotion on my chest and it itches
+my cat got into the trash and I have a rash
+I can't hold my phone for long because my thumb hurts
+my face is puffy from crying
+I will miss work with this cough
+this form is nonsense and I have a cough
 
 me duele la cabeza
 tengo catarro
