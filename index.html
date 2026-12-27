@@ -1001,7 +1001,7 @@ const STR={
     disclaimer:"Ceci est un premier avis, pas un diagnostic, et ne remplace pas votre médecin. En cas d'urgence, appelez le 911.",
     babyNote:"<b>Pas pour les enfants de moins de 2 ans.</b> HomeTriage n'est pas encore conçu pour les bébés et les tout-petits. Appelez le médecin de l'enfant, ou le 911 en cas d'urgence.",
     pickPrompt:"Qu'est-ce qui ressemble le plus à votre problème ?",
-    yes:"Oui",no:"Non",unsure:"Je ne sais pas",restart:"Recommencer",undo:"Changer la dernière réponse",condQ:"Avant de vous conseiller, une question importante : avez-vous un problème de santé chronique (système immunitaire affaibli, maladie du cœur ou des poumons, diabète), ou êtes-vous enceinte ? Cela peut changer l'urgence.",condYesSum:"A répondu oui à un problème de santé chronique ou une grossesse",condYes:"Oui, j'en ai un",condNo:"Non, ou je ne sais pas",whyTitle:"Pourquoi cette réponse",whyYes:"Vous avez répondu oui à :",whyUnsure:"Vous n'étiez pas sûr de :",whyHealth:"Votre âge ou vos problèmes de santé augmentent le niveau de soins.",whyBase:"Ce type de symptôme mérite d'être examiné, même sans les signes d'alerte des questions.",whyNone:"Aucune de vos réponses n'indique quelque chose de plus urgent.",
+    yes:"Oui",no:"Non",unsure:"Je ne sais pas",restart:"Recommencer",undo:"Changer la dernière réponse",condQ:"Avant de vous conseiller, une question importante : avez-vous un problème de santé chronique (système immunitaire affaibli, maladie du cœur ou des poumons, diabète), ou êtes-vous enceinte ? Cela peut changer l'urgence.",condYesSum:"A répondu oui à un problème de santé chronique ou une grossesse",condYes:"Oui, j'en ai un",condNo:"Non, ou je ne sais pas",whyTitle:"Pourquoi cette réponse",whyYes:"Vous avez répondu oui à :",whyUnsure:"Vous avez répondu que vous ne saviez pas :",whyHealth:"Votre âge ou vos problèmes de santé augmentent le niveau de soins.",whyBase:"Ce type de symptôme mérite d'être examiné, même sans les signes d'alerte des questions.",whyNone:"Aucune de vos réponses n'indique quelque chose de plus urgent.",
     qsPain:"Douleur ou blessure",qsMSK:"Muscle, articulation ou dos",qsMind:"Santé mentale",
     qsResp:"Toux ou rhume",qsGI:"Ventre ou nausées",qsElse:"Autre chose, je l'écris",
     intro:"On dirait :",askIntro:"Je vais vous poser quelques questions rapides pour évaluer l'urgence.",
@@ -1040,15 +1040,18 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function scroll(){stream.scrollTop=stream.scrollHeight;}
 
 
-function speak(html){
+/* Reads a message, then its choices. Yes, No and Not sure are left out because the question implies them. */
+function speak(html,opts){
   if(!READ_ALOUD||!window.speechSynthesis)return;
   const d=document.createElement('div');d.innerHTML=html;
-  d.querySelectorAll('.actrow,.callbtn,.why').forEach(e=>e.remove()); // buttons are not read
+  d.querySelectorAll('.actrow,.callbtn,.why,.opts').forEach(e=>e.remove()); // buttons are not read
   d.querySelectorAll('p,li,h2,h3,.tier').forEach(e=>e.append('. '));
   const text=d.textContent.replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/([.?!:])\s*\./g,'$1').trim();
-  if(!text)return;
+  const choices=(opts||[]).filter(o=>!o.says&&!o.quiet).map(o=>o.label.replace(/ \/ /g,', ')+'.');
+  const parts=[text,...choices].filter(Boolean);
+  if(!parts.length)return;
   try{
-    const u=new SpeechSynthesisUtterance(text);
+    const u=new SpeechSynthesisUtterance(parts.join(' '));
     u.lang=LOCALE[LANG];u.rate=.95;
     window.speechSynthesis.speak(u); // waits for the message before it
   }catch(e){}
@@ -1072,7 +1075,7 @@ function bubbleBot(html,opts){
   }
   stream.appendChild(m);scroll();
   if(m.querySelector('.card'))m.scrollIntoView({block:'start'}); // show a result from its top
-  speak(html);return m;
+  speak(html,opts);return m;
 }
 /* An answered question can't be answered twice. */
 function lockOptions(){stream.querySelectorAll('.opt').forEach(b=>{b.disabled=true;});}
@@ -1468,7 +1471,10 @@ function applyDisplay(){
 }
 aloudBtn.onclick=()=>{
   READ_ALOUD=!READ_ALOUD;hush();applyDisplay();savePrefs();
+  if(!READ_ALOUD)return;
   speak(T('aloudOn')); // iPhones only allow speech that starts from a tap
+  const last=[...stream.querySelectorAll('.msg.bot .bubble')].pop(); // then whatever is waiting for them
+  if(last)speak(last.innerHTML,[...last.querySelectorAll('.opt:enabled')].map(b=>({label:b.textContent,says:b.dataset.says,quiet:b.classList.contains('quiet')})));
 };
 
 /* ---------------------- settings ---------------------- */
