@@ -864,6 +864,7 @@ const STR={
     mission:"Our mission",privacy:"Privacy & safety",save:"Save",placeholder:"Describe how you're feeling…",
     greeting:"Hi, I'm your HomeTriage guide. Tell me how you're feeling in your own words, or tap a button below. I'll help you figure out how soon to get care.",
     disclaimer:"This is a calm first read, not a diagnosis, and not a replacement for your doctor. If this is an emergency, call 911.",
+    babyNote:"<b>Not for children under 2.</b> HomeTriage isn't made for babies or toddlers yet. Call the child's doctor, or 911 in an emergency.",
     pickPrompt:"Which of these is closest to what you're dealing with?",
     yes:"Yes",no:"No",unsure:"Not sure",restart:"Start over",condQ:"Before I give you guidance, one important question: do you have any ongoing health conditions — a weakened immune system, heart or lung disease, diabetes — or are you pregnant? These can change how urgent this is.",condYesSum:"Said yes to an ongoing health condition or pregnancy",condYes:"Yes, I have one",condNo:"No, or not sure",condAdj:" (adjusted for your health info)",
     qsPain:"Physical pain or injury",qsMSK:"Muscle, joint or back",qsMind:"Mental health",
@@ -901,6 +902,7 @@ const STR={
     mission:"Nuestra misión",privacy:"Privacidad y seguridad",save:"Guardar",placeholder:"Describa cómo se siente…",
     greeting:"Hola, soy su guía de HomeTriage. Cuénteme cómo se siente con sus propias palabras, o toque un botón abajo. Le ayudaré a saber qué tan pronto buscar atención.",
     disclaimer:"Esto es una primera orientación, no un diagnóstico, y no reemplaza a su médico. Si es una emergencia, llame al 911.",
+    babyNote:"<b>No es para niños menores de 2 años.</b> HomeTriage todavía no está hecho para bebés ni niños pequeños. Llame al médico del niño, o al 911 en una emergencia.",
     pickPrompt:"¿Cuál de estos se parece más a lo que tiene?",
     yes:"Sí",no:"No",unsure:"No estoy seguro",restart:"Empezar de nuevo",condQ:"Antes de darle una orientación, una pregunta importante: ¿tiene alguna condición de salud continua — sistema inmunitario debilitado, enfermedad cardíaca o pulmonar, diabetes — o está embarazada? Esto puede cambiar qué tan urgente es.",condYesSum:"Respondió que sí a una condición de salud continua o embarazo",condYes:"Sí, tengo una",condNo:"No, o no estoy seguro",condAdj:" (ajustado por su información de salud)",
     qsPain:"Dolor físico o lesión",qsMSK:"Músculo, articulación o espalda",qsMind:"Salud mental",
@@ -1070,7 +1072,7 @@ async function start(){
   state=freshState();stream.innerHTML='';
   hush();
   await say(T('greeting'));
-  await say(T('disclaimer'));
+  await say(T('disclaimer')+'<br><br>'+T('babyNote'));
   bubbleBot("", quickStarts());
   stream.scrollTop=0; // keep the greeting in view
 }
@@ -1130,7 +1132,7 @@ async function handleIntake(text){
 async function pickCluster(key){
   state.cluster=key;state.phase="follow";state.qIndex=0;state.score=CLUSTERS[key].base;
   const label=tr(CLUSTERS[key].label);
-  await say(`${T('intro')} <b>${label}</b>. ${T('askIntro')}`);
+  await say(`${T('intro')} <b>${label}</b>. ${T('askIntro')}<br><br>${T('babyNote')}`);
   askNext();
 }
 async function askNext(){
