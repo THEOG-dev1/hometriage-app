@@ -19,6 +19,7 @@ jobs:
       - run: node --test
         working-directory: packages/emergency-red-flags
       - run: node scripts/sync-app.mjs --check
+      - run: node scripts/medical-sources.mjs --check
       - run: node --test tests/*.test.js
 
   browser:
