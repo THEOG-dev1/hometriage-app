@@ -1159,10 +1159,10 @@ async function handleIntake(text){
     try{
       const r=await classifyWithLLM(text);t.remove();
       if(old()&&!((r.emergency||r.selfHarm===true)&&state===s&&s.phase!=='done'))return;
-      if(r.emergency||r.selfHarm===true){const why=r.emergencyReason||T('erAI');return showEmergency(esc(why),r.selfHarm===true||!!detectRedFlag(why)?.selfHarm);}
-      if(r.restated)await say(T('intro')+`: <i>${esc(r.restated)}</i>`);
+      if(r.emergency||r.selfHarm===true){const why=typeof r.emergencyReason==='string'&&r.emergencyReason||T('erAI');return showEmergency(esc(why),r.selfHarm===true||!!detectRedFlag(why)?.selfHarm);}
+      if(r.restated&&typeof r.restated==='string')await say(T('intro')+`: <i>${esc(r.restated)}</i>`);
       if(old())return;
-      if(r.category&&CLUSTERS[r.category])return pickCluster(r.category);
+      if(CATEGORY_KEYS.includes(r.category))return pickCluster(r.category);
     }catch(e){t.remove();if(old())return;}
   }
   const d=detectCluster(text);if(d.key&&d.hits>0)return pickCluster(d.key);
