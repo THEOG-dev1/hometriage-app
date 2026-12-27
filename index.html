@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -994,7 +994,7 @@ const STR={
     call911:"Tap to call 911",callName:"Call",textSummary:"Text summary",addContact:"Add a trusted contact",
     summaryBtn:"Summary for my doctor",findUrgent:"Nearest urgent care",findER:"Nearest ER",whatToDo:"What to do",watchFor:"Watch for",
     er911:"Call 911 now",seeUrgent:"Seek urgent care today",seeSoon:"See a clinician soon",selfcare:"Self-care is reasonable",
-    headUrgent:"Get evaluated promptly",headSoon:"Worth a professional look",headSelf:"You can likely manage this at home",headEr:"This pattern needs emergency care",
+    headUrgent:"Get evaluated promptly",headSoon:"Worth a professional look",headSelf:"You can likely manage this at home",headEr:"These symptoms need emergency care",
     leadUrgent:"Your answers include a feature that can be serious. Go to urgent care or the ER today, or call your doctor's urgent line now.",
     leadSoon:"This doesn't look like an emergency, but it's beyond simple self-care. Book a visit or telehealth in the next day or two, sooner if it worsens.",
     leadSelf:"Nothing in your answers points to an emergency. Try self-care and watch how things go.",
@@ -1668,6 +1668,15 @@ applyDisplay();
 start();
 
 /* ---------------------- offline ---------------------- */
+/* An iPhone's keyboard covers the page instead of shrinking it, which pushes the 911 button off the screen.
+   Fit the page into what is still visible, unless someone has zoomed in. */
+const seen=window.visualViewport;
+function fitKeyboard(){
+  const open=seen.scale<1.05&&innerHeight-seen.height>120;
+  document.body.style.height=open?seen.height+'px':'';
+  if(open)window.scrollTo(0,0);
+}
+seen?.addEventListener('resize',fitKeyboard);
 function showOffline(){document.getElementById('offline').classList.toggle('on',navigator.onLine===false);}
 addEventListener('online',showOffline);addEventListener('offline',showOffline);showOffline();
 // Only the website has sw.js. Inside Claude, the app is a single file.
