@@ -114,6 +114,8 @@
   .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(480px,96vw);max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
   .modal h2{margin:0 0 4px;font-size:calc(18px*var(--fs))}
   .modal h3{margin:18px 0 8px;font-size:calc(13px*var(--fs));text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+  .mhint.err{color:var(--red);margin:6px 0 0;font-weight:600}
+  .mhint.err:empty{display:none}
   .mhint{font-size:calc(12.5px*var(--fs));color:var(--mut);line-height:1.5;margin:0 0 8px}
   .modal label{display:block;font-size:calc(12.5px*var(--fs));color:var(--mut);margin:8px 0 5px;font-weight:600}
   .modal input,.modal select{width:100%;background:var(--panel2);border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:calc(16px*var(--fs));font-family:inherit}
@@ -230,7 +232,8 @@
     <label id="lblCName" for="cName">Name</label>
     <input id="cName" placeholder="e.g. Mom, Grandpa, Janet">
     <label id="lblCPhone" for="cPhone">Phone number</label>
-    <input id="cPhone" type="tel" inputmode="tel" placeholder="e.g. 5551234567">
+    <input id="cPhone" type="tel" inputmode="tel" placeholder="e.g. 5551234567" aria-describedby="phoneErr">
+    <p class="mhint err" id="phoneErr" role="alert"></p>
 
     <h3 id="lblAbout">About you (optional)</h3>
     <p class="mhint" id="aboutHint">A couple of facts help tune how urgent things are. Optional.</p>
@@ -851,7 +854,7 @@ const STR={
     offline:"You're offline. The questions still work, but maps need internet.",
     install:"Use it without a signal",installText:"On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Add to Home screen or Install. Open it once while online, and the questions will then work without internet. AI reading and maps still need internet.",
     qsCare:"Find care near me",carePrompt:"What are you looking for? Maps will open and may ask for your location. If this is an emergency, call 911.",findPharm:"Nearest pharmacy",sumNote:"Note: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a clinician.",
-    phName:"e.g. Mom, Grandpa, Janet",phPhone:"e.g. 5551234567",phAge:"e.g. 41",
+    phoneErr:"Enter a phone number with at least 7 digits, or clear both boxes.",callContact:"Call my contact",phName:"e.g. Mom, Grandpa, Janet",phPhone:"e.g. 5551234567",phAge:"e.g. 41",
     c_immune:"Weakened immune system",c_lung:"Asthma / COPD",c_heart:"Heart condition",c_diabetes:"Diabetes",c_pregnant:"Pregnant"},
   es:{tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
     settings:"Ajustes",setHint:"El idioma, el tamaño del texto, la lectura en voz alta y el modo oscuro se recuerdan en este dispositivo. Todo lo demás se borra cuando cierra la aplicación.",
@@ -891,7 +894,7 @@ const STR={
     offline:"No tiene conexión. Las preguntas funcionan, pero los mapas necesitan internet.",
     install:"Úselo sin conexión",installText:"En iPhone, abra esta página en Safari, toque Compartir y luego Agregar a pantalla de inicio. En Android, abra el menú del navegador y toque Agregar a pantalla de inicio o Instalar. Ábrala una vez con conexión y las preguntas funcionarán después sin internet. La lectura con IA y los mapas siguen necesitando internet.",
     qsCare:"Buscar atención cerca",carePrompt:"¿Qué busca? Se abrirá un mapa y puede pedirle su ubicación. Si es una emergencia, llame al 911.",findPharm:"Farmacia más cercana",sumNote:"Nota: HomeTriage orienta sobre la urgencia, no da un diagnóstico. Confirme con un médico.",
-    phName:"p. ej. Mamá, Abuelo, Juana",phPhone:"p. ej. 5551234567",phAge:"p. ej. 41",
+    phoneErr:"Escriba un número de teléfono de al menos 7 dígitos, o borre las dos casillas.",callContact:"Llamar a mi contacto",phName:"p. ej. Mamá, Abuelo, Juana",phPhone:"p. ej. 5551234567",phAge:"p. ej. 41",
     c_immune:"Sistema inmunitario debilitado",c_lung:"Asma / EPOC",c_heart:"Enfermedad del corazón",c_diabetes:"Diabetes",c_pregnant:"Embarazo"}
 };
 function T(k){return (STR[LANG]&&STR[LANG][k])||STR.en[k];}
@@ -1150,7 +1153,7 @@ function caregiverHTML(st=state,i=CHECKS.length){
   const row='<div class="actrow caregiver" data-check="'+i+'">';
   if(CONTACT.phone){
     const body=encodeURIComponent(T(st.result==='er911'?'smsEr':'smsHelp')+'\n\n'+buildSummary(st));
-    return row+'<a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+T('callName')+' '+esc(CONTACT.name)+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
+    return row+'<a class="actbtn blue" href="tel:'+CONTACT.phone+'">📞 '+(CONTACT.name?T('callName')+' '+esc(CONTACT.name):T('callContact'))+'</a><a class="actbtn" href="sms:'+CONTACT.phone+'?&body='+body+'">✉ '+T('textSummary')+'</a></div>';
   }
   return row+'<button class="actbtn" onclick="openSettings()">➕ '+T('addContact')+'</button></div>';
 }
@@ -1404,7 +1407,9 @@ function applyFrameStrings(){
   document.documentElement.lang=LANG;
   refreshBadge();
 }
+function phoneErr(text){const e=document.getElementById('phoneErr');e.textContent=text;document.getElementById('cPhone').setAttribute('aria-invalid',!!text);}
 function openSettings(){
+  phoneErr('');
   document.getElementById('langSel').value=LANG;
   document.getElementById('aloudChk').checked=READ_ALOUD;
   document.getElementById('darkChk').checked=DARK;
@@ -1418,6 +1423,10 @@ function openSettings(){
 document.getElementById('setBtn').onclick=openSettings;
 document.getElementById('setClose').onclick=()=>closeDialog(setModal);
 document.getElementById('setSave').onclick=()=>{
+  const phoneIn=document.getElementById('cPhone'),phone=phoneIn.value.replace(/[^0-9+]/g,'');
+  const badPhone=(phoneIn.value.trim()||document.getElementById('cName').value.trim())&&phone.replace('+','').length<7;
+  phoneErr(badPhone?T('phoneErr'):'');
+  if(badPhone){phoneIn.focus();return;} // otherwise the call button would be missing when it is needed
   const changed=LANG!==document.getElementById('langSel').value;
   LANG=document.getElementById('langSel').value;
   READ_ALOUD=document.getElementById('aloudChk').checked;
@@ -1425,7 +1434,7 @@ document.getElementById('setSave').onclick=()=>{
   SIZE=document.getElementById('sizeSel').value;
   hush();applyDisplay();savePrefs();
   CONTACT.name=document.getElementById('cName').value.trim();
-  CONTACT.phone=document.getElementById('cPhone').value.replace(/[^0-9+]/g,'');
+  CONTACT.phone=phone;
   const health=JSON.stringify(PROFILE);
   const a=parseInt(document.getElementById('ageIn').value,10);PROFILE.age=a>=0&&a<=120?a:null;
   PROFILE.conditions=[...document.querySelectorAll('#condBox input:checked')].map(i=>i.value);
