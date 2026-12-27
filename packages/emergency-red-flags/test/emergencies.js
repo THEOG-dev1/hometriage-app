@@ -441,6 +441,44 @@ no tiene pulso
 se puso azul
 se está asfixiando
 se tragó una moneda y no puede respirar
+siento que se me cierra el pecho
+traigo un dolor bien fuerte en el pecho
+me arde el pecho y me duele el brazo
+mi papá se agarró el pecho y se cayó
+como si tuviera un elefante en el pecho
+me falta la respiración
+no me entra el aire
+me estoy quedando sin aire
+respira con mucha dificultad
+se le ponen los labios morados
+mi niño se atragantó
+tiene algo atorado en la garganta y no respira
+no puede hablar bien de repente
+arrastra las palabras
+no siente un lado del cuerpo
+se me adormeció el brazo izquierdo de golpe
+creo que es un infarto
+se desvaneció
+le dio un ataque de epilepsia
+le están dando convulsiones
+echa espuma por la boca
+no se le corta la sangre
+se está desangrando
+se cortó una vena
+tose con sangre
+tomó veneno para ratas
+se tomó todas las pastillas de mi mamá
+se pasó de pastillas
+le picó una abeja y se le hinchó la cara
+le dio una reacción alérgica fuerte
+estoy pensando en matarme
+ya no aguanto, quiero acabar con todo
+no le encuentro sentido a la vida
+quisiera no despertar
+el dolor de cabeza más fuerte de mi vida
+me explota la cabeza de repente
+calentura y no puede mover el cuello
+fiebre alta con el cuello tieso
 `.trim().split(/\n+/);
 
 // Known gaps. If one of these starts to match, move it to the list above.
