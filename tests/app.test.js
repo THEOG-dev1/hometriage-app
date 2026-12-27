@@ -93,7 +93,7 @@ test('children get their own fever questions, not the adult one', () => {
 test('no medicine is suggested for children or in pregnancy', () => {
   for (const c of Object.values(CLUSTERS)) {
     for (const who of ['newborn', 'infant', 'child', 'pregnant']) {
-      assert.ok(!/OTC|honey|anti-inflammatory|antihistamine/.test(adviceFor([...c.selfcare, ...c.soon], who).join()), c.label);
+      assert.ok(!/over-the-counter|honey|anti-inflammatory|antihistamine/i.test(adviceFor([...c.selfcare, ...c.soon], who).join()), c.label);
     }
   }
 });
