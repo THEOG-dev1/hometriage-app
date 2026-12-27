@@ -321,6 +321,17 @@ test('printing shows the summary when it is open, and otherwise the conversation
   await expect(page.locator('#sumPrint')).toBeHidden();
 });
 
+test('dark mode follows the phone until someone chooses', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await open(page);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.tap('#setBtn');
+  await page.uncheck('#darkChk');
+  await page.tap('#setSave');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
 test('Back closes an open screen and keeps the visit', async ({ page }) => {
   await open(page);
   await type(page, 'I have a cough');
