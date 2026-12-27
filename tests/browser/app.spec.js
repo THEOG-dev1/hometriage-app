@@ -200,6 +200,8 @@ const iphoneVoice = (aloud) => {
   localStorage.setItem('hometriage-display', JSON.stringify({ lang: 'en', size: '1', aloud }));
   window.spoken = [];
   window.muted = false;
+  window.slowStart = 10; // ms between speak() and the first sound
+  Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
   let allowed = false;
   let cancelled = -1e9;
   let current = null;
@@ -216,7 +218,7 @@ const iphoneVoice = (aloud) => {
         window.spoken.push(u.text);
         u.onstart?.();
         setTimeout(() => { if (current === u) { voice.speaking = false; current = null; u.onend?.({ type: 'end' }); } }, window.quick ? 5 : 220);
-      }, 10);
+      }, window.slowStart);
     },
     cancel() { cancelled = performance.now(); voice.speaking = false; current = null; },
   };
@@ -278,6 +280,27 @@ test('when the voice never starts, the app says what to try', async ({ page }) =
   await expect(page.locator('#voiceNote')).toBeHidden();
   await page.tap('#aloudBtn');
   await expect.poll(() => spoken(page)).toContain('Read aloud is on.');
+});
+
+test('read aloud is heard with Silent Mode on, and leaves the sound settings alone once off', async ({ page }) => {
+  await page.addInitScript(iphoneVoice, false);
+  await open(page);
+  const session = () => page.evaluate(() => navigator.audioSession.type);
+  await page.tap('#aloudBtn');
+  await expect.poll(() => spoken(page)).toContain('Read aloud is on.');
+  expect(await session()).toBe('playback'); // an iPhone plays 'auto' speech silently in Silent Mode
+  await page.tap('#aloudBtn');
+  await expect(page.locator('#aloudBtn')).toHaveAttribute('aria-pressed', 'false');
+  expect(await session()).toBe('auto');
+});
+
+test('a voice that is slow to start is not cut off', async ({ page }) => {
+  await page.addInitScript(iphoneVoice, false);
+  await open(page);
+  await page.evaluate(() => { window.slowStart = 4000; }); // an iPhone loading its voice the first time
+  await page.tap('#aloudBtn');
+  await expect.poll(() => page.evaluate(() => window.spoken[0]), { timeout: 8000 }).toBe('Read aloud is on.');
+  await expect(page.locator('#voiceNote')).toBeHidden();
 });
 
 test('the 911 button stays on screen when the keyboard covers part of the page', async ({ page }) => {
