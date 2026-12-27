@@ -229,6 +229,43 @@ it looks odd on my skin
 I got sore from passing out flyers
 I pulled the splinter off myself
 I have 20 pills left
+my nose is running nonstop
+sneezing all day
+I burned my tongue on coffee
+my tongue has a white coating
+sore shoulder from sleeping on it
+my chest hair itches
+hives on my arm that come and go
+my eye twitches
+I feel weak after skipping lunch
+I got a bruise on my hip
+my fingers are cold
+mosquito bites swelled up a bit
+my wrist hurts from typing
+I'm losing my voice
+I spit out my gum
+I have dandruff
+my heart races after coffee
+my toe is purple from stubbing it
+I ate shrimp and I have heartburn
+a little blood when I blow my nose
+my smile hurts from a cracked lip
+I'm out of allergy pills
+I use hand sanitizer and my skin is dry
+my ears ring sometimes
+I sliced a tomato and nicked my thumb
+I need a bandage for a blister
+my belly is bloated
+my knee pops
+I have a sty
+my nails are brittle
+my toe is turning purple
+my bruise turned blue
+the side of my foot is numb
+my side is weak from planks
+I took my pills at once with water
+my ankle is turning blue
+headache and my nose started running out of nowhere
 
 me duele la cabeza
 tengo catarro

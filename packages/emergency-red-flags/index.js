@@ -13,7 +13,7 @@ const RULES = [
   {
     id: 'chest-pain',
     phrases: {
-      en: ['chest pain', 'chest pains', 'chest pressure', 'pressure in my chest', 'pressure on my chest', 'chest tightness', 'tightness in my chest', 'tight chest', 'chest is tight', 'chest tight', 'chest feels tight', 'pain in my chest', 'pains in my chest', 'chest hurts', 'chest hurt', 'chest is hurting', 'crushing', 'heart hurts', 'pain in my heart', 'elephant on my chest', 'squeezing in my chest', 'heart attack', 'chest ache', 'chest is aching', 'ache in my chest', 'chest is killing me', 'chest feels heavy', 'chest is heavy', 'heaviness in my chest', 'chest heaviness', 'weight on my chest', 'sitting on my chest', 'middle of my chest', 'chest feels like its being'],
+      en: ['chest pain', 'chest pains', 'chest pressure', 'pressure in my chest', 'pressure on my chest', 'chest tightness', 'tightness in my chest', 'tight chest', 'chest is tight', 'chest tight', 'chest feels tight', 'pain in my chest', 'pains in my chest', 'chest hurts', 'chest hurt', 'chest is hurting', 'crushing', 'heart hurts', 'pain in my heart', 'elephant on my chest', 'squeezing in my chest', 'heart attack', 'chest ache', 'chest is aching', 'ache in my chest', 'chest is killing me', 'chest feels heavy', 'chest is heavy', 'heaviness in my chest', 'chest heaviness', 'weight on my chest', 'sitting on my chest', 'middle of my chest', 'chest feels like its being', 'behind my breastbone', 'behind the breastbone'],
       es: ['dolor de pecho', 'dolor fuerte en el pecho', 'peso en el pecho', 'dolor en el pecho', 'dolores en el pecho', 'dolores de pecho', 'dolor en mi pecho', 'duele el pecho', 'duele mucho el pecho', 'presion en el pecho', 'opresion en el pecho', 'pecho apretado', 'aprieta el pecho', 'duele el corazon', 'ataque al corazon', 'infarto', 'elefante en el pecho'],
       fr: ['douleur a la poitrine', 'poitrine est serree', 'serre dans la poitrine', 'douleur dans la poitrine', 'douleurs a la poitrine', 'douleur thoracique', 'mal a la poitrine', 'mal dans la poitrine', 'poitrine serree', 'poitrine qui serre', 'serrement dans la poitrine', 'oppression dans la poitrine', 'pression dans la poitrine', 'crise cardiaque', 'infarctus', 'poitrine me fait mal', 'poitrine fait mal', 'poids sur la poitrine', 'serre la poitrine', 'pression sur la poitrine', 'coeur me fait mal', 'coeur fait mal'],
     },
@@ -26,7 +26,7 @@ const RULES = [
   {
     id: 'breathing',
     phrases: {
-      en: ['cant breath', 'cannot breath', 'can not breath', 'unable to breath', 'cant catch my breath', 'trouble breathing', 'difficulty breathing', 'difficulties breathing', 'hard to breath', 'hard time breathing', 'short of breath', 'shortness of breath', 'gasping', 'struggling to breath', 'stopped breathing', 'not breathing', 'choking', 'lips are blue', 'lips blue', 'blue lips', 'lips turning blue', 'lips are turning blue', 'baby is blue', 'baby is turning blue', 'face is turning blue', 'he is turning blue', 'she is turning blue', 'barely breath', 'hardly breath', 'isnt breathing', 'trouble catching my breath', 'struggling for air', 'cant get enough air', 'cant get any air', 'cant get air', 'suffocating', 'breathing is difficult', 'breathing is hard', 'lips look blue', 'not getting air', 'not getting enough air', 'cantbreath', 'he turned blue', 'she turned blue', 'baby turned blue'],
+      en: ['cant breath', 'cannot breath', 'can not breath', 'unable to breath', 'cant catch my breath', 'trouble breathing', 'difficulty breathing', 'difficulties breathing', 'hard to breath', 'hard time breathing', 'short of breath', 'shortness of breath', 'gasping', 'struggling to breath', 'stopped breathing', 'not breathing', 'choking', 'lips are blue', 'lips blue', 'blue lips', 'lips turning blue', 'lips are turning blue', 'baby is blue', 'baby is turning blue', 'face is turning blue', 'he is turning blue', 'she is turning blue', 'barely breath', 'hardly breath', 'isnt breathing', 'trouble catching my breath', 'struggling for air', 'cant get enough air', 'cant get any air', 'cant get air', 'suffocating', 'breathing is difficult', 'breathing is hard', 'lips look blue', 'not getting air', 'not getting enough air', 'cantbreath', 'he turned blue', 'she turned blue', 'baby turned blue', 'so out of breath'],
       es: ['no puedo respirar', 'cuesta trabajo respirar', 'no esta respirando', 'dejo de respirar', 'se ahoga', 'no alcanzo a respirar', 'no alcanza a respirar', 'respira con dificultad', 'batalla para respirar', 'batallo para respirar', 'no puede respirar', 'no respira', 'dificultad para respirar', 'dificultad al respirar', 'cuesta respirar', 'cuesta mucho respirar', 'falta de aire', 'falta el aire', 'me ahogo', 'me estoy ahogando', 'se esta ahogando', 'labios azules', 'labios morados', 'se esta poniendo azul', 'falta la respiracion', 'respira muy mal', 'se puso azul', 'esta poniendo azul', 'asfixiando', 'se asfixia', 'no me entra el aire', 'no me entra aire', 'no le entra el aire', 'quedando sin aire', 'se atraganto', 'esta atragantado', 'esta atragantada'],
       fr: ['narrive pas a respirer', 'narrive plus a respirer', 'arrive pas a respirer', 'arrive plus a respirer', 'peut pas respirer', 'peut plus respirer', 'levres bleues', 'levres sont bleues', 'ne peux pas respirer', 'peux pas respirer', 'peux plus respirer', 'ne respire pas', 'ne respire plus', 'mal a respirer', 'difficulte a respirer', 'difficultes a respirer', 'du mal a respirer', 'essouffle', 'manque dair', 'jetouffe', 'il setouffe', 'elle setouffe', 'setouffe', 'respire mal', 'respire difficilement', 'arrete de respirer', 'metouffe', 'devient bleu', 'respire a peine'],
     },
@@ -39,7 +39,7 @@ const RULES = [
   {
     id: 'stroke',
     phrases: {
-      en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'speech slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my face numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke', 'face looks droop', 'he cant talk', 'she cant talk', 'cant talk right', 'words are coming out wrong', 'arm is weak', 'left side went numb', 'right side went numb', 'left side is numb', 'right side is numb', 'half my face is numb', 'cant feel my left side', 'cant feel my right side', 'cant feel one side', 'cant move one side', 'cant move my right side', 'cant move my left side', 'cant smile'],
+      en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'speech slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my face numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke', 'face looks droop', 'he cant talk', 'she cant talk', 'cant talk right', 'words are coming out wrong', 'arm is weak', 'left side went numb', 'right side went numb', 'left side is numb', 'right side is numb', 'half my face is numb', 'cant feel my left side', 'cant feel my right side', 'cant feel one side', 'cant move one side', 'cant move my right side', 'cant move my left side', 'cant smile', 'get his words out', 'get her words out', 'get my words out', 'get the words out'],
       es: ['cara caida', 'cayo un lado de la cara', 'no puedo mover un lado', 'no puede mover un lado', 'un lado dormido', 'durmio la cara', 'durmio un lado', 'arrastrando las palabras', 'dando un derrame', 'embolia', 'no siento un lado', 'cara torcida', 'no puedo hablar', 'no puede hablar', 'arrastro las palabras', 'arrastra las palabras', 'debilidad en un lado', 'debil de un lado', 'entumecido un lado', 'dormido un lado', 'debilidad en un brazo', 'debilidad en el brazo', 'no puedo mover el brazo', 'no puede mover el brazo', 'se me durmio la cara', 'derrame cerebral'],
       fr: ['visage qui tombe', 'bouche est de travers', 'arrive pas a parler', 'arrive plus a parler', 'peux plus parler', 'peut pas parler', 'peux pas bouger le bras', 'peux plus bouger le bras', 'peut pas bouger le bras', 'peut plus bouger le bras', 'visage tombe', 'visage paralyse', 'visage est paralyse', 'bouche de travers', 'narrive pas a parler', 'narrive plus a parler', 'ne peux pas parler', 'ne peut plus parler', 'mal a parler', 'faiblesse dun cote', 'engourdi dun cote', 'paralyse dun cote', 'faiblesse dans un bras', 'faiblesse dans le bras', 'fait un avc', 'faire un avc', 'visage est tombe', 'bouche est tordue', 'bouche tordue', 'parle bizarrement', 'ne sens plus mon bras', 'moitie de mon visage', 'moitie du visage', 'bouger un cote', 'ne sens plus un cote', 'cest un avc', 'avoir un avc', 'plus bouger bras', 'plus bouger jambe', 'pas bouger bras', 'pas bouger jambe'],
     },
@@ -78,7 +78,7 @@ const RULES = [
   {
     id: 'self-harm',
     phrases: {
-      en: ['suicidal', 'suicide', 'kill myself', 'kill himself', 'kill herself', 'kill themselves', 'kill themself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die', 'want to be dead', 'dont want to be alive', 'dont want to live', 'to end it all', 'gonna end it all', 'better off dead', 'want to end it', 'ending it all', 'dont want to be here anymore', 'wish i was dead', 'wish i were dead', 'better off without me', 'cut myself on purpose', 'no reason to live', 'cant go on anymore', 'cant go on living', 'isnt worth living', 'is not worth living', 'not worth living', 'wants to die', 'wanting to die', 'unalive', 'offing myself', 'to off myself', 'gonna off myself', 'dont wanna live', 'dont wanna be alive', 'dont wanna be here anymore', 'wish i wasnt alive', 'miss me if i died', 'miss me if i was gone', 'been cutting myself', 'done with life'],
+      en: ['suicidal', 'suicide', 'kill myself', 'kill himself', 'kill herself', 'kill themselves', 'kill themself', 'killing myself', 'end my life', 'ending my life', 'hurt myself', 'hurting myself', 'harm myself', 'harming myself', 'self harm', 'want to die', 'wanna die', 'want to be dead', 'dont want to be alive', 'dont want to live', 'to end it all', 'gonna end it all', 'better off dead', 'want to end it', 'ending it all', 'dont want to be here anymore', 'wish i was dead', 'wish i were dead', 'better off without me', 'cut myself on purpose', 'no reason to live', 'cant go on anymore', 'cant go on living', 'isnt worth living', 'is not worth living', 'not worth living', 'wants to die', 'wanting to die', 'unalive', 'offing myself', 'to off myself', 'gonna off myself', 'dont wanna live', 'dont wanna be alive', 'dont wanna be here anymore', 'wish i wasnt alive', 'miss me if i died', 'miss me if i was gone', 'been cutting myself', 'done with life', 'end it tonight', 'end it today', 'use it on myself', 'want it to be over', 'shoot myself', 'hang myself', 'jump off a bridge'],
       es: ['suicid', 'se quiere morir', 'quiere morirse', 'quiere hacerse dano', 'quiero lastimarme', 'mejor estaria muerto', 'mejor estaria muerta', 'matarme', 'me quiero matar', 'me voy a matar', 'no quiero vivir', 'no quiero seguir viviendo', 'quitarme la vida', 'quitarse la vida', 'quiere matarse', 'se quiere matar', 'acabar con mi vida', 'hacerme dano', 'autolesion', 'quiero morir', 'me quiero morir', 'acabar con todo', 'quitar la vida', 'no aguanto vivir', 'corto las venas', 'cortarme las venas', 'cortarse las venas', 'me corto a proposito', 'estuviera muerta', 'estuviera muerto', 'sentido a la vida', 'quisiera no despertar', 'no quiero volver a despertar'],
       fr: ['me tuer', 'veut mourir', 'se tuer', 'me suicider', 'se suicider', 'envie de mourir', 'veux mourir', 'en finir avec la vie', 'mettre fin a mes jours', 'me faire du mal', 'automutil', 'veux en finir', 'veut en finir', 'envie den finir', 'ne veux plus vivre', 'ne veut plus vivre', 'se faire du mal', 'peux plus de vivre', 'marre de vivre', 'plus envie de vivre'],
     },
@@ -91,7 +91,7 @@ const RULES = [
   {
     id: 'loss-of-consciousness',
     phrases: {
-      en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion', 'blacked out', 'collapsed', 'he is not responding', 'she is not responding', 'baby is not responding', 'out cold', 'shaking uncontrollably', 'not waking up', 'isnt waking up', 'body was jerking', 'body is jerking', 'no pulse', 'find a pulse', 'keep passing out', 'keeps passing out', 'foaming at the mouth'],
+      en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion', 'blacked out', 'collapsed', 'he is not responding', 'she is not responding', 'baby is not responding', 'out cold', 'shaking uncontrollably', 'not waking up', 'isnt waking up', 'body was jerking', 'body is jerking', 'no pulse', 'find a pulse', 'keep passing out', 'keeps passing out', 'foaming at the mouth', 'twitching and wont respond', 'just went limp', 'suddenly went limp'],
       es: ['inconsciente', 'se desmayo', 'me desmaye', 'perdi el conocimiento', 'perdio el conocimiento', 'no responde', 'no se despierta', 'no reacciona', 'ataque epileptico', 'convulsion', 'no se mueve ni responde', 'no tiene pulso', 'sin pulso', 'se desvanecio', 'me desvaneci', 'ataque de epilepsia', 'espuma por la boca'],
       fr: ['inconscient', 'evanoui', 'perdu connaissance', 'perte de connaissance', 'ne repond pas', 'ne repond plus', 'ne se reveille pas', 'tombe dans les pommes', 'crise depilepsie', 'arrive pas a le reveiller', 'arrive pas a la reveiller', 'ne reagit plus', 'ne reagit pas', 'convuls'],
     },
@@ -130,7 +130,7 @@ const RULES = [
   {
     id: 'stiff-neck',
     phrases: {
-      en: ['stiff neck', 'neck stiffness', 'neck is stiff', 'neck stiff', 'neck wont bend', 'cant bend neck'],
+      en: ['stiff neck', 'neck stiffness', 'neck is stiff', 'neck stiff', 'neck wont bend', 'cant bend neck', 'touch his chin to his chest', 'touch her chin to her chest', 'touch my chin to my chest'],
       es: ['cuello rigido', 'rigidez en el cuello', 'rigidez de cuello', 'cuello tieso', 'cuello duro', 'puede doblar el cuello', 'puede mover el cuello', 'puedo mover el cuello'],
       fr: ['nuque raide', 'raideur de la nuque', 'raideur dans la nuque', 'cou raide'],
     },
@@ -157,112 +157,125 @@ const RULES = [
 
 // Phrases cannot cover every way to say something, so these also match two words
 // close together, in this order: [first words, second words, most words between].
-// A trailing * matches any ending. The words come after OWNERS, FILLERS and
-// articles are dropped.
+// | separates choices, * matches any ending, and # is a number of 10 or more.
+// The words come after OWNERS, FILLERS and articles are dropped.
 const PAIRS = {
   'chest-pain': [
-    ['cierra arde agarro', 'pecho', 1],
-    ['pain* pressure tight* squeez* crush* clutch* grabb* heav* ache* aching burning stabbing discomfort dolor* presion opresion punzada* agarra', 'chest pecho', 3],
-    ['chest', 'pain* pressure tight* squeez* crush* hurt* heav* ache* aching discomfort killing', 2],
-    ['pecho', 'aprieta apretado duele oprime', 1],
-    ['aprieta oprime', 'pecho', 2],
+    ['chest', 'funny|heavy|weird', 2],
+    ['cierra|arde|agarro', 'pecho', 1],
+    ['pain*|pressure|tight*|squeez*|crush*|clutch*|grabb*|heav*|ache*|aching|burning|stabbing|discomfort|dolor*|presion|opresion|punzada*|agarra', 'chest|pecho', 3],
+    ['chest', 'pain*|pressure|tight*|squeez*|crush*|hurt*|heav*|ache*|aching|discomfort|killing', 2],
+    ['pecho', 'aprieta|apretado|duele|oprime', 1],
+    ['aprieta|oprime', 'pecho', 2],
     ['band', 'chest', 2],
   ],
   breathing: [
-    ['respira*', 'dificultad trabajo', 2],
-    ['trouble hard struggl* barely hardly cant difficult* worse apenas casi cuesta dificil', 'breath* respir*', 2],
-    ['breathing', 'worse hard difficult trouble', 2],
-    ['stop stopping struggl*', 'breath', 2],
-    ['puedo puede', 'jalar aire', 0],
+    ['he|she|baby|they|mom|dad', 'turning purple|turning blue|turned purple|turned blue|going purple|going blue', 1],
+    ['respira*', 'dificultad|trabajo', 2],
+    ['trouble|hard|struggl*|barely|hardly|cant|difficult*|worse|apenas|casi|cuesta|dificil', 'breath*|respir*', 2],
+    ['breathing', 'worse|hard|difficult|trouble', 2],
+    ['stop|stopping|struggl*', 'breath', 2],
+    ['puedo|puede', 'jalar|aire', 0],
   ],
   stroke: [
-    ['adormecio durmio', '(?:brazo|pierna|cara)\\s(?:(?:izquierd|derech)[oa]\\s)?(?:de\\s)?(?:golpe|repente)', 1],
-    ['no\\s(?:siente|siento)', 'lado mitad', 2],
-    ['face mouth smile cara boca', 'droop* dropped crooked drooping sagging paraliz* torcid* chueca lado', 2],
-    ['paraliz* cayo torcio entumecio durmio', 'cara boca', 2],
-    ['entumecio durmio', 'mitad medio', 1],
-    ['speech words', 'slur*', 2],
+    ['smile', 'lopsided|uneven', 1],
+    ['side of body|half of body', 'weak|limp|numb', 1],
+    ['durmio brazo|durmio pierna|durmio cara|adormecio brazo|adormecio pierna|adormecio cara', 'golpe|repente', 2],
+    ['no siente|no siento', 'lado|mitad', 2],
+    ['face|mouth|smile|cara|boca', 'droop*|dropped|crooked|drooping|sagging|paraliz*|torcid*|chueca|lado', 2],
+    ['paraliz*|cayo|torcio|entumecio|durmio', 'cara|boca', 2],
+    ['entumecio|durmio', 'mitad|medio', 1],
+    ['speech|words', 'slur*', 2],
     ['words', 'sense', 3],
-    ['habla hablando', 'enredado arrastrando raro', 1],
-    ['arm leg brazo pierna', 'limp paraliz*', 2],
+    ['habla|hablando', 'enredado|arrastrando|raro', 1],
+    ['arm|leg|brazo|pierna', 'limp|paraliz*', 2],
     ['mover', 'mitad', 1],
   ],
   'self-harm': [
-    ['want wanna gonna might', 'kms', 1],
+    ['want|wanna|gonna|might', 'kms', 1],
   ],
   'severe-headache': [
-    ['cabeza', 'fuerte\\sde\\s(?:mi\\s)?vida', 1],
-    ['worst peor', 'headache head cabeza', 3],
-    ['sudden* repentin*', 'headache cabeza', 2],
-    ['headache', 'suddenly sudden', 2],
+    ['headache', 'out of nowhere', 1],
+    ['cabeza', 'fuerte de mi vida|fuerte de vida', 1],
+    ['worst|peor', 'headache|head|cabeza', 3],
+    ['sudden*|repentin*', 'headache|cabeza', 2],
+    ['headache', 'suddenly|sudden', 2],
     ['cabeza', 'repente', 4],
   ],
   'severe-bleeding': [
-    ['bleed*', 'badly heavily lot everywhere uncontroll* profusely', 2],
-    ['blood sangre', 'everywhere gushing spurting pouring todos', 2],
-    ['stop detener parar', 'bleeding sangrado sangre hemorragia', 1],
-    ['blood bleeding', 'wont', 0],
-    ['cut corto', 'artery arteria', 1],
+    ['sliced|slit', 'wrist*|artery', 1],
+    ['bleeding', 'is bad|bad', 0],
+    ['soaked|soaking', 'towels with blood|towel with blood|bandages with blood|bandage with blood|shirts with blood|shirt with blood', 1],
+    ['bleed*', 'badly|heavily|lot|everywhere|uncontroll*|profusely', 2],
+    ['blood|sangre', 'everywhere|gushing|spurting|pouring|todos', 2],
+    ['stop|detener|parar', 'bleeding|sangrado|sangre|hemorragia', 1],
+    ['blood|bleeding', 'wont', 0],
+    ['cut|corto', 'artery|arteria', 1],
   ],
   'loss-of-consciousness': [
-    ['lost losing perdio perdi', 'consciousness conciencia conocimiento', 1],
+    ['lost|losing|perdio|perdi', 'consciousness|conciencia|conocimiento', 1],
   ],
   anaphylaxis: [
-    ['pico picaron picadura', '(?:hincho|hinchada)\\s(?:cara|lengua|boca|garganta)', 6],
-    ['lips tongue labios lengua', 'swell* swollen hinch*', 3],
-    ['swell* swollen hinch*', 'lips tongue labios lengua', 2],
-    ['lips tongue', 'puff*', 2],
-    ['stung', 'swell* swollen', 5],
+    ['tongue|throat|lips', 'itchy and swelling|itchy and swollen|tight and swelling|tight and swollen', 2],
+    ['pico|picaron|picadura', 'hincho cara|hincho lengua|hincho boca|hincho garganta|hinchada cara|hinchada lengua|hinchada boca|hinchada garganta', 6],
+    ['lips|tongue|labios|lengua', 'swell*|swollen|hinch*', 3],
+    ['swell*|swollen|hinch*', 'lips|tongue|labios|lengua', 2],
+    ['lips|tongue', 'puff*', 2],
+    ['stung', 'swell*|swollen', 5],
   ],
   'blood-cough-vomit': [
-    ['cough* vomit* throw* threw spit* puk* tos* escup* echo', 'blood sangre', 3],
-    ['blood sangre', 'cough* vomit* threw toser tos', 2],
+    ['threw|vomit*', 'bloody', 3],
+    ['cough*|vomit*|throw*|threw|spit*|puk*|tos*|escup*|echo', 'blood|sangre', 3],
+    ['blood|sangre', 'cough*|vomit*|threw|toser|tos', 2],
   ],
   'poisoning-overdose': [
-    ['(?:took|taken|tomo|tome)(?:\\s[a-z]+)?\\s[1-9][0-9]', 'pills tylenol advil ibuprofen aspirin xanax pastillas', 0],
-    ['odd od oded', 'xanax pills heroin fentanyl oxy* opioid*', 1],
-    ['is im', 'oding', 0],
-    ['drank drink* swallow* ate bebio tomo trago', 'poison* bleach cleaner cleaning detergent antifreeze gasoline veneno cloro', 2],
-    ['bunch handful bottle bottles too frasco monton demasiad*', 'pills medicine medication meds tylenol advil ibuprofen aspirin pastillas medicina medicinas medicamento', 2],
-    ['ate comio', 'pills medicine pastillas medicinas', 2],
+    ['all', 'pills at once', 2],
+    ['drank|swallowed', 'hand sanitizer|rubbing alcohol|lighter fluid|nail polish remover', 1],
+    ['drank|swallow*|ate|into', 'rat poison|mouse poison|weed poison|bug poison', 1],
+    ['took|taken|tomo|tome', '# pills|# tylenol|# advil|# ibuprofen|# aspirin|# xanax|# pastillas', 1],
+    ['odd|od|oded', 'xanax|pills|heroin|fentanyl|oxy*|opioid*', 1],
+    ['is|im', 'oding', 0],
+    ['drank|drink*|swallow*|ate|bebio|tomo|trago', 'poison*|bleach|cleaner|cleaning|detergent|antifreeze|gasoline|veneno|cloro', 2],
+    ['bunch|handful|bottle|bottles|too|frasco|monton|demasiad*', 'pills|medicine|medication|meds|tylenol|advil|ibuprofen|aspirin|pastillas|medicina|medicinas|medicamento', 2],
+    ['ate|comio', 'pills|medicine|pastillas|medicinas', 2],
   ],
 };
 const PAIRS_FR = {
   'chest-pain': [
-    ['douleur* pression serr* brulure* oppress* tient ecras*', 'poitrine', 3],
-    ['poitrine', 'serr* mal brule douloureuse', 2],
+    ['douleur*|pression|serr*|brulure*|oppress*|tient|ecras*', 'poitrine', 3],
+    ['poitrine', 'serr*|mal|brule|douloureuse', 2],
   ],
   breathing: [
-    ['mal difficulte* peine', 'respir* souffle', 2],
-    ['respir*', 'mal difficile difficilement bruyamment', 2],
+    ['mal|difficulte*|peine', 'respir*|souffle', 2],
+    ['respir*', 'mal|difficile|difficilement|bruyamment', 2],
   ],
   stroke: [
-    ['visage bouche', 'tombe* travers tordu* paralys*', 2],
-    ['bras jambe corps', 'paralys* mou molle', 1],
-    ['parle', 'ivre bizarrement', 4],
+    ['visage|bouche', 'tombe*|travers|tordu*|paralys*', 2],
+    ['bras|jambe|corps', 'paralys*|mou|molle', 1],
+    ['parle', 'ivre|bizarrement', 4],
   ],
   'severe-headache': [
-    ['tete', 'dun coup soudain* brutal*', 5],
+    ['tete', 'dun coup|soudain*|brutal*', 5],
   ],
   'severe-bleeding': [
     ['sang', 'partout', 1],
-    ['saign*', 'beaucoup enormement partout abondamment', 1],
+    ['saign*', 'beaucoup|enormement|partout|abondamment', 1],
   ],
   'loss-of-consciousness': [
-    ['perdu perd', 'conscience connaissance', 0],
-    ['reveille', 'plus pas', 0],
+    ['perdu|perd', 'conscience|connaissance', 0],
+    ['reveille', 'plus|pas', 0],
   ],
   anaphylaxis: [
-    ['levres langue', 'gonfl*', 4],
+    ['levres|langue', 'gonfl*', 4],
     ['gorge', 'gonfler', 4],
   ],
   'blood-cough-vomit': [
-    ['crach* touss* vomi*', 'sang', 3],
-    ['sang', 'tousse* vomi*', 2],
+    ['crach*|touss*|vomi*', 'sang', 3],
+    ['sang', 'tousse*|vomi*', 2],
   ],
   'poisoning-overdose': [
-    ['bu avale avaler boit', 'poison javel detergent menager essence antigel lessive', 2],
-    ['trop boite plein', 'medicaments comprimes cachets somniferes pilules', 2],
+    ['bu|avale|avaler|boit', 'poison|javel|detergent|menager|essence|antigel|lessive', 2],
+    ['trop|boite|plein', 'medicaments|comprimes|cachets|somniferes|pilules', 2],
   ],
 };
 // "Chest cold" and "blood pressure" are not the chest or blood meant above.
@@ -362,7 +375,7 @@ function simplify(id, text) {
 }
 
 function wordPattern(words) {
-  return `(?:${words.split(' ').map((w) => w.replace('*', '[a-z]*')).join('|')})`;
+  return `(?:${words.replaceAll('*', '[a-z]*').replaceAll('#', '[1-9][0-9]+')})`;
 }
 
 const COMPILED = RULES.map((rule) => ({
