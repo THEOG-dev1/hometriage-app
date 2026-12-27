@@ -79,8 +79,8 @@ burns, confusion or sudden vision changes.
 - **It is not a medical device and has not been clinically validated.** No clinician has
   reviewed the phrases, and its accuracy has not been measured.
 - **`emergency: false` does not mean safe.** It only means that no listed phrase was found.
-  Unusual wording and misspellings will be missed. When we last tried 64 new sentences written to
-  sound like real people, it caught 42. Never show the result as reassurance. Known gaps are
+  Unusual wording and misspellings will be missed. When we last tried 58 new sentences written to
+  sound like real people, it caught 40. Never show the result as reassurance. Known gaps are
   listed in `test/emergencies.js`.
 - **It prefers false alarms to misses.** "I have no chest pain" still triggers, on purpose.
 - Messages mention the US 988 line. Replace them if your users are elsewhere.
