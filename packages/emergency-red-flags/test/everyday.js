@@ -262,4 +262,48 @@ tomo cerveza
 corto de vista
 la herida pica
 dolor en la planta del pie
+
+j'ai la gorge qui gratte et la poitrine encombrée
+mal au dos et au ventre
+mes lèvres sont sèches et ma cheville est enflée
+cheville gonflée
+genou gonflé
+gencives gonflées
+j'ai une prise de sang demain
+tension artérielle un peu haute
+je tousse et j'ai fait une prise de sang
+j'ai bu trop de café
+j'ai bu du lait
+j'ai pris un médicament pour la tête
+mal de tête léger
+j'ai mal à la jambe
+ma jambe me gratte
+bouche sèche
+boutons sur le visage
+visage sec
+difficile de dormir
+du mal à dormir
+mauvaise haleine
+le pire rhume de ma vie
+je me suis cogné le bras
+bras fatigué
+mal à la mâchoire
+j'ai du mal à marcher
+oeil gonflé
+paupière gonflée
+j'ai perdu l'appétit
+j'ai perdu du poids
+brûlure au doigt
+brûlures d'estomac
+pression dans les sinus
+je suis serré dans mes chaussures
+toux grasse
+toux la nuit
+il a mangé trop de chocolat
+je me réveille plus tôt
+je me réveille pas bien
+amygdales gonflées, mal de gorge
+bouger le bras me fait un peu mal
+j'ai mal en respirant par le nez
+mon enfant a bu trop de jus
 `.trim().split(/\n+/);
