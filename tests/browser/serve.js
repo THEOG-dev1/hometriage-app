@@ -22,5 +22,5 @@ const start = (port, state = {}) => createServer((request, response) => {
   });
 }).listen(port, '127.0.0.1');
 
-if (require.main === module) start(8124);
+if (require.main === module) start(Number(process.env.PORT ?? 8124));
 module.exports = { start };
