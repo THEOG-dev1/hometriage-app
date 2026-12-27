@@ -35,7 +35,7 @@ const RULES = [
   {
     id: 'stroke',
     phrases: {
-      en: ['face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke'],
+      en: ['stroke symptoms', 'this a stroke', 'face droop', 'face is droop', 'drooping face', 'slurred speech', 'slurring', 'speech is slurred', 'cant speak', 'cannot speak', 'weak on one side', 'weakness on one side', 'numb on one side', 'numbness on one side', 'side of my face is numb', 'side of my body is numb', 'arm weakness', 'cant move my arm', 'cant move my left arm', 'cant move my right arm', 'arm went numb', 'arm suddenly went numb', 'having a stroke'],
       es: ['cara caida', 'cara torcida', 'no puedo hablar', 'no puede hablar', 'arrastro las palabras', 'arrastra las palabras', 'debilidad en un lado', 'debil de un lado', 'entumecido un lado', 'dormido un lado', 'debilidad en un brazo', 'debilidad en el brazo', 'no puedo mover el brazo', 'se me durmio la cara', 'derrame cerebral'],
     },
     message: {
@@ -79,7 +79,7 @@ const RULES = [
   {
     id: 'loss-of-consciousness',
     phrases: {
-      en: ['unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion'],
+      en: ['convulsing', 'unconscious', 'passed out', 'fainted', 'unresponsive', 'wont wake up', 'cant wake', 'lost consciousness', 'loss of consciousness', 'seizure', 'convulsion'],
       es: ['inconsciente', 'se desmayo', 'me desmaye', 'perdi el conocimiento', 'perdio el conocimiento', 'no responde', 'no se despierta', 'convulsion'],
     },
     message: {
