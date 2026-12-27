@@ -50,10 +50,24 @@ test('keeps every phrase from the first release', () => {
   }
 });
 
+test('catches common misspellings and everyday wording', () => {
+  for (const [text, id] of [
+    ["i can't breath", 'breathing'], ['troble breathing', 'breathing'], ['dificulty brething', 'breathing'],
+    ['my lips are turning blue', 'breathing'], ['labios azules', 'breathing'],
+    ['chest presure', 'chest-pain'], ['my heart hurts', 'chest-pain'], ['me aprieta el pecho', 'chest-pain'],
+    ['sucidal', 'self-harm'], ["I don't want to be alive anymore", 'self-harm'], ["I'm going to end it all", 'self-harm'], ['me quiero matar', 'self-harm'],
+    ['one side of my face is numb', 'stroke'], ["can't move my left arm", 'stroke'],
+    ['he is having a siezure', 'loss-of-consciousness'], ['unconcious', 'loss-of-consciousness'],
+    ["bleding that won't stop", 'severe-bleeding'], ["she OD'd on pills", 'poisoning-overdose'],
+  ]) {
+    assert.ok(checkEmergency(text).matches.some((m) => m.id === id), text);
+  }
+});
+
 test('everyday complaints do not trigger', () => {
   for (const text of [
     'I have a mild cough and a runny nose', 'my knee is sore after running', 'I have a small itchy rash',
-    'toothache since yesterday', 'pain on one side of my face', 'my ears feel blocked', 'tengo tos y mocos', 'me duele la rodilla', 'dolor de cabeza leve',
+    'toothache since yesterday', 'pain on one side of my face', 'my ears feel blocked', 'something odd on my skin', 'my bruise is turning blue', 'I went through it all', 'tengo tos y mocos', 'me duele la rodilla', 'dolor de cabeza leve',
   ]) {
     assert.deepEqual(checkEmergency(text), { emergency: false, matches: [] }, text);
   }
