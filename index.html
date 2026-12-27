@@ -1002,7 +1002,7 @@ es:`HomeTriage no es un servicio cubierto por HIPAA ni un dispositivo médico. H
 
 /* ---------------------- tiny i18n for the app frame ---------------------- */
 const STR={
-  en:{you:"You",tagline:"Know how soon to get care",keyword:"keyword mode",ai:"AI reading on",
+  en:{you:"You",switched:"I've switched to English. You can change the language in Settings (⚙).",tagline:"Know how soon to get care",keyword:"keyword mode",ai:"AI reading on",
     settings:"Settings",setHint:"Language, text size, read aloud and dark mode are remembered on this device. Everything else is cleared when you close the app.",
     language:"Language",aloud:"Read aloud",contact:"Trusted contact",
     contactHint:"Save someone you trust. On urgent results you can call or text them in one tap.",
@@ -1043,7 +1043,7 @@ const STR={
     qsCare:"Find care near me",carePrompt:"What are you looking for? Maps will open and may ask for your location. If this is an emergency, call 911.",findPharm:"Nearest pharmacy",sumNote:"Note: HomeTriage gives urgency guidance, not a diagnosis. Confirm with a doctor or nurse.",
     phoneErr:"Enter a phone number with at least 7 digits, or clear both boxes.",callContact:"Call my contact",phName:"e.g. Mom, Grandpa, Janet",phPhone:"e.g. 5551234567",phAge:"e.g. 41",
     c_immune:"Weakened immune system",c_lung:"Asthma / COPD",c_heart:"Heart condition",c_diabetes:"Diabetes",c_pregnant:"Pregnant"},
-  es:{you:"Usted",tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
+  es:{you:"Usted",switched:"Cambié a español. Puede cambiar el idioma en Ajustes (⚙).",tagline:"Sepa qué tan pronto buscar atención",keyword:"modo palabras clave",ai:"lectura con IA activada",
     settings:"Ajustes",setHint:"El idioma, el tamaño del texto, la lectura en voz alta y el modo oscuro se recuerdan en este dispositivo. Todo lo demás se borra cuando cierra la aplicación.",
     language:"Idioma",aloud:"Leer en voz alta",contact:"Contacto de confianza",
     contactHint:"Guarde a alguien de confianza. En resultados urgentes puede llamar o enviar un mensaje con un toque.",
@@ -1495,6 +1495,24 @@ const REPLIES={
 };
 const STARTS_WITH_YES=/^(?:(?:yes|yeah|yep|yup|sí)(?!\p{L})|si,)/iu; // "si" without an accent or a comma can mean "if"
 function typedReply(text){const t=normalize(text);return Object.keys(REPLIES).find(k=>REPLIES[k].includes(t))||null;}
+/* Everyday words that belong to one language, to answer people in the language they type. */
+const COMMON={
+  en:'i im my the is am are was have has had feel feels hurt hurts been with for and since when his her its of in to she cant cannot dont wont breathe pain cough fever head stomach throat rash dizzy sick bad really bleeding pills headache get got gives this that',
+  es:'tengo tiene duele duelen dolor desde dias semana semanas muy estoy esta siento hace con el los las una un que hijo hija mama papa esposo esposa fiebre cabeza garganta estomago espalda pecho puedo puede de la en y se le mi su por cuando ayer hoy mucho mucha respirar respira sangre pastillas quiero quiere aire tos mocos diarrea gripe bebe tomo siente'
+};
+for(const l in COMMON)COMMON[l]=new Set(COMMON[l].split(' '));
+function typedLanguage(text){
+  const words=normalize(text).trim().split(' ');
+  const [best,next]=Object.keys(COMMON).map(l=>({l,hits:words.filter(w=>COMMON[l].has(w)).length})).sort((a,b)=>b.hits-a.hits);
+  return best.hits>next.hits*2?best.l:null;
+}
+/* Before a check starts, so that its questions and result, or the 911 screen, are all in one language. */
+function followLanguage(text){
+  const lang=typedLanguage(text);
+  if(!lang||lang===LANG)return;
+  LANG=lang;applyFrameStrings();
+  if(!detectRedFlag(text))bubbleBot(T('switched'));
+}
 async function send(){
   const text=input.value.trim();if(!text)return;
   input.value='';input.style.height='auto';
@@ -1504,7 +1522,7 @@ async function send(){
   hush();
   const exact=typedReply(text),reply=exact||(STARTS_WITH_YES.test(text)?'yes':null);
   if(!exact)state.words.push(text);
-  if(state.phase==="intake"||state.phase==="clarify"){handleIntake(text);}
+  if(state.phase==="intake"||state.phase==="clarify"){followLanguage(text);handleIntake(text);}
   else{const rf=detectRedFlag(text);if(rf){showEmergency(rf.why,rf.selfHarm);return;}
     const b=reply&&[...stream.querySelectorAll('.opt:enabled')].find(o=>o.dataset.says.split(' ').includes(reply));
     if(!exact&&aiEnabled())checkWithAI(text);
