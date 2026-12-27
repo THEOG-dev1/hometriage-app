@@ -1075,7 +1075,8 @@ function bubbleBot(html,opts){
     m.querySelector('.bubble').appendChild(wrap);
   }
   stream.appendChild(m);scroll();
-  if(m.querySelector('.card'))m.scrollIntoView({block:'start'}); // show a result from its top
+  // Show a result, and any message taller than the screen, from its top.
+  if(m.querySelector('.card')||m.offsetHeight>stream.clientHeight)m.scrollIntoView({block:'start'});
   speak(html,opts);return m;
 }
 /* An answered question can't be answered twice. */
