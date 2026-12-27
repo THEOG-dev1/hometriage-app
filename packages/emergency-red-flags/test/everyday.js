@@ -539,4 +539,69 @@ un torticolis
 j'ai mangé et pris mes médicaments
 je prends mes cachets en même temps
 il a le visage gonflé de sommeil
+j'ai la grippe
+j'ai le nez qui coule
+j'ai vomi une fois ce matin
+je meurs de faim
+je suis mort de fatigue
+ce boulot me tue
+mes pieds me tuent
+j'ai mes règles abondantes
+je saigne depuis 5 jours, mes règles
+j'ai des bleus facilement
+j'ai la poitrine encombrée
+crampe à la jambe
+mon jean me serre le ventre
+mes chaussures me serrent
+pression dans les oreilles en avion
+j'arrête pas d'éternuer
+je tousse toute la nuit
+j'ai du mal à m'endormir
+j'ai du mal à avaler, gorge irritée
+je ne sens plus les odeurs
+j'ai perdu le goût
+j'ai le visage rouge à cause du soleil
+la gencive endormie après le dentiste
+j'ai des fourmis dans la main
+je me suis foulé le poignet
+je me suis cogné l'orteil
+je me suis brûlé un peu avec le fer
+ongle incarné
+j'ai un ganglion
+j'ai les gencives gonflées
+j'ai les pieds gonflés après l'avion
+j'ai un bouton de fièvre sur la lèvre
+je me suis mordu la langue
+j'ai un aphte sur la langue
+je prends des médicaments pour la tension
+j'ai oublié de prendre mon cachet
+je n'ai plus de médicaments
+je déprime depuis ma rupture
+je stresse pour un examen
+je pleure beaucoup
+je suis débordé
+j'ai la gueule de bois
+j'ai trop bu hier soir
+je ronfle
+je suis constipé
+j'ai des hémorroïdes
+infection urinaire
+sueurs nocturnes
+j'ai maigri
+je perds mes cheveux
+une araignée m'a piqué, ça gratte
+le chat m'a griffé
+toux sèche depuis deux semaines
+mon genou lâche
+je me suis froissé un muscle au sport
+je n'ai plus de voix
+je manque d'énergie
+j'ai mal au dos quand je respire fort après le sport
+ma fille est tombée de vélo et s'est éraflée
+je me suis cogné la tête, juste une bosse
+je saigne un peu quand je me brosse les dents
+j'ai le ventre gonflé
+j'ai une dent sensible au froid
+mort de rire mais mal au ventre
+j'ai coupé mon doigt avec du papier
 `.trim().split(/\n+/);
