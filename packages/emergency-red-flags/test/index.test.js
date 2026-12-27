@@ -90,6 +90,19 @@ test('catches warning signs with small words left out', () => {
   ]) assert.ok(checkEmergency(text).emergency, text);
 });
 
+test('long and short forms mean the same', () => {
+  for (const text of [
+    'cannot move my arm', 'can not catch my breath', 'he cannot speak', 'I couldn’t breathe', 'could not stop the bleeding',
+    'it will not stop bleeding', 'he will not wake up', 'the bleeding does not stop', 'I do not want to live',
+    "I can't even breathe", 'my chest really hurts', 'her lips are getting blue', 'my throat feels swollen shut',
+    'worst head ache of my life', 'took to many pills',
+  ]) assert.ok(checkEmergency(text).emergency, text);
+  for (const text of [
+    'I cannot sleep', 'I do not feel well', 'he will not eat', 'I cannot stop coughing', 'cannot move my neck',
+    'my nose will not stop running', 'my throat feels scratchy', 'I went to many doctors', 'my knee really hurts',
+  ]) assert.deepEqual(checkEmergency(text).matches, [], text);
+});
+
 test('ignoring small words does not cause false alarms', () => {
   for (const text of [
     'in the end, life goes on', 'my weekend life is busy', 'pain in his knee', 'her baby blue blanket is itchy',
